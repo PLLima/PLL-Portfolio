@@ -47,10 +47,11 @@ export function HeroSection() {
       a.download = currentLang === 'en' ? 'Resume_EN.pdf' : currentLang === 'pt' ? 'Curriculo_PT-BR.pdf' : 'CV_FR.pdf';
       document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
     } catch (error) {
       console.error('Download failed, opening in new tab instead', error);
-      window.open(currentResumeUrl, '_blank');
+      window.open(currentResumeUrl, '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -141,6 +142,8 @@ export function HeroSection() {
               </a>
               <a
                 href={currentResumeUrl}
+                target="_blank"
+                rel="nofollow noopener noreferrer"
                 onClick={handleDownload}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-medium hover:bg-muted transition-colors"
                 aria-label={t('accessibility.downloadResume')}
@@ -197,7 +200,7 @@ export function HeroSection() {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <a
-                      href={`mailto:${profile.contact.email}`}
+                      href={`mailto:${profile.contact.email || 'contact@pllima.com'}`}
                       className="icon-button"
                       aria-label="Email"
                     >
@@ -238,7 +241,7 @@ export function HeroSection() {
               <div 
                 className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border shadow-lg"
                 role="img"
-                aria-label={t('hero.location')}
+                aria-label={profile.location[currentLang]}
               >
                 <span className="text-lg" aria-hidden="true">🇧🇷</span>
                 <span className="text-sm font-medium text-muted-foreground" aria-hidden="true">→</span>

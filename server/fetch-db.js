@@ -3,6 +3,7 @@ require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') }
 const mongoose = require('mongoose');
 const fs = require('fs');
 const path = require('path');
+const { sanitizePublicPortfolio } = require('./sanitizePortfolio');
 
 // Mongoose Schema & Model
 const professionalSchema = new mongoose.Schema({
@@ -38,9 +39,10 @@ async function fetchAndSaveData() {
     }
 
     const filePath = path.join(publicDir, 'portfolio.json');
-    
-    // Write the data to public/data/portfolio.json
-    fs.writeFileSync(filePath, JSON.stringify(profile, null, 2));
+    const sanitizedProfile = sanitizePublicPortfolio(profile);
+
+    // Write the sanitized public data to public/data/portfolio.json
+    fs.writeFileSync(filePath, JSON.stringify(sanitizedProfile, null, 2));
     
     console.log(`Successfully wrote portfolio data to ${filePath}`);
 

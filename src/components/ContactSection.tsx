@@ -36,7 +36,7 @@ export function ContactSection() {
             {/* Primary CTA */}
             <AnimatedItem delay={0.2} className="w-full max-w-md mx-auto mb-10">
               <a
-                href={`mailto:${profile.contact.email}`}
+                href={`mailto:${profile.contact.email || 'contact@pllima.com'}`}
                 className="inline-flex items-center justify-center gap-3 w-full px-8 py-5 rounded-full bg-primary text-primary-foreground font-semibold text-lg hover:opacity-90 transition-all hover:scale-[1.02]"
                 style={{ boxShadow: 'var(--shadow-glow)' }}
               >

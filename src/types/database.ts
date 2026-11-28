@@ -158,7 +158,7 @@ export interface Professional {
   name: string;
   contact: {
     email: string;
-    phone: string;
+    phone?: string; // Excluded from public payloads by server/sanitizePortfolio.js
     website: string;
     linkedin: string;
     github: string;

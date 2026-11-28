@@ -83,7 +83,7 @@ export function useKeyboardNavigation() {
           })
           .catch(err => {
             console.error('Failed to load PDF for printing:', err);
-            window.open(currentResumeUrl, '_blank');
+            window.open(currentResumeUrl, '_blank', 'noopener,noreferrer');
           });
         
         return;

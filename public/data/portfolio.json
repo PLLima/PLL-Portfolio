@@ -2,16 +2,15 @@
   "_id": "6a997dee4142bcbd49a90bc4",
   "name": "Pedro Lubaszewski Lima",
   "contact": {
-    "email": "pedro.lubaszewski.lima@gmail.com",
-    "phone": "+33 06 72 43 46 11",
+    "email": "contact@pllima.com",
     "website": "pllima.com",
     "linkedin": "linkedin.com/in/pedro-lubaszewski",
     "github": "github.com/PLLima"
   },
   "location": {
-    "en": "Gif-sur-Yvette, France",
-    "pt-br": "Gif-sur-Yvette, França",
-    "fr": "Gif-sur-Yvette, France"
+    "en": "Paris Area, France",
+    "pt-br": "Região de Paris, França",
+    "fr": "Région parisienne, France"
   },
   "metadata": {
     "profilePicturePath": "https://res.cloudinary.com/xyq78jfk/image/upload/profile-photo-default.jpg",
@@ -180,7 +179,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 3,
       "metadata": {
-        "displayOrder": 6
+        "displayOrder": 7
       },
       "name": {
         "en": "Digital Circuits",
@@ -194,7 +193,7 @@
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 7
+        "displayOrder": 8
       },
       "name": {
         "en": "Flask",
@@ -208,7 +207,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 3,
       "metadata": {
-        "displayOrder": 8
+        "displayOrder": 9
       },
       "name": {
         "en": "Game Development",
@@ -222,7 +221,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 9
+        "displayOrder": 10
       },
       "name": {
         "en": "Gazebo",
@@ -236,7 +235,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 10
+        "displayOrder": 11
       },
       "name": {
         "en": "Gemini AI",
@@ -250,7 +249,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 11
+        "displayOrder": 12
       },
       "name": {
         "en": "Google Cloud Platform (GCP)",
@@ -264,7 +263,7 @@
       "subCategory": "Languages",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 12
+        "displayOrder": 13
       },
       "name": {
         "en": "HTML & CSS",
@@ -278,7 +277,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 13
+        "displayOrder": 14
       },
       "name": {
         "en": "Hardware SPI",
@@ -292,7 +291,7 @@
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 14
+        "displayOrder": 15
       },
       "name": {
         "en": "HeroUI",
@@ -306,7 +305,7 @@
       "subCategory": "Languages",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 15
+        "displayOrder": 16
       },
       "name": {
         "en": "Java",
@@ -320,7 +319,7 @@
       "subCategory": "Languages",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 16
+        "displayOrder": 17
       },
       "name": {
         "en": "JavaScript/TypeScript",
@@ -334,7 +333,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 17
+        "displayOrder": 18
       },
       "name": {
         "en": "Linux/Ubuntu",
@@ -348,7 +347,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 5,
       "metadata": {
-        "displayOrder": 18
+        "displayOrder": 19
       },
       "name": {
         "en": "MVC Pattern",
@@ -362,7 +361,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 19
+        "displayOrder": 20
       },
       "name": {
         "en": "Machine Learning",
@@ -376,7 +375,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 3,
       "metadata": {
-        "displayOrder": 20
+        "displayOrder": 21
       },
       "name": {
         "en": "Mobile Development",
@@ -390,7 +389,7 @@
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 21
+        "displayOrder": 22
       },
       "name": {
         "en": "OpenGL",
@@ -404,7 +403,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 3,
       "metadata": {
-        "displayOrder": 22
+        "displayOrder": 23
       },
       "name": {
         "en": "PX4 Autopilot",
@@ -418,7 +417,7 @@
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 23
+        "displayOrder": 24
       },
       "name": {
         "en": "Prisma ORM",
@@ -432,7 +431,7 @@
       "subCategory": "Languages",
       "proficiencyLevel": 5,
       "metadata": {
-        "displayOrder": 24
+        "displayOrder": 25
       },
       "name": {
         "en": "Python",
@@ -446,7 +445,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 25
+        "displayOrder": 26
       },
       "name": {
         "en": "ROS Noetic",
@@ -460,7 +459,7 @@
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 26
+        "displayOrder": 27
       },
       "name": {
         "en": "React & Next.js",
@@ -474,7 +473,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 27
+        "displayOrder": 28
       },
       "name": {
         "en": "Real-Time Logic",
@@ -488,7 +487,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 28
+        "displayOrder": 29
       },
       "name": {
         "en": "Relational Databases",
@@ -502,7 +501,7 @@
       "subCategory": "Languages",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 29
+        "displayOrder": 30
       },
       "name": {
         "en": "SQL",
@@ -516,7 +515,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 30
+        "displayOrder": 31
       },
       "name": {
         "en": "STM32",
@@ -530,7 +529,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 31
+        "displayOrder": 32
       },
       "name": {
         "en": "SharePoint",
@@ -544,7 +543,7 @@
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 32
+        "displayOrder": 33
       },
       "name": {
         "en": "Streamlit",
@@ -558,7 +557,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 5,
       "metadata": {
-        "displayOrder": 33
+        "displayOrder": 34
       },
       "name": {
         "en": "System Architecture",
@@ -572,7 +571,7 @@
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 3,
       "metadata": {
-        "displayOrder": 34
+        "displayOrder": 35
       },
       "name": {
         "en": "Tkinter",
@@ -586,7 +585,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 35
+        "displayOrder": 37
       },
       "name": {
         "en": "Vite",
@@ -732,6 +731,62 @@
         "en": "Time Management",
         "pt-br": "Gestão de Tempo",
         "fr": "Gestion du temps"
+      }
+    },
+    {
+      "_id": "6af01a2b3c4d5e6f708192a1",
+      "category": "hard_skill",
+      "subCategory": "Languages",
+      "proficiencyLevel": 2,
+      "metadata": {
+        "displayOrder": 6
+      },
+      "name": {
+        "en": "C#",
+        "pt-br": "C#",
+        "fr": "C#"
+      }
+    },
+    {
+      "_id": "6af01a2b3c4d5e6f708192a2",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 2,
+      "metadata": {
+        "displayOrder": 36
+      },
+      "name": {
+        "en": "Unity",
+        "pt-br": "Unity",
+        "fr": "Unity"
+      }
+    },
+    {
+      "_id": "6af01a2b3c4d5e6f708192a5",
+      "category": "hard_skill",
+      "subCategory": "Core Competencies",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 38
+      },
+      "name": {
+        "en": "Formal Verification",
+        "pt-br": "Verificação Formal",
+        "fr": "Vérification formelle"
+      }
+    },
+    {
+      "_id": "6af01a2b3c4d5e6f708192a6",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 39
+      },
+      "name": {
+        "en": "MQTT",
+        "pt-br": "MQTT",
+        "fr": "MQTT"
       }
     }
   ],
@@ -990,52 +1045,6 @@
       ]
     },
     {
-      "_id": "6a99db597fc8019f7155bdbd",
-      "companyUrl": "https://idejr.com.br/",
-      "timeline": {
-        "startDate": "2023-12",
-        "endDate": "2024-01"
-      },
-      "metadata": {
-        "showOnWebsite": false
-      },
-      "title": {
-        "en": "Trainee",
-        "pt-br": "Trainee",
-        "fr": "Stagiaire"
-      },
-      "company": {
-        "en": "IDE Jr.",
-        "pt-br": "IDE Jr.",
-        "fr": "IDE Jr."
-      },
-      "location": {
-        "en": "Remote, Brazil",
-        "pt-br": "Remoto, Brasil",
-        "fr": "À distance, Brésil"
-      },
-      "detailedDescription": {
-        "en": [
-          "Shadowed 10+ HR professionals to *streamline internal bureaucracy*, centralizing documentation workflows utilizing *Notion and Google Drive*."
-        ],
-        "pt-br": [
-          "Acompanhei mais de 10 profissionais de RH para *otimizar a burocracia interna*, centralizando fluxos de trabalho de documentação utilizando *Notion e Google Drive*."
-        ],
-        "fr": [
-          "Suivi de plus de 10 professionnels des RH pour *optimiser la bureaucratie interne*, centralisant les flux de documentation via *Notion et Google Drive*."
-        ]
-      },
-      "briefDescription": {
-        "en": "Shadowed *10+ HR professionals* over two months to streamline internal bureaucracy, centralizing documentation workflows utilizing *Notion and Google Drive*.",
-        "pt-br": "Acompanhei *mais de 10 profissionais de RH* por dois meses para otimizar a burocracia interna, centralizando fluxos de documentação utilizando *Notion e Google Drive*.",
-        "fr": "Suivi de *plus de 10 professionnels des RH* sur deux mois pour optimiser la bureaucratie interne, centralisant les flux de documentation via *Notion et Google Drive*."
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bda3",
-        "6aaebd8ff71edc104825074e"
-      ]
-    },
-    {
       "_id": "6a99809a7fc8019f7155bdab",
       "companyUrl": "https://www.ufrgs.br/",
       "timeline": {
@@ -1187,27 +1196,27 @@
       "detailedDescription": {
         "en": [
           "Double Degree in one of the top Engineering schools in France, part of the *Université Paris-Saclay* (ranked 13th worldwide by Shanghai Ranking 2025).",
-          "Core Coursework: *Convergence, Integration & Probability*, *Statistics & Machine Learning*, *Optimization*, *Algorithms & Complexity* (NP-completeness, Ford-Bellman, maximum flow), Quantum Physics, and Corporate Finance.",
+          "Core Coursework: *Applied Data Science*, *Corporate Accounting & Finance*, *Information Systems & Programming*, *Networks & Security*, Coding Weeks, Electronic Systems, Business Management & Transformation, and Model Representations & Analysis.",
           "1-year research project developing an *interpretable multi-omic machine learning pipeline* (SGCCA, Elastic-Net) to predict pediatric DIPG brain tumor localization in *high-dimensional regimes*.",
           "Academic project modeling a continuous-time dynamical system (ODEs) and *Petri Net simulation* in MATLAB to analyze the *fiscal stability* of Pay-As-You-Go pension schemes."
         ],
         "pt-br": [
           "Ingressei no programa de Duplo Diploma em uma das melhores escolas de engenharia da França, integrante da *Université Paris-Saclay* (13ª no mundo no Shanghai Ranking 2025).",
-          "Disciplinas Principais: *Convergência, Integração e Probabilidade*, *Estatística e Aprendizado de Máquina*, *Otimização*, *Algoritmos e Complexidade* (NP-completude, fluxo máximo), Física Quântica e Finanças Corporativas.",
+          "Disciplinas Principais: *Ciência de Dados Aplicada*, *Finanças Corporativas*, *Sistemas de Informação e Programação*, *Redes e Segurança*, Coding Weeks, Sistemas Eletrônicos, Gestão e Transformação de Empresas e Representação e Análise de Modelos.",
           "Projeto de pesquisa de 1 ano desenvolvendo um *pipeline multi-ômico interpretável de aprendizado de máquina* (SGCCA, Elastic-Net) para prever a localização anatômica de tumores cerebrais pediátricos DIPG em *regimes de alta dimensionalidade*.",
           "Projeto acadêmico modelando um sistema dinâmico de tempo contínuo (EDOs) e *simulação de Redes de Petri* no MATLAB para analisar a *estabilidade fiscal* de sistemas de previdência por repartição."
         ],
         "fr": [
           "Double diplôme dans l'une des meilleures écoles d'ingénieurs de France, membre de l'*Université Paris-Saclay* (13e mondiale selon le classement de Shanghai 2025).",
-          "Cours principaux : *Convergence, intégration et probabilités*, *Statistiques et apprentissage automatique*, *Optimisation*, *Algorithmique et complexité* (NP-complétude, flot maximal), Physique quantique et Finance d'entreprise.",
+          "Cours principaux : *Science des données appliquée*, *Finance d'entreprise*, *Systèmes d'information et programmation*, *Réseaux et sécurité*, Coding Weeks, Systèmes électroniques, Gestion et transformation des entreprises et Représentations et analyse des modèles.",
           "Projet de recherche (1 an) développant un *pipeline d'apprentissage automatique multi-omique interprétable* (SGCCA, Elastic-Net) pour prédire la localisation anatomique des tumeurs cérébrales pédiatriques DIPG en *régime de haute dimensionnalité*.",
           "Projet académique modélisant un système dynamique à temps continu (EDO) et une *simulation de réseaux de Petri* sous MATLAB pour analyser la *stabilité fiscale* des systèmes de retraite par répartition."
         ]
       },
       "briefDescription": {
-        "en": "Double degree student at the *Université Paris-Saclay* (*13th worldwide*), awarded the *BRAFITEC Excellence Scholarship*. Coursework spans *mathematics and algorithms*, complemented by a 1-year research project on *multi-omic machine learning pipelines* and the simulation of *continuous-time dynamical systems*.",
-        "pt-br": "Estudante de duplo diploma na *Université Paris-Saclay* (*13ª no mundo*), contemplado com a *Bolsa de Excelência BRAFITEC*. O currículo abrange *matemática e algoritmos*, complementado por 1 ano de pesquisa em *pipelines de aprendizado de máquina multi-ômicos* e simulação de *sistemas dinâmicos de tempo contínuo*.",
-        "fr": "Étudiant en double diplôme à l'*Université Paris-Saclay* (*13e mondiale*), lauréat de la *Bourse d'excellence BRAFITEC*. Le cursus couvre les *mathématiques et algorithmes*, complété par 1 an de recherche sur des *pipelines d'apprentissage automatique multi-omiques* et la modélisation de *systèmes dynamiques à temps continu*."
+        "en": "Double degree student at the *Université Paris-Saclay* (*13th worldwide*), awarded the *BRAFITEC Excellence Scholarship*. Coursework emphasizes *applied data science*, *information systems & programming*, *networks & security*, and *corporate finance*, complemented by a 1-year research project on *multi-omic machine learning pipelines* and *continuous-time dynamical systems* simulation.",
+        "pt-br": "Estudante de duplo diploma na *Université Paris-Saclay* (*13ª no mundo*), contemplado com a *Bolsa de Excelência BRAFITEC*. O currículo destaca *ciência de dados aplicada*, *sistemas de informação e programação*, *redes e segurança* e *finanças corporativas*, complementado por 1 ano de pesquisa em *pipelines de aprendizado de máquina multi-ômicos* e simulação de *sistemas dinâmicos de tempo contínuo*.",
+        "fr": "Étudiant en double diplôme à l'*Université Paris-Saclay* (*13e mondiale*), lauréat de la *Bourse d'excellence BRAFITEC*. Le cursus met l'accent sur la *science des données appliquée*, les *systèmes d'information et la programmation*, les *réseaux et la sécurité* ainsi que la *finance d'entreprise*, complété par 1 an de recherche sur des *pipelines d'apprentissage automatique multi-omiques* et la modélisation de *systèmes dynamiques à temps continu*."
       },
       "resumeDescription": {
         "en": "Awarded the *BRAFITEC Excellence Scholarship* (2025-2026). Ranked *2nd out of 26 candidates* in the institutional selection, joining a cohort of *100 scholars nationwide* out of 500+ applicants.",
@@ -1220,7 +1229,7 @@
       "institutionUrl": "https://www.ufrgs.br/",
       "timeline": {
         "startDate": "2022-11",
-        "endDate": "2029-12",
+        "endDate": "2028-12",
         "courseworkEndDate": null
       },
       "metadata": {
@@ -1256,25 +1265,28 @@
       },
       "detailedDescription": {
         "en": [
-          "Grade: *9.808/10.0* (GPA 3.927/4.0)",
+          "Grade: *9.808/10.0* (GPA 3.927/4.0; *33 A's across 34 graded courses*).",
           "Core Software Coursework: *Data Structures & Algorithms*, *Operating Systems*, *Artificial Intelligence*, *Machine Learning*, Graph Theory & Combinatorial Analysis, Database Foundations, and Computer Networks.",
-          "Core Hardware Coursework: *Computer Architectures* (0, 1 & 2), *Digital Systems*, Digital Circuits Projects, and Project & Circuits Analysis."
+          "Core Hardware Coursework: *Computer Architectures* (0, 1 & 2), *Digital Systems*, Digital Circuits Projects, and Project & Circuits Analysis.",
+          "Core Mathematics & Physics Coursework (Grade A across all): *Probability & Statistics*, *Numerical Analysis*, *Linear Algebra*, *Differential Equations*, *Applied Mathematics*, Calculus & Analytic Geometry (I & II), Discrete Mathematics, and Electromagnetism."
         ],
         "pt-br": [
-          "Nota: *9,808/10,0* (GPA 3,927/4,0)",
+          "Nota: *9,808/10,0* (GPA 3,927/4,0; *33 conceitos A em 34 disciplinas avaliadas*).",
           "Disciplinas (Software): *Estruturas de Dados e Algoritmos*, *Sistemas Operacionais*, *Inteligência Artificial*, *Aprendizado de Máquina*, Teoria dos Grafos e Análise Combinatória, Fundamentos de Banco de Dados e Redes de Computadores.",
-          "Disciplinas (Hardware): *Arquiteturas de Computadores* (0, 1 e 2), *Sistemas Digitais*, Projetos de Circuitos Digitais e Análise de Projetos e Circuitos."
+          "Disciplinas (Hardware): *Arquiteturas de Computadores* (0, 1 e 2), *Sistemas Digitais*, Projetos de Circuitos Digitais e Análise de Projetos e Circuitos.",
+          "Disciplinas (Matemática e Física, conceito A em todas): *Probabilidade e Estatística*, *Cálculo Numérico*, *Álgebra Linear*, *Equações Diferenciais*, *Matemática Aplicada*, Cálculo e Geometria Analítica (I e II), Matemática Discreta e Eletromagnetismo."
         ],
         "fr": [
-          "Note : *9,808/10,0* (GPA 3,927/4,0)",
+          "Note : *9,808/10,0* (GPA 3,927/4,0 ; *33 notes A sur 34 cours évalués*).",
           "Cours principaux (Logiciel) : *Structures de données et algorithmes*, *Systèmes d'exploitation*, *Intelligence artificielle*, *Apprentissage automatique*, Théorie des graphes et analyse combinatoire, Fondamentaux des bases de données et Réseaux informatiques.",
-          "Cours principaux (Matériel) : *Architectures d'ordinateurs* (0, 1 et 2), *Systèmes numériques*, Projets de circuits numériques et Analyse de projets et circuits."
+          "Cours principaux (Matériel) : *Architectures d'ordinateurs* (0, 1 et 2), *Systèmes numériques*, Projets de circuits numériques et Analyse de projets et circuits.",
+          "Cours principaux (Mathématiques et Physique, note A dans tous les cours) : *Probabilités et statistiques*, *Analyse numérique*, *Algèbre linéaire*, *Équations différentielles*, *Mathématiques appliquées*, Calcul différentiel et géométrie analytique (I et II), Mathématiques discrètes et Électromagnétisme."
         ]
       },
       "briefDescription": {
-        "en": "Admitted to the *Computer Engineering* program, maintaining a *GPA of 3.927/4.0*. Mastered a curriculum bridging *low-level hardware design* (*Computer Architectures*, *Digital Systems*) with *software engineering* and *Machine Learning*.",
-        "pt-br": "Ingressei no programa de *Engenharia de Computação*, mantendo um *GPA de 3,927/4,0*. Dominei um currículo que une *design de hardware de baixo nível* (*Arquiteturas de Computadores*, *Sistemas Digitais*) com *engenharia de software* e *Aprendizado de Máquina*.",
-        "fr": "Admission au programme d'*ingénierie informatique*, avec maintien d'un *GPA de 3,927/4,0*. Maîtrise d'un cursus alliant la *conception matérielle bas niveau* (*architectures d'ordinateurs*, *systèmes numériques*) à l'*ingénierie logicielle* et à l'*apprentissage automatique*."
+        "en": "Admitted to the *Computer Engineering* program, maintaining a *GPA of 3.927/4.0* (*33 A's across 34 graded courses*). Mastered a curriculum bridging *applied mathematics & probability*, *low-level hardware design* (*Computer Architectures*, *Digital Systems*), *software engineering*, and *Machine Learning*.",
+        "pt-br": "Ingressei no programa de *Engenharia de Computação*, mantendo um *GPA de 3,927/4,0* (*33 conceitos A em 34 disciplinas avaliadas*). Dominei um currículo que une *matemática aplicada e probabilidade*, *design de hardware de baixo nível* (*Arquiteturas de Computadores*, *Sistemas Digitais*), *engenharia de software* e *Aprendizado de Máquina*.",
+        "fr": "Admission au programme d'*ingénierie informatique*, avec maintien d'un *GPA de 3,927/4,0* (*33 notes A sur 34 cours évalués*). Maîtrise d'un cursus alliant *mathématiques appliquées et probabilités*, *conception matérielle bas niveau* (*architectures d'ordinateurs*, *systèmes numériques*), *ingénierie logicielle* et *apprentissage automatique*."
       },
       "resumeDescription": {
         "en": "Grade: *9.808/10.0* (GPA 3.927/4.0). Admitted to the Computer Engineering program via the annual vestibular entrance exams *(5 to 8 candidates per available spot)*.",
@@ -1454,61 +1466,6 @@
         "en": "Completed *140 hours* of *English language coursework*.",
         "pt-br": "Concluí *140 horas* de *estudos de proficiência na língua inglesa*.",
         "fr": "Réalisation de *140 heures* de *cours de perfectionnement en langue anglaise*."
-      }
-    },
-    {
-      "_id": "6a99db597fc8019f7155bdbb",
-      "institutionUrl": "https://colegiosmaristas.com.br/pio-xii-novo-hamburgo",
-      "timeline": {
-        "startDate": "2009-02",
-        "endDate": "2017-12",
-        "courseworkEndDate": null
-      },
-      "metadata": {
-        "ongoing": false,
-        "showOnWebsite": false,
-        "type": "degree"
-      },
-      "degree": {
-        "en": "Middle School Diploma",
-        "pt-br": "Diploma de Ensino Fundamental",
-        "fr": "Diplôme d'études secondaires"
-      },
-      "institution": {
-        "en": "Colégio Marista Pio XII",
-        "pt-br": "Colégio Marista Pio XII",
-        "fr": "Colégio Marista Pio XII"
-      },
-      "country": {
-        "en": "Brazil",
-        "pt-br": "Brasil",
-        "fr": "Brésil"
-      },
-      "highlights": {
-        "en": [
-          "Exhibited two technical prototypes (an *Arduino Breathalyzer System* and a custom JavaScript/HTML *School Content Management App*) at the *Mostratec Júnior International Science Fair* (2015 & 2016)."
-        ],
-        "pt-br": [
-          "Exibi dois protótipos técnicos (um *Sistema de Bafômetro Arduino* e um *Aplicativo de Gestão de Conteúdo Escolar* em JavaScript/HTML) na *Feira Internacional de Ciências Mostratec Júnior* (2015 e 2016)."
-        ],
-        "fr": [
-          "Présentation de deux prototypes techniques (un *système d’éthylotest Arduino* et une *application de gestion de contenu scolaire* en JavaScript/HTML) au *Salon international des sciences Mostratec Júnior* (2015 et 2016)."
-        ]
-      },
-      "detailedDescription": {
-        "en": [],
-        "pt-br": [],
-        "fr": []
-      },
-      "briefDescription": {
-        "en": "Exhibited *two technical prototypes* (an *Arduino Breathalyzer System* and a custom *School Content Management App*) at the *Mostratec Júnior International Science Fair*.",
-        "pt-br": "Exibi *dois protótipos técnicos* (um *Sistema de Bafômetro Arduino* e um *Aplicativo de Gestão de Conteúdo Escolar* personalizado) na *Feira Internacional de Ciências Mostratec Júnior*.",
-        "fr": "Présentation de *deux prototypes techniques* (un *système d’éthylotest Arduino* et une *application de gestion de contenu scolaire* personnalisée) au *Salon international des sciences Mostratec Júnior*."
-      },
-      "resumeDescription": {
-        "en": "Exhibited *two technical prototypes* (an *Arduino Breathalyzer System* and a custom *School Content Management App*) at the *Mostratec Júnior International Science Fair*.",
-        "pt-br": "Exibi *dois protótipos técnicos* (um *Sistema de Bafômetro Arduino* e um *Aplicativo de Gestão de Conteúdo Escolar* personalizado) na *Feira Internacional de Ciências Mostratec Júnior*.",
-        "fr": "Présentation de *deux prototypes techniques* (un *système d’éthylotest Arduino* et une *application de gestion de contenu scolaire* personnalisée) au *Salon international des sciences Mostratec Júnior*."
       }
     }
   ],
@@ -1697,46 +1654,52 @@
       ]
     },
     {
-      "_id": "6a99809a7fc8019f7155bdb0",
-      "url": "https://github.com/PLLima/ThirdPerson-TowerDefense/",
+      "_id": "6af01a2b3c4d5e6f708192a3",
+      "url": "https://github.com/PLLima/Anubis",
       "timeline": {
-        "startDate": "2025-05",
-        "endDate": "2025-07"
+        "startDate": "2026-10",
+        "endDate": "2026-10"
       },
       "metadata": {
         "showOnWebsite": true,
         "priorityScore": 6
       },
       "name": {
-        "en": "3D Tower Defense Engine",
-        "pt-br": "Motor 3D de Tower Defense",
-        "fr": "Moteur 3D de Tower Defense"
+        "en": "Anubis – 2D Narrative Puzzle Game",
+        "pt-br": "Anubis – Jogo Puzzle Narrativo 2D",
+        "fr": "Anubis – Jeu de réflexion narratif 2D"
       },
       "briefDescription": {
-        "en": "Co-developed a third-person real-time strategy game in a 2-person team over *2 months* using *C++* and *OpenGL*, processing geometries of *10,000 faces* governed by a strict *time-step game loop*.",
-        "pt-br": "Co-desenvolvi um jogo de estratégia em tempo real em terceira pessoa em uma equipe de 2 pessoas ao longo de *2 meses* utilizando *C++* e *OpenGL*, processando geometrias de *10.000 faces* com um *game loop de passo de tempo fixo*.",
-        "fr": "Co-développement d'un jeu de stratégie en temps réel à la troisième personne en équipe de 2 personnes sur *2 mois* utilisant *C++* et *OpenGL*, avec traitement de géométries (*10 000 faces*) régies par une *boucle de jeu à pas de temps fixe*."
+        "en": "Led a 4-person team as *Head Programmer* to architect a 2D UI-driven narrative puzzle game in *Unity (C#)* in *under 24 hours*, winning *1st Place* out of *20+ teams* (*50+ participants*) at the *CStudio Game Jam 2026*.",
+        "pt-br": "Atuei como *Programador Principal* em uma equipe de 4 pessoas para arquitetar um jogo puzzle narrativo 2D em *Unity (C#)* em *menos de 24 horas*, conquistando o *1º Lugar* entre *mais de 20 equipes* (*50+ participantes*) na *CStudio Game Jam 2026*.",
+        "fr": "Direction de la programmation au sein d'une équipe de 4 personnes pour concevoir un jeu de réflexion narratif 2D sous *Unity (C#)* en *moins de 24 heures*, remportant la *1re Place* sur *plus de 20 équipes* (*plus de 50 participants*) lors de la *CStudio Game Jam 2026*."
       },
       "detailedDescription": {
         "en": [
-          "Co-developed a third-person real-time strategy game in a 2-person team over *2 months* using *C++* and *OpenGL*, processing geometries of *10,000 faces* with Gouraud and Blinn-Phong lighting models.",
-          "Engineered custom bounding-box *collision detection algorithms* and dynamic enemy pathfinding utilizing *Bezier curves* governed by a strict *time-step game loop*."
+          "Led a 4-person development team as *Head Programmer* to build a single-scene, UI-driven 2D narrative puzzle game from scratch in *24 hours* using *Unity and C#*, winning *1st Place* out of *20+ teams* (*50+ participants*) before an industry jury from *Ubisoft, Voodoo, and Madbox*.",
+          "Architected a decoupled, event-driven *Finite State Machine* (*10 game states*) using C# observer delegates and *Unity ScriptableObjects*, isolating randomized narrative branching from core execution logic.",
+          "Engineered interactive text-link parsing via *TextMeshPro utilities* for real-time clue extraction, alongside coroutine-based *SmoothStep* procedural animations and drag-and-drop deliberation mechanics."
         ],
         "pt-br": [
-          "Co-desenvolvi um jogo de estratégia em tempo real em terceira pessoa em uma equipe de 2 pessoas ao longo de *2 meses* utilizando *C++* e *OpenGL*, processando geometrias de *10.000 faces* com modelos de iluminação de Gouraud e Blinn-Phong.",
-          "Projetei algoritmos personalizados de detecção de colisão *bounding-box* e *pathfinding* dinâmico de inimigos utilizando *curvas de Bézier*, regidos por um *game loop de passo de tempo fixo*."
+          "Liderei o desenvolvimento em uma equipe de 4 pessoas como *Programador Principal* para construir do zero, em *24 horas*, um jogo puzzle narrativo 2D orientado a UI utilizando *Unity e C#*, conquistando o *1º Lugar* entre *mais de 20 equipes* (*50+ participantes*) perante um júri da *Ubisoft, Voodoo e Madbox*.",
+          "Arquitetei uma *Máquina de Estados Finitos* desacoplada e orientada a eventos (*10 estados de jogo*) utilizando *delegates* em C# e *ScriptableObjects da Unity*, isolando a ramificação narrativa aleatória da lógica central de execução.",
+          "Projetei um sistema de *parsing* de links de texto interativos via *utilitários do TextMeshPro* para extração de pistas em tempo real, aliado a animações procedurais via *Coroutines* (*SmoothStep*) e mecânicas de deliberação *drag-and-drop*."
         ],
         "fr": [
-          "Co-développement d'un jeu de stratégie en temps réel à la troisième personne en équipe de 2 personnes sur *2 mois* en utilisant *C++* et *OpenGL*, avec traitement de géométries (*10 000 faces*) et modèles d'illumination de Gouraud et Blinn-Phong.",
-          "Conception d'algorithmes personnalisés de détection de collisions par boîtes englobantes et de pathfinding dynamique utilisant des *courbes de Bézier*, régis par une *boucle de jeu à pas de temps fixe*."
+          "Direction technique d'une équipe de 4 personnes en tant que *programmeur principal* pour développer de zéro, en *24 heures*, un jeu de réflexion narratif 2D orienté interface sous *Unity et C#*, remportant la *1re Place* sur *plus de 20 équipes* (*plus de 50 participants*) devant un jury d'experts d'*Ubisoft, Voodoo et Madbox*.",
+          "Conception d'une *machine à états finis* découplée et orientée événements (*10 états de jeu*) exploitant les délégués C# et les *ScriptableObjects Unity*, séparant la logique d'exécution des scénarios narratifs aléatoires.",
+          "Développement d'un système d'analyse de liens textuels interactifs via les *utilitaires TextMeshPro* pour l'extraction d'indices en temps réel, couplé à des animations procédurales par coroutines (*SmoothStep*) et des mécaniques de délibération en glisser-déposer."
         ]
       },
       "techStackRefs": [
-        "6a99809a7fc8019f7155bd8b",
+        "6af01a2b3c4d5e6f708192a1",
+        "6af01a2b3c4d5e6f708192a2",
         "6a99809a7fc8019f7155bd9a",
-        "6aaebd8ff71edc1048250747",
         "6a99809a7fc8019f7155bd98",
-        "6aaebd8ff71edc104825074e"
+        "6a99809a7fc8019f7155bd92",
+        "6a99809a7fc8019f7155bda6",
+        "6aaebd8ff71edc104825074e",
+        "6aaebd8ff71edc104825074f"
       ]
     },
     {
@@ -1782,277 +1745,6 @@
         "6a99809a7fc8019f7155bd8c",
         "6a99809a7fc8019f7155bd99",
         "6a99809a7fc8019f7155bda2"
-      ]
-    },
-    {
-      "_id": "6a99809a7fc8019f7155bdb2",
-      "url": "https://github.com/brunosag/terraINF",
-      "timeline": {
-        "startDate": "2023-02",
-        "endDate": "2023-05"
-      },
-      "metadata": {
-        "showOnWebsite": false,
-        "priorityScore": 4
-      },
-      "name": {
-        "en": "TerraINF – Mining Platform Game",
-        "pt-br": "TerraINF – Jogo de Plataforma e Mineração",
-        "fr": "TerraINF – Jeu de plateforme et de minage"
-      },
-      "briefDescription": {
-        "en": "Dedicated *50+ hours* in a 3-person team to engineer a single-player platform game utilizing *pure C*, developing an integrated *mouse-supported level creator* and dynamic energy mechanics across *3+ progressively difficult stages*.",
-        "pt-br": "Dediquei *mais de 50 horas* em uma equipe de 3 pessoas para projetar um jogo de plataforma single-player utilizando *C puro*, desenvolvendo um *criador de níveis com suporte a mouse* e mecânicas dinâmicas de energia em *mais de 3 estágios*.",
-        "fr": "Investissement de *plus de 50 heures* au sein d'une équipe de 3 personnes pour concevoir un jeu de plateforme en solo utilisant du *C pur*, développant un *créateur de niveaux compatible avec la souris* et des mécaniques d'énergie dynamiques sur *plus de 3 étapes*."
-      },
-      "detailedDescription": {
-        "en": [
-          "Dedicated *50+ hours* in a 3-person team to engineer a single-player platform game utilizing *pure C*, establishing strong fundamentals in low-level game programming.",
-          "Developed an integrated *level creator* featuring direct mouse input support for layout drawing, alongside a dynamic level selector for *3+ progressively difficult stages*.",
-          "Implemented game mechanics including ladder-based vertical mobility, strict energy depletion constraints, and a health penalty system triggered by fall damage."
-        ],
-        "pt-br": [
-          "Dediquei *mais de 50 horas* em uma equipe de 3 pessoas para projetar um jogo de plataforma single-player utilizando *C puro*, estabelecendo fortes fundamentos em programação de jogos de baixo nível.",
-          "Desenvolvi um *criador de níveis* integrado com suporte à entrada direta do mouse para desenho de layouts, juntamente com um seletor dinâmico de níveis para *mais de 3 estágios de dificuldade progressiva*.",
-          "Implementei mecânicas de jogo, incluindo mobilidade vertical baseada em escadas, restrições estritas de esgotamento de energia e um sistema de penalidade de saúde acionado por dano de queda."
-        ],
-        "fr": [
-          "Investissement de *plus de 50 heures* au sein d'une équipe de 3 personnes pour concevoir un jeu de plateforme en solo utilisant du *C pur*, établissant de solides bases en programmation de jeux bas niveau.",
-          "Développement d'un *créateur de niveaux* intégré offrant une prise en charge directe de la souris pour le dessin de la disposition, ainsi qu'un sélecteur de niveau dynamique pour *plus de 3 étapes de difficulté progressive*.",
-          "Implémentation de mécaniques de jeu, incluant une mobilité verticale basée sur des échelles, des contraintes strictes d'épuisement de l'énergie et un système de pénalité de santé déclenché par les dégâts de chute."
-        ]
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bd8d",
-        "6a99809a7fc8019f7155bd9a",
-        "6aaebd8ff71edc104825074e"
-      ]
-    },
-    {
-      "_id": "6a99f28d64161691115e9aee",
-      "url": "https://github.com/PLLima/Car-Fuel-Efficiency-Predictor",
-      "timeline": {
-        "startDate": "2024-10",
-        "endDate": "2024-12"
-      },
-      "metadata": {
-        "showOnWebsite": false,
-        "priorityScore": 3
-      },
-      "name": {
-        "en": "Fuel Consumption Prediction",
-        "pt-br": "Previsão de Consumo de Combustível",
-        "fr": "Prévision de Consommation de Carburant"
-      },
-      "briefDescription": {
-        "en": "Developed a machine learning pipeline using *Scikit-Learn* to predict vehicle fuel consumption across *500+ instances*, evaluating *5+ regression algorithms* to achieve a *1.6111 test MSE* using *Linear Regression*.",
-        "pt-br": "Desenvolvi um pipeline de aprendizado de máquina utilizando *Scikit-Learn* para prever o consumo de combustível em *mais de 500 instâncias*, avaliando *mais de 5 algoritmos* para alcançar um *MSE de teste de 1,6111* usando *Regressão Linear*.",
-        "fr": "Développement d'un pipeline d'apprentissage automatique via *Scikit-Learn* pour prédire la consommation de carburant sur *plus de 500 instances*, évaluant *plus de 5 algorithmes* pour atteindre un *MSE de test de 1,6111* avec la *Régression Linéaire*."
-      },
-      "detailedDescription": {
-        "en": [
-          "Developed an end-to-end machine learning model using *Scikit-Learn* to predict vehicle fuel consumption (MPG) across a structured dataset of *500+ instances*.",
-          "Conducted Exploratory Data Analysis (EDA) and established a preprocessing pipeline including One-Hot Encoding, Min-Max normalization, and IQR outlier filtering.",
-          "Evaluated and tuned hyperparameters for *5+ regression algorithms* (including Random Forest and Neural Networks) via GridSearchCV, demonstrating *Linear Regression's* superior generalization with a *1.6111 test MSE*."
-        ],
-        "pt-br": [
-          "Desenvolvi um modelo de aprendizado de máquina de ponta a ponta usando *Scikit-Learn* para prever o consumo de combustível de veículos (MPG) em um conjunto de dados estruturado de *mais de 500 instâncias*.",
-          "Realizei Análise Exploratória de Dados (EDA) e estabeleci um pipeline de pré-processamento, incluindo One-Hot Encoding, normalização Min-Max e filtragem de outliers por IQR.",
-          "Avaliei e otimizei hiperparâmetros para *mais de 5 algoritmos de regressão* (incluindo Random Forest e Redes Neurais) via GridSearchCV, demonstrando a generalização superior da *Regressão Linear* com um *MSE de teste de 1,6111*."
-        ],
-        "fr": [
-          "Développement d'un modèle d'apprentissage automatique de bout en bout utilisant *Scikit-Learn* pour prédire la consommation de carburant des véhicules (MPG) sur un ensemble de données structuré de *plus de 500 instances*.",
-          "Réalisation d'une Analyse Exploratoire des Données (EDA) et établissement d'un pipeline de prétraitement incluant One-Hot Encoding, normalisation Min-Max et filtrage des valeurs aberrantes par IQR.",
-          "Évaluation et optimisation des hyperparamètres pour *plus de 5 algorithmes de régression* (incluant Random Forest et Réseaux de Neurones) via GridSearchCV, démontrant la généralisation supérieure de la *Régression Linéaire* avec un *MSE de test de 1,6111*."
-        ]
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bda1",
-        "6a99809a7fc8019f7155bd91",
-        "6a99809a7fc8019f7155bd8a"
-      ]
-    },
-    {
-      "_id": "6a99f28d64161691115e9aef",
-      "url": "https://github.com/PLLima/Text-to-Music-Converter",
-      "timeline": {
-        "startDate": "2024-06",
-        "endDate": "2024-08"
-      },
-      "metadata": {
-        "showOnWebsite": false,
-        "priorityScore": 2
-      },
-      "name": {
-        "en": "Text-to-Music Converter",
-        "pt-br": "Conversor Texto para Música",
-        "fr": "Convertisseur Texte en Musique"
-      },
-      "briefDescription": {
-        "en": "Managed the software engineering lifecycle within a 3-person team (*50+ hours*) to develop an application utilizing the *SCAMP library*, generating algorithmic *MIDI/audio compositions* with a *7-screen Tkinter interface* and *20+ unit tests*.",
-        "pt-br": "Gerenciei o ciclo de engenharia de software em uma equipe de 3 pessoas (*50+ horas*) desenvolvendo um aplicativo com a *biblioteca SCAMP*, gerando *composições MIDI/áudio* com uma *interface Tkinter de 7 telas* e *20+ testes unitários*.",
-        "fr": "Gestion du cycle d'ingénierie logicielle en équipe de 3 personnes (*plus de 50 heures*) développant une application avec la *bibliothèque SCAMP*, générant des *compositions MIDI/audio* avec une *interface Tkinter à 7 écrans* et *plus de 20 tests unitaires*."
-      },
-      "detailedDescription": {
-        "en": [
-          "Managed the software engineering lifecycle within a 3-person team (dedicating *50+ hours*), generating class diagrams, designing interfaces, and producing technical reports.",
-          "Designed a *7-screen graphical user interface* via *Tkinter*, allowing users to input text, dynamically configure musical parameters, and instantly generate algorithmic *MIDI/audio compositions* using the SCAMP library.",
-          "Guaranteed system reliability and logic integrity by designing and executing a automated testing suite comprising *20+ individual unit tests*."
-        ],
-        "pt-br": [
-          "Gerenciei o ciclo de vida de engenharia de software em uma equipe de 3 pessoas (dedicando *mais de 50 horas*), gerando diagramas de classe, projetando interfaces e produzindo relatórios técnicos.",
-          "Projetei uma *interface gráfica de usuário de 7 telas* via *Tkinter*, permitindo aos usuários inserir texto, configurar dinamicamente parâmetros musicais e gerar instantaneamente *composições MIDI/áudio* algorítmicas usando a biblioteca SCAMP.",
-          "Garanti a confiabilidade do sistema e a integridade da lógica projetando e executando um conjunto de testes automatizados compreendendo *mais de 20 testes unitários individuais*."
-        ],
-        "fr": [
-          "Gestion du cycle de vie de l'ingénierie logicielle au sein d'une équipe de 3 personnes (investissement de *plus de 50 heures*), avec création de diagrammes de classes, conception d'interfaces et production de rapports techniques.",
-          "Conception d'une *interface utilisateur graphique à 7 écrans* via *Tkinter*, permettant aux utilisateurs de saisir du texte, de configurer dynamiquement des paramètres musicaux et de générer instantanément des *compositions MIDI/audio* algorithmiques via la bibliothèque SCAMP.",
-          "Garantie de la fiabilité du système et de l'intégrité de la logique en concevant et en exécutant une suite de tests automatisés comprenant *plus de 20 tests unitaires individuels*."
-        ]
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bd8a",
-        "6a99809a7fc8019f7155bda6",
-        "6a99809a7fc8019f7155bda4",
-        "6aade3c8f436d26fa05c696f"
-      ]
-    },
-    {
-      "_id": "6a99f28d64161691115e9af0",
-      "url": "https://github.com/PLLima/Nokia_5110_Display_Library_for_STM32F4xx",
-      "timeline": {
-        "startDate": "2021-07",
-        "endDate": "2021-11"
-      },
-      "metadata": {
-        "showOnWebsite": false,
-        "priorityScore": 1
-      },
-      "name": {
-        "en": "Nokia 5110 Display Library for STM32F4xx",
-        "pt-br": "Biblioteca do Display Nokia 5110 para STM32F4xx",
-        "fr": "Bibliothèque d'écran Nokia 5110 pour STM32F4xx"
-      },
-      "briefDescription": {
-        "en": "Authored a static C library targeting *STM32F4xx microcontrollers*, developing *25+ user functions*, *5+ ASCII fonts*, and manually translating *5+ images into hexadecimal* as release examples for users.",
-        "pt-br": "Escrevi uma biblioteca estática em C abrangente visando *microcontroladores STM32F4xx*, desenvolvendo *mais de 25 funções*, *5+ fontes ASCII*, e traduzindo *5+ imagens para hexadecimal* como exemplos para os usuários.",
-        "fr": "Création d'une bibliothèque statique C ciblant les *microcontrôleurs STM32F4xx*, développant *plus de 25 fonctions*, *plus de 5 polices ASCII*, et traduisant *plus de 5 images en hexadécimal* comme exemples complets pour les utilisateurs."
-      },
-      "detailedDescription": {
-        "en": [
-          "Authored a static C library for the Nokia 5110 LCD Display targeting *STM32F4xx microcontrollers* utilizing *hardware SPI* and *HAL drivers*.",
-          "Engineered support for both blocking and non-blocking (*interrupts/DMA*) transmission modes, optimizing *CPU utilization* and memory management.",
-          "Developed *25+ distinct user functions* to manage advanced display capabilities, including on-the-fly pinout configuration, *5+ customizable ASCII fonts*, and manually translating *5+ images into hexadecimal* as reference examples for users."
-        ],
-        "pt-br": [
-          "Escrevi uma biblioteca estática em C para o Display LCD Nokia 5110 visando *microcontroladores STM32F4xx* utilizando *SPI de hardware* e *drivers HAL*.",
-          "Projetei suporte para modos de transmissão bloqueantes e não-bloqueantes (*interrupções/DMA*), otimizando a *utilização da CPU* e o gerenciamento de memória.",
-          "Desenvolvi *mais de 25 funções de usuário distintas* para gerenciar recursos avançados de exibição, incluindo configuração de pinagem em tempo real, *mais de 5 fontes ASCII personalizáveis* e traduzindo manualmente *mais de 5 imagens para hexadecimal* como exemplos de referência para os usuários."
-        ],
-        "fr": [
-          "Création d'une bibliothèque statique C pour l'écran LCD Nokia 5110 ciblant les *microcontrôleurs STM32F4xx* utilisant *SPI matériel* et les *pilotes HAL*.",
-          "Conception de la prise en charge des modes de transmission bloquants et non bloquants (*interruptions/DMA*), optimisant l'*utilisation du processeur* et la gestion de la mémoire.",
-          "Développement de *plus de 25 fonctions utilisateur distinctes* pour gérer des capacités d'affichage avancées, incluant la configuration des broches à la volée, *plus de 5 polices ASCII personnalisables* et la traduction manuelle de *plus de 5 images en hexadécimal* comme exemples de référence pour les utilisateurs."
-        ]
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bd8d",
-        "6aade3c8f436d26fa05c6971",
-        "6aade3c8f436d26fa05c6970",
-        "6a99809a7fc8019f7155bda4"
-      ]
-    },
-    {
-      "_id": "6a99f28d64161691115e9af1",
-      "url": "",
-      "timeline": {
-        "startDate": "2016-03",
-        "endDate": "2016-10"
-      },
-      "metadata": {
-        "showOnWebsite": false,
-        "priorityScore": 0
-      },
-      "name": {
-        "en": "Arduino Breathalyzer System",
-        "pt-br": "Sistema de Bafômetro Arduino",
-        "fr": "Système d'Éthylotest Arduino"
-      },
-      "briefDescription": {
-        "en": "Collaborated in a 4-person team over *6+ months* to construct a functional *Arduino Uno* breathalyzer prototype, authoring a *50+ page scientific dissertation* and pitching to *150+ attendees* at the *Mostratec Júnior 2016 International Science Fair*.",
-        "pt-br": "Colaborei em uma equipe de 4 pessoas por *mais de 6 meses* para construir um protótipo de bafômetro *Arduino Uno*, elaborando uma *dissertação de mais de 50 páginas* e apresentando para *mais de 150 participantes* na *Mostratec Júnior 2016*.",
-        "fr": "Collaboration en équipe de 4 sur *plus de 6 mois* pour construire un prototype d'éthylotest *Arduino Uno*, rédigeant un *mémoire de plus de 50 pages* et le présentant à *plus de 150 participants* au *Salon International Mostratec Júnior 2016*."
-      },
-      "detailedDescription": {
-        "en": [
-          "Collaborated within a 4-person team over *6+ months* to construct a breathalyzer prototype utilizing an *Arduino Uno* architecture.",
-          "Authored a *50+ page scientific dissertation* detailing the bibliographic research, component methodology, and analytical results.",
-          "Exhibited the project at the *Mostratec Júnior 2016 International Science Fair*, presenting the hardware logic and findings to an audience of *150+ attendees* over 4 days."
-        ],
-        "pt-br": [
-          "Colaborei em uma equipe de 4 pessoas ao longo de *mais de 6 meses* para construir um protótipo de bafômetro utilizando uma arquitetura *Arduino Uno*.",
-          "Elaborei uma *dissertação científica de mais de 50 páginas* detalhando a pesquisa bibliográfica, metodologia de componentes e resultados analíticos.",
-          "Exibi o projeto na *Feira Internacional de Ciências Mostratec Júnior 2016*, apresentando a lógica de hardware e descobertas para um público de *mais de 150 participantes* ao longo de 4 dias."
-        ],
-        "fr": [
-          "Collaboration au sein d'une équipe de 4 personnes sur *plus de 6 mois* pour construire un prototype d'éthylotest utilisant une architecture *Arduino Uno*.",
-          "Rédaction d'un *mémoire scientifique de plus de 50 pages* détaillant la recherche bibliographique, la méthodologie des composants et les résultats analytiques.",
-          "Présentation du projet au *Salon International des Sciences Mostratec Júnior 2016*, avec présentation de la logique matérielle et des résultats à un public de *plus de 150 participants* sur 4 jours."
-        ]
-      },
-      "techStackRefs": [
-        "6aade3c8f436d26fa05c6972",
-        "6a99809a7fc8019f7155bd8b",
-        "6a99809a7fc8019f7155bd9b",
-        "6aaebd8ff71edc104825074d",
-        "6aaebd8ff71edc104825074e",
-        "6a99809a7fc8019f7155bda4"
-      ]
-    },
-    {
-      "_id": "6a99f28d64161691115e9af2",
-      "url": "",
-      "timeline": {
-        "startDate": "2015-03",
-        "endDate": "2015-10"
-      },
-      "metadata": {
-        "showOnWebsite": false,
-        "priorityScore": 0
-      },
-      "name": {
-        "en": "School Content Management App",
-        "pt-br": "Aplicativo de Gestão de Conteúdo Escolar",
-        "fr": "Application de Gestion de Contenu Scolaire"
-      },
-      "briefDescription": {
-        "en": "Co-developed a centralized educational management platform using pure *JavaScript, HTML, and CSS* over *6+ months*, authoring a *50+ page scientific document* and pitching to *150+ attendees* at the *Mostratec Júnior 2015 International Science Fair*.",
-        "pt-br": "Co-desenvolvi uma plataforma de gestão educacional em *JavaScript, HTML e CSS* puro por *mais de 6 meses*, elaborando um *documento científico de mais de 50 páginas* e apresentando a *150+ participantes* na *Mostratec Júnior 2015*.",
-        "fr": "Co-développement d'une plateforme de gestion éducative en *JavaScript, HTML et CSS* pur sur *plus de 6 mois*, rédigeant un *document scientifique de plus de 50 pages* et la présentant à *150+ participants* au *Salon Mostratec Júnior 2015*."
-      },
-      "detailedDescription": {
-        "en": [
-          "Co-developed a centralized educational management platform within a 4-person team over *6+ months*, utilizing pure *JavaScript, HTML, and CSS* to track academic assignments, schedules, and events.",
-          "Authored a *50+ page scientific document* outlining the software engineering methodology, bibliographical research, and platform architecture.",
-          "Exhibited the application at the *Mostratec Júnior 2015 International Science Fair*, pitching the platform's utility and technical design to *150+ attendees* over 4 days."
-        ],
-        "pt-br": [
-          "Co-desenvolvi uma plataforma de gestão educacional centralizada em uma equipe de 4 pessoas ao longo de *mais de 6 meses*, utilizando *JavaScript puro, HTML e CSS* para rastrear tarefas acadêmicas, horários e eventos.",
-          "Elaborei um *documento científico de mais de 50 páginas* descrevendo a metodologia de engenharia de software, pesquisa bibliográfica e arquitetura da plataforma.",
-          "Exibi o aplicativo na *Feira Internacional de Ciências Mostratec Júnior 2015*, apresentando a utilidade e o design técnico da plataforma para *mais de 150 participantes* ao longo de 4 dias."
-        ],
-        "fr": [
-          "Co-développement d'une plateforme de gestion éducative centralisée au sein d'une équipe de 4 personnes sur *plus de 6 mois*, utilisant *JavaScript pur, HTML et CSS* pour suivre les devoirs académiques, les horaires et les événements.",
-          "Rédaction d'un *document scientifique de plus de 50 pages* décrivant la méthodologie d'ingénierie logicielle, la recherche bibliographique et l'architecture de la plateforme.",
-          "Présentation de l'application au *Salon International des Sciences Mostratec Júnior 2015*, avec présentation de l'utilité et de la conception technique de la plateforme à *plus de 150 participants* sur 4 jours."
-        ]
-      },
-      "techStackRefs": [
-        "6aade3c8f436d26fa05c696b",
-        "6a99809a7fc8019f7155bd8f",
-        "6aaebd8ff71edc104825074d",
-        "6aaebd8ff71edc104825074e",
-        "6a99809a7fc8019f7155bda4"
       ]
     }
   ],
@@ -2101,12 +1793,100 @@
           "Accompagnement de *plus de 30 étudiants* sur une période de 6 mois dans la résolution et l'assimilation de la logique de *plus de 100 exercices complexes*, pour une amélioration directe de leurs résultats académiques."
         ]
       }
+    },
+    {
+      "_id": "6ada322d18af5ef4a3bb0327",
+      "organizationUrl": "https://www.centralesupelec.fr/",
+      "timeline": {
+        "startDate": "2026-09",
+        "endDate": "2026-10"
+      },
+      "metadata": {
+        "showOnWebsite": true
+      },
+      "roleTitle": {
+        "en": "Urban Solidarity Volunteer",
+        "pt-br": "Voluntário em Solidariedade Urbana",
+        "fr": "Bénévole en solidarité urbaine"
+      },
+      "organization": {
+        "en": "Help Out CentraleSupélec",
+        "pt-br": "Help Out CentraleSupélec",
+        "fr": "Help Out CentraleSupélec"
+      },
+      "location": {
+        "en": "France",
+        "pt-br": "França",
+        "fr": "France"
+      },
+      "briefDescription": {
+        "en": "Dedicated *20 hours across 6 nocturnal patrols* in Paris (*30+ km on foot*), managing logistics and distributing essential care packages directly to *40+ individuals experiencing homelessness*.",
+        "pt-br": "Dediquei *20 horas ao longo de 6 rondas noturnas* em Paris (*mais de 30 km a pé*), gerenciando a logística e distribuindo kits de emergência para *mais de 40 pessoas em situação de rua*.",
+        "fr": "Réalisation de *20 heures d'action solidaire lors de 6 maraudes nocturnes* à Paris (*30+ km à pied*), assurant la logistique et la distribution de kits de première nécessité auprès de *plus de 40 personnes sans domicile fixe*."
+      },
+      "detailedDescription": {
+        "en": [
+          "Completed *20 hours of volunteer service* across *6 nocturnal outreach patrols* in Paris, commuting from Gif-sur-Yvette and covering *5+ km on foot per mission*.",
+          "Managed the inventory preparation and on-the-ground distribution of essential care packages (warm food, thermal garments, and hygiene items), directly assisting *6--7 vulnerable individuals per night* (*40+ people in total*).",
+          "Engaged in empathetic active listening and dialogue with individuals experiencing homelessness, breaking social isolation and establishing meaningful trusting relationships on the ground."
+        ],
+        "pt-br": [
+          "Dediquei *20 horas de serviço voluntário* distribuídas em *6 rondas noturnas* em Paris a partir de Gif-sur-Yvette, percorrendo *mais de 5 km a pé por missão*.",
+          "Coordenei a preparação logística e a entrega direta de kits de primeira necessidade (alimentos quentes, agasalhos e itens de higiene), prestando auxílio a *6 a 7 pessoas vulneráveis por ronda* (*mais de 40 pessoas no total*).",
+          "Promovi escuta ativa e diálogo acolhedor com indivíduos em situação de rua, criando laços de confiança e contribuindo para reduzir o isolamento social."
+        ],
+        "fr": [
+          "Réalisation de *20 heures d'activités solidaires* réparties sur *6 maraudes nocturnes* à Paris au départ de Gif-sur-Yvette, avec plus de *5 km de parcours pédestre par intervention*.",
+          "Préparation logistique et distribution sur le terrain de kits de première nécessité (nourriture chaude, vêtements thermiques et produits d'hygiène), apportant une aide concrète à *6 à 7 personnes sans domicile fixe par maraude* (*plus de 40 personnes accompagnées*).",
+          "Établissement d'un dialogue d'écoute bienveillante et de confiance avec les personnes en situation de grande précarité afin de rompre l'isolement social."
+        ]
+      }
     }
   ],
   "achievements": [
     {
       "_id": "6a99809a7fc8019f7155bdb8",
-      "link": "https://projects.hack-nation.ai/#/profile/cde4a53e-6578-4844-b351-6961e5a34359",
+      "link": "https://club-cstudio.itch.io/",
+      "dateIssued": [
+        "2026-10"
+      ],
+      "metadata": {
+        "showOnWebsite": true,
+        "linkText": {
+          "en": "CStudio",
+          "pt-br": "CStudio",
+          "fr": "CStudio"
+        },
+        "displayTitle": {
+          "en": "1st Place Winner at the CStudio Game Jam 2026",
+          "pt-br": "1º Lugar na CStudio Game Jam 2026",
+          "fr": "1re Place à la CStudio Game Jam 2026"
+        }
+      },
+      "issuer": {
+        "en": "CStudio (CentraleSupélec), Ubisoft, Voodoo & Madbox",
+        "pt-br": "CStudio (CentraleSupélec), Ubisoft, Voodoo & Madbox",
+        "fr": "CStudio (CentraleSupélec), Ubisoft, Voodoo & Madbox"
+      },
+      "event": {
+        "en": "CStudio Game Jam 2026",
+        "pt-br": "CStudio Game Jam 2026",
+        "fr": "CStudio Game Jam 2026"
+      },
+      "eventType": {
+        "en": "Game Development Competition",
+        "pt-br": "Competição de Desenvolvimento de Jogos",
+        "fr": "Compétition de développement de jeux"
+      },
+      "awardOrRole": {
+        "en": "1st Place Winner",
+        "pt-br": "1º Lugar",
+        "fr": "1re place"
+      }
+    },
+    {
+      "_id": "6a99809a7fc8019f7155bdb9",
+      "link": "https://hack-nation.ai/",
       "dateIssued": [
         "2025-11"
       ],
@@ -2145,7 +1925,7 @@
       }
     },
     {
-      "_id": "6a99809a7fc8019f7155bdb9",
+      "_id": "6a99809a7fc8019f7155bdba",
       "link": "https://www.cangurudematematicabrasil.com.br/",
       "dateIssued": [
         "2018-11",
@@ -2186,7 +1966,7 @@
       }
     },
     {
-      "_id": "6a99809a7fc8019f7155bdba",
+      "_id": "6a99809a7fc8019f7155bdbb",
       "link": "https://mostratec.liberato.com.br/mostratec-junior/",
       "dateIssued": [
         "2015-10",
@@ -2227,57 +2007,5 @@
       }
     }
   ],
-  "interests": [
-    {
-      "_id": "6a99f28d64161691115e9af3",
-      "title": {
-        "en": "Travel & Language Learning",
-        "pt-br": "Viagens & aprendizado de idiomas",
-        "fr": "Voyages & apprentissage de langues"
-      },
-      "description": {
-        "en": "Cultural openness, flexibility, and intercultural adaptability.",
-        "pt-br": "Abertura cultural, flexibilidade e adaptabilidade intercultural.",
-        "fr": "Ouverture sur le monde, flexibilité et adaptabilité interculturelle."
-      },
-      "metadata": {
-        "showOnWebsite": false,
-        "displayOrder": 1
-      }
-    },
-    {
-      "_id": "6a99f28d64161691115e9af4",
-      "title": {
-        "en": "Culinary Arts & Gastronomy",
-        "pt-br": "Culinária & gastronomia",
-        "fr": "Cuisine & gastronomie"
-      },
-      "description": {
-        "en": "Sense of sharing, daily organization, and hands-on creativity.",
-        "pt-br": "Senso de compartilhamento, organização diária e criatividade prática.",
-        "fr": "Sens du partage, organisation et créativité au quotidien."
-      },
-      "metadata": {
-        "showOnWebsite": false,
-        "displayOrder": 2
-      }
-    },
-    {
-      "_id": "6a99f28d64161691115e9af5",
-      "title": {
-        "en": "Pop Culture & Gaming",
-        "pt-br": "Cultura pop & jogos",
-        "fr": "Culture pop & jeux vidéo"
-      },
-      "description": {
-        "en": "Analytical thinking, synthesis, and problem-solving (anime, manga).",
-        "pt-br": "Pensamento analítico, síntese e resolução de problemas (anime, mangá).",
-        "fr": "Esprit d'analyse, de synthèse et de résolution de problèmes (anime, manga)."
-      },
-      "metadata": {
-        "showOnWebsite": false,
-        "displayOrder": 3
-      }
-    }
-  ]
+  "interests": []
 }

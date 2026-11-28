@@ -4,6 +4,7 @@ require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const { sanitizePublicPortfolio } = require('./sanitizePortfolio');
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -36,7 +37,7 @@ app.get('/api/portfolio', async (req, res) => {
     if (!profile) {
       return res.status(404).json({ error: 'Professional profile not found.' });
     }
-    res.status(200).json(profile);
+    res.status(200).json(sanitizePublicPortfolio(profile));
   } catch (error) {
     console.error('Error fetching portfolio data:', error);
     res.status(500).json({ error: 'An error occurred while fetching data.' });

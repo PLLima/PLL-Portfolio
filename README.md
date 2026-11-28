@@ -117,7 +117,7 @@ npm run lint
 > [!NOTE]
 > Quick map to help you remember where to change common items later.
 
--   `server/` --- Node.js scripts for fetching MongoDB data during build and serving the API in development.
+-   `server/` --- Node.js scripts for fetching MongoDB data during build (`fetch-db.js`), serving the development API (`index.js`), and sanitizing public payloads (`sanitizePortfolio.js`). `sanitizePublicPortfolio(doc)` removes `contact.phone`, retains only `metadata.showOnWebsite === true` entries across `experiences`, `education`, `projects`, `volunteering`, `achievements`, and `interests`, and retains only `metadata.isActive !== false` entries in `focusAreas` before serializing `/data/portfolio.json` or responding to `GET /api/portfolio`.
 -   `src/hooks/usePortfolioData.ts` --- React Query hook to fetch dynamic profile data.
 -   `src/types/database.ts` --- TypeScript interfaces for the MongoDB document structure. Note that `Projects` and `Experiences` use a `briefDescription` field for the frontend display, while `detailedDescription` is reserved for other outputs (like AI CV generation).
 -   `src/hooks/` --- theme, language, motion, keyboard shortcuts.
@@ -159,9 +159,10 @@ To maintain a single source of truth across the ecosystem, detailed documentatio
 ## SEO and social sharing 🔎📣
 
 -   OG/Twitter meta tags
--   JSON-LD schema
+-   JSON-LD `Person` schema (uses `contact@pllima.com` and metropolitan Paris area; omits phone numbers)
 -   Canonical tags
--   Multilingual sitemap and robots.txt (PDF indexing disabled for privacy)
+-   Multilingual sitemap and `robots.txt` (PDF indexing disabled for privacy)
+-   External Cloudinary resume PDF links carry `rel="nofollow noopener noreferrer"` to reduce crawler indexing of raw PDF assets
 
 > [!IMPORTANT]
 > When changing meta content, update meta component and Open Graph image; regenerate the social image if needed.
@@ -185,7 +186,7 @@ The print stylesheet ensures: - Clean layout
 ## Deployment notes 📦
 
 -   The frontend builds completely statically via `npm run build`.
--   The build process automatically runs `node server/fetch-db.js` to dump the latest MongoDB data into the public folder.
+-   The build process automatically runs `node server/fetch-db.js`, which passes the MongoDB document through `server/sanitizePortfolio.js` before writing `public/data/portfolio.json` (stripping `contact.phone`, `showOnWebsite: false` items, and inactive `focusAreas`).
 -   **GitHub Pages**: Fully supported! You MUST add a repository secret named `MONGODB_URI` so the GitHub Action can authenticate during the build step.
 -   **Environment Variables**: The project uses two environment files:
     1.  `.env` (Public): Contains your Cloudinary asset URLs (`VITE_PROFILE_PHOTO_URL`, etc.). This file **is committed to Git** so the GitHub Actions runner can access these public URLs during the frontend build.
