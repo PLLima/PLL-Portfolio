@@ -173,7 +173,7 @@ To maintain a single source of truth across the ecosystem, detailed documentatio
 -   External Cloudinary resume PDF links carry `rel="nofollow noopener noreferrer"` to reduce crawler indexing of raw PDF assets
 
 > [!IMPORTANT]
-> When changing meta content, update meta component and Open Graph image; regenerate the social image if needed.
+> When changing meta content, update `index.html` and the Open Graph image; regenerate the social image if needed.
 
 ------------------------------------------------------------------------
 
@@ -204,6 +204,6 @@ To maintain a single source of truth across the ecosystem, detailed documentatio
 
 -  ✅ Sync translations when adding new languages
 -  ✅ Update Tailwind tokens when changing brand colors
--  ✅ Regenerate OG images when updating branding
+-  ✅ Regenerate OG images and mobile/fallback icons (from `public/favicon.svg`) when updating branding
 -  ✅ Keep the shortcuts modal aligned with actual shortcuts
 -  ✅ Note: The website experience section contains extra roles (e.g., Physics Tutor) omitted from the short PDF CV.
