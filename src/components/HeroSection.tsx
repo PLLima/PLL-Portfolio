@@ -85,15 +85,17 @@ export function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Text Content */}
           <div className="order-2 lg:order-1 text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 badge-primary mb-6 hover:bg-primary hover:text-primary-foreground transition-colors cursor-default"
-            >
-              <MapPin size={14} aria-hidden="true" />
-              <span>{profile.location[currentLang]}</span>
-            </motion.div>
+            <div className="mb-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="inline-flex items-center gap-2 badge-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-default"
+              >
+                <MapPin size={14} aria-hidden="true" />
+                <span>{profile.location[currentLang]}</span>
+              </motion.div>
+            </div>
 
             <motion.h1
               id="hero-heading"
