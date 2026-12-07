@@ -26,12 +26,12 @@
 This repository contains a production-ready personal portfolio website
 built to present a professional brand online, currently targeted towards tech-finance, software engineering, and machine learning roles. The site is built with React +
 TypeScript and optimized for performance, responsivity, accessibility (WCAG
-2.1 AA), multilingual experience (Portuguese,English, French), and SEO/social
+2.1 AA), multilingual experience (Portuguese, English, French), and SEO/social
 sharing (Open Graph, Twitter Card, JSON-LD). Key features include a dual
-light/dark theme (accent color #A52834), typewriter effects, and
+light/dark theme (accent color #A52834) with live OS theme and SVG favicon synchronization, typewriter effects, and
 micro-interactions, Framer Motion animations with prefers-reduced-motion
 support, a keyboard shortcut system (Alt+1..6, ?, Ctrl+P to print CV PDF), and a print warning
-fallback to guide users to the official PDF. The repo stores global constants in `profile.ts` while maintaining static UI text within `react-i18next` locale files. All dynamic profile content (About, Experience, Education, Projects, Skills, Interests) is maintained in MongoDB and injected into the frontend using a **Build-Time Generation (SSG)** pattern. During the GitHub Actions build process, the data is fetched and compiled into static JSON, allowing the entire site to be hosted statically and securely on GitHub Pages without requiring a live backend. See the project feature overview for a complete breakdown.
+fallback to guide users to the official PDF. Static asset URLs are configured in `src/config/assets.ts` (via `.env`), static UI copy lives in `react-i18next` locale files, and all dynamic profile content (About, Experience, Education, Projects, Skills, Achievements, Interests) is maintained in MongoDB and injected into the frontend using a **Build-Time Generation (SSG)** pattern. During the GitHub Actions build process, the data is fetched, sanitized, and compiled into static JSON, allowing the entire site to be hosted statically and securely on GitHub Pages without requiring a live backend.
 
 ------------------------------------------------------------------------
 
@@ -39,8 +39,10 @@ fallback to guide users to the official PDF. The repo stores global constants in
 
 -   **Internationalization**: Browser language detection + manual
     selector (PT-BR, EN, FR). Dynamic resume download per language.
--   **Dual-theme**: Light / Dark theme with system preference fallback
-    and manual toggle. Accent color: **Mexican Red --- `#A52834`**.
+-   **Dual-theme**: Live Light / Dark theme synced automatically with OS
+    `prefers-color-scheme` (including live SVG favicon updates without page
+    reload), pre-paint FOUC prevention, and a manual override toggle. Accent
+    color: **Mexican Red --- `#A52834`**.
 -   **Animations**: Framer Motion scroll-triggered animations, parallax
     hero, typewriter effect, reduced-motion support.
 -   **Accessibility**: Skip-to-content, semantic markup, ARIA
@@ -49,7 +51,9 @@ fallback to guide users to the official PDF. The repo stores global constants in
     or `/` to open help modal, Escape to close.
 -   **SEO / Social**: OG & Twitter meta tags, JSON-LD person schema,
     canonical url, multilingual sitemap.
--   **Print optimized**: Dedicated print stylesheet for clean CV export.
+-   **Print / PDF handling**: Intercepts `Ctrl+P` / `Cmd+P` to print the
+    localized PDF CV directly, while replacing native webpage printing with
+    a notice pointing to the downloadable PDF CV.
 
 ------------------------------------------------------------------------
 
@@ -73,8 +77,9 @@ fallback to guide users to the official PDF. The repo stores global constants in
 
 ### Install
 
-```
+```bash
 npm install
+npm install --prefix server
 ```
 
 ### Run the application in Development (Live DB Fetching)
@@ -103,10 +108,9 @@ npm run build
 npm run preview
 ```
 
-### Format / lint (if present)
+### Lint
 
-```
-npm run format
+```bash
 npm run lint
 ```
 
@@ -119,8 +123,9 @@ npm run lint
 
 -   `server/` --- Node.js scripts for fetching MongoDB data during build (`fetch-db.js`), serving the development API (`index.js`), and sanitizing public payloads (`sanitizePortfolio.js`). `sanitizePublicPortfolio(doc)` removes `contact.phone`, retains only `metadata.showOnWebsite === true` entries across `experiences`, `education`, `projects`, `volunteering`, `achievements`, and `interests`, and retains only `metadata.isActive !== false` entries in `focusAreas` before serializing `/data/portfolio.json` or responding to `GET /api/portfolio`.
 -   `src/hooks/usePortfolioData.ts` --- React Query hook to fetch dynamic profile data.
--   `src/types/database.ts` --- TypeScript interfaces for the MongoDB document structure. Note that `Projects` and `Experiences` use a `briefDescription` field for the frontend display, while `detailedDescription` is reserved for other outputs (like AI CV generation).
--   `src/hooks/` --- theme, language, motion, keyboard shortcuts.
+-   `src/types/database.ts` --- TypeScript interfaces for the MongoDB document structure. `Projects` and `Education` display `briefDescription` on the website, `Experiences` display `detailedDescription` bullet items, and full details remain available for CV generation.
+-   `src/hooks/` --- shared theme store (`useTheme.ts`), data fetching (`usePortfolioData.ts`), document language (`useDocumentLang.ts`), responsive masonry columns (`useColumns.ts`), and keyboard shortcuts / PDF print interception (`useKeyboardNavigation.ts`).
+-   `src/utils/` --- pseudo-markdown emphasis parser (`formatText.tsx`), localized date formatters (`date.ts`), and live OS-synced SVG favicon updater (`favicon.ts`).
 -   `src/i18n/` --- static translations and i18n config.
 -   `tailwind.config.*` --- theming, custom colors, transitions.
 -   `public/` --- favicon and basic static assets. (Note: Resumes, profile photo, and OG images are hosted on Cloudinary, configured via `.env` and `src/config/assets.ts`).
@@ -171,15 +176,12 @@ To maintain a single source of truth across the ecosystem, detailed documentatio
 
 ## Print / PDF optimization 🖨️
 
-The print stylesheet ensures: - Clean layout
-- Hidden UI chrome
-- Proper typography scaling
-- Preserves accent color where appropriate
-- Page-break control
-- Optional link URL visibility
+-   Native browser printing hides the webpage (`print:hidden`) and displays a full-page notice (`#print-warning`) directing visitors to download the localized PDF CV.
+-   Pressing `Ctrl+P` (`Cmd+P` on macOS) is intercepted by `useKeyboardNavigation.ts` to fetch the localized Cloudinary PDF CV as a blob and open the browser print dialog directly for the PDF.
+-   The print media rule in `src/index.css` preserves exact colors and configures A4 page margins.
 
 > [!IMPORTANT]
-> Test "Print → Save as PDF" regularly when you update the About/Experience sections.
+> Verify `Ctrl+P` / `Cmd+P` PDF printing and the "Download CV" button whenever Cloudinary resume URLs change in `.env`.
 
 ------------------------------------------------------------------------
 

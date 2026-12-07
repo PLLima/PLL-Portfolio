@@ -1,46 +1,165 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+import { syncFavicon } from '@/utils/favicon';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
+
+const OVERRIDE_STORAGE_KEY = 'pll-theme-override';
+const LEGACY_STORAGE_KEY = 'theme';
+const DARK_MEDIA_QUERY = '(prefers-color-scheme: dark)';
+
+type Listener = () => void;
+
+const listeners = new Set<Listener>();
+let initialized = false;
+let systemTheme: Theme = 'light';
+let manualOverride: Theme | null = null;
+let currentTheme: Theme = 'light';
+
+function readStoredOverride(): Theme | null {
+  try {
+    const value = localStorage.getItem(OVERRIDE_STORAGE_KEY);
+    return value === 'light' || value === 'dark' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredOverride(value: Theme | null): void {
+  try {
+    if (value === null) {
+      localStorage.removeItem(OVERRIDE_STORAGE_KEY);
+    } else {
+      localStorage.setItem(OVERRIDE_STORAGE_KEY, value);
+    }
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+function clearLegacyThemeKey(): void {
+  try {
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+function applyThemeToDocument(theme: Theme): void {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.classList.toggle('dark', theme === 'dark');
+  root.style.colorScheme = theme;
+}
+
+function emitChange(): void {
+  listeners.forEach((listener) => listener());
+}
+
+function reconcileTheme(shouldSyncFavicon: boolean): void {
+  // Clear redundant overrides so subsequent OS theme changes resume live tracking
+  if (manualOverride !== null && manualOverride === systemTheme) {
+    manualOverride = null;
+    writeStoredOverride(null);
+  }
+
+  const nextTheme: Theme = manualOverride ?? systemTheme;
+  const changed = nextTheme !== currentTheme;
+  currentTheme = nextTheme;
+
+  applyThemeToDocument(currentTheme);
+
+  if (shouldSyncFavicon) {
+    void syncFavicon(systemTheme);
+  }
+
+  if (changed) {
+    emitChange();
+  }
+}
+
+function readSystemTheme(event?: MediaQueryListEvent): Theme {
+  if (event && typeof event.matches === 'boolean') {
+    return event.matches ? 'dark' : 'light';
+  }
+  return window.matchMedia(DARK_MEDIA_QUERY).matches ? 'dark' : 'light';
+}
+
+function handleSystemThemeChange(event?: MediaQueryListEvent): void {
+  const nextSystemTheme = readSystemTheme(event);
+  if (nextSystemTheme === systemTheme) return;
+
+  systemTheme = nextSystemTheme;
+  reconcileTheme(true);
+}
+
+function handleVisibilityOrFocus(): void {
+  if (document.visibilityState === 'hidden') return;
+  handleSystemThemeChange();
+}
+
+function handleStorageChange(event: StorageEvent): void {
+  if (event.key !== OVERRIDE_STORAGE_KEY && event.key !== null) return;
+  manualOverride = readStoredOverride();
+  reconcileTheme(false);
+}
+
+export function initTheme(): void {
+  if (initialized || typeof window === 'undefined') return;
+  initialized = true;
+
+  clearLegacyThemeKey();
+  const mediaQuery = window.matchMedia(DARK_MEDIA_QUERY);
+  systemTheme = readSystemTheme();
+  manualOverride = readStoredOverride();
+
+  reconcileTheme(true);
+
+  if (typeof mediaQuery.addEventListener === 'function') {
+    mediaQuery.addEventListener('change', handleSystemThemeChange);
+  } else {
+    mediaQuery.addListener(handleSystemThemeChange);
+  }
+
+  window.addEventListener('storage', handleStorageChange);
+  window.addEventListener('focus', handleVisibilityOrFocus);
+  document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+}
+
+function subscribe(listener: Listener): () => void {
+  initTheme();
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function getSnapshot(): Theme {
+  initTheme();
+  return currentTheme;
+}
+
+function getServerSnapshot(): Theme {
+  return 'light';
+}
+
+export function setTheme(nextTheme: Theme): void {
+  initTheme();
+  if (nextTheme === systemTheme) {
+    manualOverride = null;
+    writeStoredOverride(null);
+  } else {
+    manualOverride = nextTheme;
+    writeStoredOverride(nextTheme);
+  }
+  reconcileTheme(false);
+}
+
+export function toggleTheme(): void {
+  initTheme();
+  setTheme(currentTheme === 'light' ? 'dark' : 'light');
+}
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('theme') as Theme;
-      if (stored) return stored;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return 'light';
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    const handleChange = (e: MediaQueryListEvent) => {
-      const stored = localStorage.getItem('theme');
-      if (!stored) {
-        setTheme(e.matches ? 'dark' : 'light');
-      }
-    };
-
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
-
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
-  };
-
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return { theme, setTheme, toggleTheme };
 }

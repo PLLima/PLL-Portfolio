@@ -12,6 +12,21 @@
     <!-- Favicon and Apple Touch Icon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        var override = null;
+        try {
+          localStorage.removeItem('theme');
+          override = localStorage.getItem('pll-theme-override');
+        } catch (e) {}
+        try {
+          var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = override === 'dark' ? true : override === 'light' ? false : systemDark;
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pllima.com" />
