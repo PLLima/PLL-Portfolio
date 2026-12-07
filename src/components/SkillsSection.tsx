@@ -20,7 +20,12 @@ export function SkillsSection() {
     .filter(skill => skill.category === 'soft_skill')
     .sort((a, b) => a.name[currentLang].localeCompare(b.name[currentLang]));
 
-  const achievements = profile.achievements.filter(ach => ach.metadata.showOnWebsite);
+  const getLatestDate = (dates: string[]) =>
+    dates.reduce((latest, current) => (current > latest ? current : latest), '');
+
+  const achievements = profile.achievements
+    .filter(ach => ach.metadata.showOnWebsite)
+    .sort((a, b) => getLatestDate(b.dateIssued).localeCompare(getLatestDate(a.dateIssued)));
 
   return (
     <section 

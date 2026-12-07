@@ -788,6 +788,34 @@
         "pt-br": "MQTT",
         "fr": "MQTT"
       }
+    },
+    {
+      "_id": "6af01a2b3c4d5e6f708192a7",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 40
+      },
+      "name": {
+        "en": "OpenAI API",
+        "pt-br": "OpenAI API",
+        "fr": "OpenAI API"
+      }
+    },
+    {
+      "_id": "6af01a2b3c4d5e6f708192a8",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 41
+      },
+      "name": {
+        "en": "Vitest",
+        "pt-br": "Vitest",
+        "fr": "Vitest"
+      }
     }
   ],
   "languages": [
@@ -1561,6 +1589,55 @@
       ]
     },
     {
+      "_id": "6af01a2b3c4d5e6f708192a9",
+      "url": "https://github.com/4rturB4nd31r4/VaccTracker",
+      "timeline": {
+        "startDate": "2026-12",
+        "endDate": "2026-12"
+      },
+      "metadata": {
+        "showOnWebsite": true,
+        "priorityScore": 9
+      },
+      "name": {
+        "en": "VaccTracker – Swiss Pharmacy Vaccination Decision Support",
+        "pt-br": "VaccTracker – Apoio à Decisão Vacinal em Farmácias Suíças",
+        "fr": "VaccTracker – Aide à la décision vaccinale en pharmacie suisse"
+      },
+      "briefDescription": {
+        "en": "Selected among *49 participants* (*39 teams*) at the *ETH Entrepreneur Club* Zurich hackathon (*GSK* product case, *2,000 CHF* grand prize) to architect a zero-persistence *Next.js/TypeScript* vaccination decision-support app in a 3-person team over *36 hours*, achieving *40.82 ms* median latency across *208 cantonal rules* and *208 passing Vitest tests*.",
+        "pt-br": "Arquitetei, em equipe de 3 pessoas durante *36 horas* no hackathon do *ETH Entrepreneur Club* em Zurique (selecionado entre *49 participantes* e *39 equipes*, caso de produto *GSK*, prêmio principal de *2.000 CHF*), uma plataforma *Next.js/TypeScript* sem persistência para apoio vacinal, atingindo *40,82 ms* de latência mediana em *208 regras cantonais* e *208 testes Vitest*.",
+        "fr": "Conception en équipe de 3 personnes sur *36 heures* lors du hackathon de l'*ETH Entrepreneur Club* à Zurich (sélection parmi *49 participants* et *39 équipes*, cas produit *GSK*, grand prix de *2 000 CHF*) d'une plateforme *Next.js/TypeScript* sans persistance d'aide vaccinale, atteignant *40,82 ms* de latence médiane sur *208 règles cantonales* et *208 tests Vitest*."
+      },
+      "detailedDescription": {
+        "en": [
+          "Selected by the *ETH Entrepreneur Club* (Zurich) among *49 participants* (*39 teams*) competing across *3 corporate cases* (GSK, Cargo Sous Terrain, u-blox) for a *2,000 CHF* grand prize, building *VaccTracker* in a 3-person team over *36 hours* for the *GSK* Swiss pharmacy product challenge.",
+          "Engineered a stateless, zero-persistence *Next.js/TypeScript* decision-support engine evaluating *26 Swiss cantons* and *8 vaccines* (*208 SHA-256-verified rules*) with fail-closed abstention, achieving *40.82 ms median latency* (*51.04 ms p95*), *100% cantonal accuracy*, and *100% 4-language parity* (*DE/FR/EN/IT*).",
+          "Isolated *OpenAI Vision OCR* (bounding-box booklet extraction) from an optional *Structured Outputs* wording assistant without clinical decision authority, cutting counter clicks by *68.1%* (*4.4 vs. 13.8*), adding RFC 5545 *.ics* reminders, and verifying reliability with *208 passing tests* (*18 Vitest suites*)."
+        ],
+        "pt-br": [
+          "Fui selecionado pelo *ETH Entrepreneur Club* (Zurique) entre *49 participantes* (*39 equipes*) em *3 casos corporativos* (GSK, Cargo Sous Terrain e u-blox) disputando um prêmio principal de *2.000 CHF*, desenvolvendo o *VaccTracker* em equipe de 3 pessoas durante *36 horas* para o desafio de produto da *GSK*.",
+          "Projetei um motor determinístico stateless sem persistência em *Next.js/TypeScript* avaliando *26 cantões suíços* e *8 vacinas* (*208 regras verificadas via SHA-256*) com abstenção segura (*fail-closed*), alcançando *40,82 ms de latência mediana* (*51,04 ms p95*), *100% de acurácia cantonal* e paridade total em *4 idiomas* (*DE/FR/EN/IT*).",
+          "Isolei o *OpenAI Vision OCR* (extração por *bounding-box*) de um assistente opcional de redação via *Structured Outputs* sem autoridade clínica, reduzindo em *68,1%* os cliques no balcão (*4,4 vs. 13,8*), integrando lembretes *.ics* (RFC 5545) e validando o sistema com *208 testes automatizados* (*18 suítes Vitest*)."
+        ],
+        "fr": [
+          "Sélection par l'*ETH Entrepreneur Club* (Zurich) parmi *49 participants* (*39 équipes*) répartis sur *3 cas industriels* (GSK, Cargo Sous Terrain, u-blox) pour un grand prix de *2 000 CHF*, avec développement de *VaccTracker* en équipe de 3 personnes sur *36 heures* pour le défi produit de *GSK*.",
+          "Conception d'un moteur déterministe stateless sans persistance sous *Next.js/TypeScript* évaluant *26 cantons suisses* et *8 vaccins* (*208 règles vérifiées par SHA-256*) avec abstention sécurisée (*fail-closed*), atteignant *40,82 ms de latence médiane* (*51,04 ms p95*), *100 % d'exactitude cantonale* et une parité complète en *4 langues* (*DE/FR/EN/IT*).",
+          "Isolation d'*OpenAI Vision OCR* (extraction par zones délimitées) d'un assistant rédactionnel optionnel via *Structured Outputs* sans autorité clinique, réduisant de *68,1 %* les clics au comptoir (*4,4 contre 13,8*), intégrant des rappels *.ics* (RFC 5545) et validant la fiabilité par *208 tests automatisés* (*18 suites Vitest*)."
+        ]
+      },
+      "techStackRefs": [
+        "6a99809a7fc8019f7155bd8f",
+        "6af01a2b3c4d5e6f708192a7",
+        "6a99809a7fc8019f7155bd95",
+        "6a99809a7fc8019f7155bd92",
+        "6af01a2b3c4d5e6f708192a8",
+        "6a99809a7fc8019f7155bda1",
+        "6aaebd8ff71edc104825074e",
+        "6aaebd8ff71edc104825074f"
+      ]
+    },
+    {
       "_id": "6a99809a7fc8019f7155bdae",
       "url": "https://github.com/4rturB4nd31r4/Project3000",
       "timeline": {
@@ -1700,51 +1777,6 @@
         "6a99809a7fc8019f7155bda6",
         "6aaebd8ff71edc104825074e",
         "6aaebd8ff71edc104825074f"
-      ]
-    },
-    {
-      "_id": "6a99809a7fc8019f7155bdb1",
-      "url": "https://github.com/PLLima/SafeSip",
-      "timeline": {
-        "startDate": "2025-11",
-        "endDate": "2025-11"
-      },
-      "metadata": {
-        "showOnWebsite": true,
-        "priorityScore": 5
-      },
-      "name": {
-        "en": "SafeSip – Alcohol Consumption Tracker",
-        "pt-br": "SafeSip – Rastreador de Consumo de Álcool",
-        "fr": "SafeSip – Suivi de consommation d'alcool"
-      },
-      "briefDescription": {
-        "en": "Developed a privacy-first Android application to reduce alcohol consumption, mastering *Java for Android* in exactly *one week (32+ hours)* to implement *safety threshold warnings* and native *daily reminders*.",
-        "pt-br": "Desenvolvi um aplicativo Android focado em privacidade para reduzir o consumo de álcool, dominando *Java para Android* em exatamente *uma semana (32+ horas)* para implementar *avisos de limite de segurança* e *lembretes diários* nativos.",
-        "fr": "Développement d'une application Android axée sur la confidentialité pour réduire la consommation d'alcool, maîtrisant *Java pour Android* en exactement *une semaine (plus de 32 heures)* pour implémenter des *avertissements de seuil de sécurité* et des *rappels quotidiens*."
-      },
-      "detailedDescription": {
-        "en": [
-          "Acquired foundational proficiency in *Java for Android development* in exactly one week (32+ hours), rapidly prototyping and deploying a privacy-first mobile application.",
-          "Implemented a daily intake monitoring system featuring quick-record inputs, persistent data arrays for historical visualization, and progressive *safety threshold warnings*.",
-          "Engineered automated daily reminders utilizing native *Android notifications* to support user consistency and habit reduction."
-        ],
-        "pt-br": [
-          "Dominei os fundamentos em *Java para desenvolvimento Android* em exatamente uma semana (mais de 32 horas), prototipando e implementando rapidamente um aplicativo móvel focado em privacidade.",
-          "Implementei um sistema de monitoramento de ingestão diária com entradas de registro rápido, matrizes de dados persistentes para visualização histórica e *avisos de limite de segurança* progressivos.",
-          "Projetei lembretes diários automatizados utilizando *notificações nativas do Android* para apoiar a consistência do usuário e a redução de hábitos."
-        ],
-        "fr": [
-          "Apprentissage de compétences fondamentales en *développement Java pour Android* en exactement une semaine (plus de 32 heures), avec prototypage et déploiement rapides d'une application mobile axée sur la confidentialité.",
-          "Implémentation d'un système de surveillance de la consommation quotidienne avec des entrées d'enregistrement rapide, des tableaux de données persistants pour la visualisation historique et des *avertissements progressifs de seuil de sécurité*.",
-          "Conception de rappels quotidiens automatisés utilisant des *notifications Android natives* pour soutenir la régularité de l'utilisateur et la réduction des habitudes."
-        ]
-      },
-      "techStackRefs": [
-        "6aaebd8ff71edc1048250744",
-        "6a99809a7fc8019f7155bd8c",
-        "6a99809a7fc8019f7155bd99",
-        "6a99809a7fc8019f7155bda2"
       ]
     }
   ],
@@ -2004,6 +2036,46 @@
         "en": "Participant",
         "pt-br": "Participante",
         "fr": "Participant"
+      }
+    },
+    {
+      "_id": "6af01a2b3c4d5e6f708192aa",
+      "link": "https://github.com/4rturB4nd31r4/VaccTracker",
+      "dateIssued": [
+        "2026-12"
+      ],
+      "metadata": {
+        "showOnWebsite": true,
+        "linkText": {
+          "en": "VaccTracker",
+          "pt-br": "VaccTracker",
+          "fr": "VaccTracker"
+        },
+        "displayTitle": {
+          "en": "Selected Participant at GSK × START Hack League Zurich 2026 (ETH Entrepreneur Club)",
+          "pt-br": "Participante Selecionado no GSK × START Hack League Zurique 2026 (ETH Entrepreneur Club)",
+          "fr": "Participant sélectionné au GSK × START Hack League Zurich 2026 (ETH Entrepreneur Club)"
+        }
+      },
+      "issuer": {
+        "en": "ETH Entrepreneur Club & GSK",
+        "pt-br": "ETH Entrepreneur Club & GSK",
+        "fr": "ETH Entrepreneur Club & GSK"
+      },
+      "event": {
+        "en": "START Hack League Zurich 2026 (GSK Product Case)",
+        "pt-br": "START Hack League Zurique 2026 (Caso de Produto GSK)",
+        "fr": "START Hack League Zurich 2026 (Cas Produit GSK)"
+      },
+      "eventType": {
+        "en": "Selective 36-Hour Hackathon (ETH Zurich)",
+        "pt-br": "Hackathon Seletivo de 36 Horas (ETH Zurique)",
+        "fr": "Hackathon sélectif de 36 heures (ETH Zurich)"
+      },
+      "awardOrRole": {
+        "en": "Selected Participant (49 Participants / 39 Teams)",
+        "pt-br": "Participante Selecionado (49 Participantes / 39 Equipes)",
+        "fr": "Participant sélectionné (49 participants / 39 équipes)"
       }
     }
   ],

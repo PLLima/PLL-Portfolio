@@ -186,7 +186,7 @@ The print stylesheet ensures: - Clean layout
 ## Deployment notes 📦
 
 -   The frontend builds completely statically via `npm run build`.
--   The build process automatically runs `node server/fetch-db.js`, which passes the MongoDB document through `server/sanitizePortfolio.js` before writing `public/data/portfolio.json` (stripping `contact.phone`, `showOnWebsite: false` items, and inactive `focusAreas`).
+-   The build process automatically runs `node server/fetch-db.js`, which passes the MongoDB document through `server/sanitizePortfolio.js` (stripping `contact.phone`, `showOnWebsite: false` items, and inactive `focusAreas`) and sorts `projects` by descending `priorityScore` before writing `public/data/portfolio.json`.
 -   **GitHub Pages**: Fully supported! You MUST add a repository secret named `MONGODB_URI` so the GitHub Action can authenticate during the build step.
 -   **Environment Variables**: The project uses two environment files:
     1.  `.env` (Public): Contains your Cloudinary asset URLs (`VITE_PROFILE_PHOTO_URL`, etc.). This file **is committed to Git** so the GitHub Actions runner can access these public URLs during the frontend build.

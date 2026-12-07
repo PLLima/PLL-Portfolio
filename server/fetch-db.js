@@ -41,6 +41,12 @@ async function fetchAndSaveData() {
     const filePath = path.join(publicDir, 'portfolio.json');
     const sanitizedProfile = sanitizePublicPortfolio(profile);
 
+    if (Array.isArray(sanitizedProfile.projects)) {
+      sanitizedProfile.projects.sort(
+        (a, b) => (b?.metadata?.priorityScore ?? 0) - (a?.metadata?.priorityScore ?? 0)
+      );
+    }
+
     // Write the sanitized public data to public/data/portfolio.json
     fs.writeFileSync(filePath, JSON.stringify(sanitizedProfile, null, 2));
     
