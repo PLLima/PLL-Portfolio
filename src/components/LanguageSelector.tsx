@@ -7,11 +7,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { CountryFlag, type FlagCode } from '@/components/CountryFlag';
 
-const languages = [
-  { code: 'en', name: 'English', flag: '🇺🇸' },
-  { code: 'pt', name: 'Português', flag: '🇧🇷' },
-  { code: 'fr', name: 'Français', flag: '🇫🇷' },
+const languages: { code: string; name: string; flag: FlagCode }[] = [
+  { code: 'en', name: 'English', flag: 'us' },
+  { code: 'pt', name: 'Português', flag: 'br' },
+  { code: 'fr', name: 'Français', flag: 'fr' },
 ];
 
 export function LanguageSelector() {
@@ -56,10 +57,11 @@ export function LanguageSelector() {
               >
                 <motion.span 
                   aria-hidden="true"
+                  className="inline-flex items-center"
                   whileHover={{ scale: 1.2 }}
                   transition={{ duration: 0.2 }}
                 >
-                  {lang.flag}
+                  <CountryFlag code={lang.flag} className="w-5 h-[15px]" />
                 </motion.span>
                 <span>{lang.name}</span>
               </DropdownMenuItem>

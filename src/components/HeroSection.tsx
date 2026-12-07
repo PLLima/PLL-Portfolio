@@ -6,6 +6,7 @@ import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
 
 import { Typewriter } from '@/components/Typewriter';
+import { CountryFlag } from '@/components/CountryFlag';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { assets } from '@/config/assets';
 
@@ -243,9 +244,9 @@ export function HeroSection() {
                 role="img"
                 aria-label={profile.location[currentLang]}
               >
-                <span className="text-lg" aria-hidden="true">🇧🇷</span>
+                <CountryFlag code="br" className="w-5 h-[15px]" />
                 <span className="text-sm font-medium text-muted-foreground" aria-hidden="true">→</span>
-                <span className="text-lg" aria-hidden="true">🇫🇷</span>
+                <CountryFlag code="fr" className="w-5 h-[15px]" />
               </div>
             </div>
           </motion.div>

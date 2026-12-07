@@ -2,18 +2,11 @@ import { GraduationCap, Globe, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AnimatedSection, AnimatedItem } from '@/components/AnimatedSection';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
-import { LanguageCode, Education } from '@/types/database';
+import { LanguageCode } from '@/types/database';
 import { formatEducationYear } from '@/utils/date';
 import { formatTextWithEmphasis } from '@/utils/formatText';
 import { useColumns } from '@/hooks/useColumns';
-
-const countryFlags: Record<string, string> = {
-  'France': '🇫🇷',
-  'Brazil': '🇧🇷',
-  'França': '🇫🇷',
-  'Brasil': '🇧🇷',
-  'Brésil': '🇧🇷',
-};
+import { CountryFlag, getCountryFlagCode } from '@/components/CountryFlag';
 
 export function EducationSection() {
   const { t, i18n } = useTranslation();
@@ -120,13 +113,11 @@ export function EducationSection() {
                     <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors" aria-hidden="true">
                       <GraduationCap size={20} />
                     </div>
-                    <span 
-                      className="text-2xl" 
-                      role="img" 
-                      aria-label={edu.country[currentLang]}
-                    >
-                      {countryFlags[edu.country[currentLang]] || '🌍'}
-                    </span>
+                    <CountryFlag
+                      code={getCountryFlagCode(edu.country[currentLang])}
+                      label={edu.country[currentLang]}
+                      className="w-7 h-[21px]"
+                    />
                   </div>
 
                   <h3 className="font-display text-lg font-semibold text-foreground mb-1 line-clamp-2 group-hover:text-primary transition-colors">
@@ -137,10 +128,10 @@ export function EducationSection() {
                       href={edu.institutionUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1"
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors inline"
                     >
                       {edu.institution[currentLang]}
-                      <ExternalLink size={12} aria-hidden="true" />
+                      <ExternalLink size={12} className="inline-block ml-1 align-middle shrink-0" aria-hidden="true" />
                       <span className="sr-only">({t('accessibility.externalLink')})</span>
                     </a>
                   ) : (
