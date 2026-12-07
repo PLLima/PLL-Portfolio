@@ -6,6 +6,10 @@ export type Theme = 'light' | 'dark';
 const OVERRIDE_STORAGE_KEY = 'pll-theme-override';
 const LEGACY_STORAGE_KEY = 'theme';
 const DARK_MEDIA_QUERY = '(prefers-color-scheme: dark)';
+const THEME_COLORS: Record<Theme, string> = {
+  light: '#fafafa',
+  dark: '#101318',
+};
 
 type Listener = () => void;
 
@@ -49,6 +53,11 @@ function applyThemeToDocument(theme: Theme): void {
   const root = document.documentElement;
   root.classList.toggle('dark', theme === 'dark');
   root.style.colorScheme = theme;
+
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', THEME_COLORS[theme]);
+  }
 }
 
 function emitChange(): void {
@@ -81,6 +90,9 @@ function readSystemTheme(event?: MediaQueryListEvent): Theme {
   if (event && typeof event.matches === 'boolean') {
     return event.matches ? 'dark' : 'light';
   }
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return 'light';
+  }
   return window.matchMedia(DARK_MEDIA_QUERY).matches ? 'dark' : 'light';
 }
 
@@ -108,16 +120,19 @@ export function initTheme(): void {
   initialized = true;
 
   clearLegacyThemeKey();
-  const mediaQuery = window.matchMedia(DARK_MEDIA_QUERY);
+  const mediaQuery =
+    typeof window.matchMedia === 'function' ? window.matchMedia(DARK_MEDIA_QUERY) : null;
   systemTheme = readSystemTheme();
   manualOverride = readStoredOverride();
 
   reconcileTheme(true);
 
-  if (typeof mediaQuery.addEventListener === 'function') {
-    mediaQuery.addEventListener('change', handleSystemThemeChange);
-  } else {
-    mediaQuery.addListener(handleSystemThemeChange);
+  if (mediaQuery) {
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', handleSystemThemeChange);
+    } else if (typeof mediaQuery.addListener === 'function') {
+      mediaQuery.addListener(handleSystemThemeChange);
+    }
   }
 
   window.addEventListener('storage', handleStorageChange);

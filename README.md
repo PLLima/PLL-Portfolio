@@ -40,9 +40,12 @@ fallback to guide users to the official PDF. Static asset URLs are configured in
 -   **Internationalization**: Browser language detection + manual
     selector (PT-BR, EN, FR). Dynamic resume download per language.
 -   **Dual-theme**: Live Light / Dark theme synced automatically with OS
-    `prefers-color-scheme` (including live SVG favicon updates without page
-    reload), pre-paint FOUC prevention, and a manual override toggle. Accent
-    color: **Mexican Red --- `#A52834`**.
+    `prefers-color-scheme` (including live SVG tab favicon updates without page
+    reload, `<meta name="color-scheme">`, live `<meta name="theme-color">`
+    syncing for browser chrome, and opaque `#101318` dark-tile PNG/ICO icons +
+    `site.webmanifest` for iOS/Android Add to Home Screen and older Safari),
+    pre-paint FOUC prevention, and a manual override toggle. Accent color:
+    **Mexican Red --- `#A52834`**.
 -   **Animations**: Framer Motion scroll-triggered animations, parallax
     hero, typewriter effect, reduced-motion support.
 -   **Accessibility**: Skip-to-content, semantic markup, ARIA
@@ -128,8 +131,8 @@ npm run lint
 -   `src/utils/` --- pseudo-markdown emphasis parser (`formatText.tsx`), localized date formatters (`date.ts`), and live OS-synced SVG favicon updater (`favicon.ts`).
 -   `src/i18n/` --- static translations and i18n config.
 -   `tailwind.config.*` --- theming, custom colors, transitions.
--   `public/` --- favicon and basic static assets. (Note: Resumes, profile photo, and OG images are hosted on Cloudinary, configured via `.env` and `src/config/assets.ts`).
--   `src/components/` --- UI pieces with animations and interactions.
+-   `public/` --- favicons (`favicon.svg` with live OS-theme sync, multi-resolution dark-tile `favicon.ico`, and `favicon-48x48.png` fallback for older Safari/search crawlers), opaque `#101318` dark-tile mobile Home Screen PNGs (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`), `site.webmanifest`, `robots.txt`, `sitemap.xml`, and `data/portfolio.json`. (Resumes, profile photo, and OG images are hosted on Cloudinary, configured via `.env` and `src/config/assets.ts`.)
+-   `src/components/` --- UI sections and reusable components (including `CountryFlag.tsx`, which renders inline SVG country flags instead of OS emoji fonts so flags display identically on Windows Chromium browsers, Linux, macOS, mobile, and TVs).
 
 ------------------------------------------------------------------------
 

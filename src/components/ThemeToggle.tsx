@@ -9,6 +9,7 @@ export function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
       className="icon-button relative overflow-hidden"
       aria-label={t('accessibility.toggleTheme')}

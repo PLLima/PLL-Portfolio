@@ -3,15 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafafa" />
     <title>Pedro Lubaszewski Lima | Software & Machine Learning Engineer</title>
     <meta name="description" content="Pedro Lubaszewski Lima - Computer Engineering student specializing in AI, Machine Learning, and Software Engineering. Currently pursuing a Double Degree at CentraleSupélec and UFRGS." />
     <meta name="author" content="Pedro Lubaszewski Lima" />
     <meta name="keywords" content="Pedro Lubaszewski Lima, Computer Engineer, Software Engineer, Machine Learning, AI, Quantitative Analytics, CentraleSupélec, UFRGS" />
     <link rel="canonical" href="https://pllima.com" />
 
-    <!-- Favicon and Apple Touch Icon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Favicons, App Icons & Web App Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="alternate icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <script>
       (function () {
         var override = null;
@@ -20,10 +25,16 @@
           override = localStorage.getItem('pll-theme-override');
         } catch (e) {}
         try {
-          var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var systemDark =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = override === 'dark' ? true : override === 'light' ? false : systemDark;
           document.documentElement.classList.toggle('dark', isDark);
           document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeColorMeta) {
+            themeColorMeta.setAttribute('content', isDark ? '#101318' : '#fafafa');
+          }
         } catch (e) {}
       })();
     </script>

@@ -32,14 +32,15 @@ function buildThemedSvgDataUrl(rawSvg: string, theme: Theme): string {
 }
 
 function replaceFaviconLink(href: string): void {
-  const existingLinks = document.head.querySelectorAll<HTMLLinkElement>(
-    'link[rel="icon"], link[rel="shortcut icon"]'
+  const existingSvgLinks = document.head.querySelectorAll<HTMLLinkElement>(
+    'link[rel="icon"][type="image/svg+xml"]'
   );
-  existingLinks.forEach((link) => link.remove());
+  existingSvgLinks.forEach((link) => link.remove());
 
   const nextLink = document.createElement('link');
   nextLink.rel = 'icon';
   nextLink.type = 'image/svg+xml';
+  nextLink.setAttribute('sizes', 'any');
   nextLink.href = href;
   document.head.appendChild(nextLink);
 }
