@@ -3,7 +3,7 @@ name: Deploy Vite + React to GitHub Pages
 on:
   push:
     branches: [ main ]  # Deploy on pushes to main
-  workflow_dispatch:     # Allow manual runs
+  workflow_dispatch:     # Allow manual and API-triggered runs
 
 permissions:
   contents: read

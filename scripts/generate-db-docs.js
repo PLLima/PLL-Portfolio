@@ -51,17 +51,18 @@ function parseType(typeStr, propName) {
   return typeStr; // fallback
 }
 
+const DERIVED_PROFESSIONAL_FIELDS = new Set(['publicResumes']);
+
 function parseInterfaceBody(bodyStr, indent = '') {
-  let lines = bodyStr.split('\n');
-  let result = [];
+  const lines = bodyStr.split('\n');
+  const result = [];
   let inNested = false;
-  let nestedLines = [];
   let nestedProp = '';
 
   for (let i = 0; i < lines.length; i++) {
-    let line = lines[i].trim();
+    const line = lines[i].trim();
     if (!line || line === '{' || line === '}') continue;
-    
+
     // Ignore comments
     if (line.startsWith('//')) continue;
 
@@ -107,7 +108,7 @@ function parseInterfaceBody(bodyStr, indent = '') {
         comment = ' // ' + split[1].trim();
       }
       pTypeAndComment = pTypeAndComment.replace(/;$/, '');
-      
+
       const parsedType = parseType(pTypeAndComment, pName);
       result.push(`${indent}- \`${pName}\`: ${parsedType}${comment}`);
     }
@@ -134,19 +135,15 @@ function generateMarkdown() {
   // Parse Professional
   const profBody = interfaces['Professional'];
   if (profBody) {
-    const profLines = parseInterfaceBody(profBody);
-    // Filter out array properties to put them in embedded sub-docs
     const mainProps = [];
     const arrayProps = [];
-    
-    // Quick hack for Professional: arrays are FocusArea[], etc.
-    // Let's just process it manually to match exactly the format
-    let rawLines = profBody.split('\n');
+
+    const rawLines = profBody.split('\n');
     let inNested = false;
     for (let line of rawLines) {
       line = line.trim();
       if (!line || line === '{' || line === '}' || line.startsWith('//')) continue;
-      
+
       if (line.includes(': {')) {
         inNested = true;
         mainProps.push(`- \`${line.split(':')[0].trim()}\`: object`);
@@ -155,28 +152,31 @@ function generateMarkdown() {
       if (inNested) {
         if (line === '};') inNested = false;
         else {
-          let parts = line.split(':');
-          let pName = parts[0].trim();
-          let typeStr = parts[1].split('//')[0].replace(';','').trim();
+          const parts = line.split(':');
+          const pName = parts[0].trim();
+          const typeStr = parts[1].split('//')[0].replace(';', '').trim();
           mainProps.push(`   - \`${pName}\`: ${parseType(typeStr, pName)}`);
         }
         continue;
       }
-      
-      let parts = line.split(':');
-      let pName = parts[0].trim();
-      let typeStr = parts.slice(1).join(':').split('//')[0].replace(';','').trim();
+
+      const parts = line.split(':');
+      const pName = parts[0].trim();
+      const baseName = pName.replace('?', '');
+      if (DERIVED_PROFESSIONAL_FIELDS.has(baseName)) continue;
+
+      const typeStr = parts.slice(1).join(':').split('//')[0].replace(';', '').trim();
       if (typeStr.includes('[]')) {
         arrayProps.push({ prop: pName, interfaceName: typeStr.replace('[]', '') });
       } else {
         mainProps.push(`- \`${pName}\`: ${parseType(typeStr, pName)}`);
       }
     }
-    
+
     md += '\n' + mainProps.join('\n') + '\n\n';
-    
+
     md += `### EMBEDDED SUB-DOCUMENTS\n*(In MongoDB, array items inherently get their own inner \`_id\`)*\n\n`;
-    
+
     for (const arrProp of arrayProps) {
       md += `- \`${arrProp.prop}\`: array of objects\n`;
       const innerBody = interfaces[arrProp.interfaceName];
@@ -186,15 +186,22 @@ function generateMarkdown() {
     }
   }
 
-  md += `---\n\n## Collection: resumes\n\n*(Stores historical records of generated CVs. Separated from the 'professionals' collection.)*\n\n`;
+  md += `---\n\n## Collection: resumes\n\n*(Stores generated CV records separated from the \`professionals\` collection.)*\n\n`;
+  md += `**Retention Policy:**\n`;
+  md += `- **Baseline Singleton Tiers (\`master_cv\`, \`generalist_online_resume\`):** Strictly 1 document per \`(professionalId, metadata.targetLanguage)\` for each baseline tier (\`en\`, \`fr\`, \`pt-br\`). Prior documents matching \`{"professionalId": professional_id, "metadata.targetLanguage": target_language}\` and either \`"metadata.templateUsed": template_used\` or legacy \`"metadata.targetRole"\` (\`"Master CV"\` / \`"Generalist Online Resume"\`) for that tier are removed before inserting the replacement.\n`;
+  md += `- **Application Tiers (\`targeted_resume\`, \`networking_resume\`):** Strictly append-only; historical application documents are never deleted.\n\n`;
   if (interfaces['Resume']) {
     md += parseInterfaceBody(interfaces['Resume']).join('\n') + '\n\n';
   }
 
-  md += `---\n\n## Collection: coverLetters\n\n*(Stores historical records of generated cover letters)*\n\n`;
+  md += `---\n\n## Collection: coverLetters\n\n*(Stores historical records of generated cover letters; strictly append-only.)*\n\n`;
   if (interfaces['CoverLetter']) {
-    md += parseInterfaceBody(interfaces['CoverLetter']).join('\n') + '\n';
+    md += parseInterfaceBody(interfaces['CoverLetter']).join('\n') + '\n\n';
   }
+
+  md += `---\n\n## Derived Public Payload Fields (Not Persisted in MongoDB)\n\n`;
+  md += `*(Attached at SSG build time by \`server/fetch-db.js\` and at dev runtime by \`server/index.js\` via \`server/portfolioData.js\` and preserved by \`server/sanitizePortfolio.js\`.)*\n\n`;
+  md += `- \`publicResumes?\`: \`{ en?: string, fr?: string, "pt-br"?: string }\` // Newest valid \`https://\` \`finalOutput.pdfUrl\` per normalized \`metadata.targetLanguage\` (\`pt\` -> \`pt-br\`) from active \`resumes\` documents matching \`metadata.templateUsed === "generalist_online_resume"\` or legacy \`metadata.targetRole === "Generalist Online Resume"\`.\n`;
 
   return md;
 }

@@ -183,6 +183,9 @@ export interface Professional {
   volunteering: Volunteering[];
   achievements: Achievement[];
   interests: Interest[];
+
+  // Derived at build/API time from the `resumes` collection (not persisted on `professionals`)
+  publicResumes?: Partial<Record<LanguageCode, string>>;
 }
 
 // ==========================================

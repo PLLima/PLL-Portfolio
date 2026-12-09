@@ -31,7 +31,7 @@ sharing (Open Graph, Twitter Card, JSON-LD). Key features include a dual
 light/dark theme (accent color #A52834) with live OS theme and SVG favicon synchronization, typewriter effects, and
 micro-interactions, Framer Motion animations with prefers-reduced-motion
 support, a keyboard shortcut system (Alt+1..6, ?, Ctrl+P to print CV PDF), and a print warning
-fallback to guide users to the official PDF. Static asset URLs are configured in `src/config/assets.ts` (via `.env`), static UI copy lives in `react-i18next` locale files, and all dynamic profile content (About, Experience, Education, Projects, Skills, Achievements, Interests) is maintained in MongoDB and injected into the frontend using a **Build-Time Generation (SSG)** pattern. During the GitHub Actions build process, the data is fetched, sanitized, and compiled into static JSON, allowing the entire site to be hosted statically and securely on GitHub Pages without requiring a live backend.
+fallback to guide users to the official PDF. Static image URLs and fallback resume URLs are configured in `src/config/assets.ts` (via `.env`), static UI copy lives in `react-i18next` locale files, and all dynamic profile content (About, Experience, Education, Projects, Skills, Achievements, Interests) alongside active `generalist_online_resume` PDF URLs (`publicResumes`) is maintained in MongoDB and injected into the frontend using a **Build-Time Generation (SSG)** pattern. During the GitHub Actions build process (triggered either by pushes to `main` or externally via `workflow_dispatch`), the data is fetched, sanitized, and compiled into static JSON, allowing the entire site to be hosted statically and securely on GitHub Pages without requiring a live backend.
 
 ------------------------------------------------------------------------
 
@@ -124,14 +124,16 @@ npm run lint
 > [!NOTE]
 > Quick map to help you remember where to change common items later.
 
--   `server/` --- Node.js scripts for fetching MongoDB data during build (`fetch-db.js`), serving the development API (`index.js`), and sanitizing public payloads (`sanitizePortfolio.js`). `sanitizePublicPortfolio(doc)` removes `contact.phone`, retains only `metadata.showOnWebsite === true` entries across `experiences`, `education`, `projects`, `volunteering`, `achievements`, and `interests`, and retains only `metadata.isActive !== false` entries in `focusAreas` before serializing `/data/portfolio.json` or responding to `GET /api/portfolio`.
+-   `server/` --- Node.js scripts for fetching MongoDB data during build (`fetch-db.js`), serving the development API (`index.js`), querying shared portfolio and `generalist_online_resume` records (`portfolioData.js`, database `portfolio`), and sanitizing public payloads (`sanitizePortfolio.js`). `fetch-db.js` and `index.js` attach `publicResumes: { en?, fr?, "pt-br"? }` from the newest valid `https://` `resumes` documents matching `metadata.templateUsed === "generalist_online_resume"` or legacy `metadata.targetRole === "Generalist Online Resume"` (with `fetch-db.js` verifying HTTP reachability so 401/403/404/410 URLs fall back to `.env`). `sanitizePublicPortfolio(doc, publicResumes)` preserves validated `publicResumes`, removes `contact.phone`, retains only `metadata.showOnWebsite === true` entries across `experiences`, `education`, `projects`, `volunteering`, `achievements`, and `interests`, and retains only `metadata.isActive !== false` entries in `focusAreas` before serializing `/data/portfolio.json` or responding to `GET /api/portfolio`.
+-   `src/config/assets.ts` --- Static asset URLs and resume resolution helpers (`resolveResumeUrl`, `fetchResumePdfBlob`, `fetchResumePdfWithFallback`). Prefers MongoDB-sourced `portfolioData.publicResumes[normalizedLang]`, falls back to `.env` (`VITE_RESUME_EN_URL`, `VITE_RESUME_FR_URL`, `VITE_RESUME_PT_BR_URL`), and wraps fetched PDF bytes as an explicit `application/pdf` `Blob` so both Cloudinary `resource_type="raw"` (`/raw/upload/...pdf`) and legacy `/image/upload/...pdf` URLs work reliably.
 -   `src/hooks/usePortfolioData.ts` --- React Query hook to fetch dynamic profile data.
--   `src/types/database.ts` --- TypeScript interfaces for the MongoDB document structure. `Projects` and `Education` display `briefDescription` on the website, `Experiences` display `detailedDescription` bullet items, and full details remain available for CV generation.
+-   `src/types/database.ts` --- TypeScript interfaces for the MongoDB document structure (plus the derived `publicResumes` field on `Professional`). `Projects` and `Education` display `briefDescription` on the website, `Experiences` display `detailedDescription` bullet items, and full details remain available for CV generation.
 -   `src/hooks/` --- shared theme store (`useTheme.ts`), data fetching (`usePortfolioData.ts`), document language (`useDocumentLang.ts`), responsive masonry columns (`useColumns.ts`), and keyboard shortcuts / PDF print interception (`useKeyboardNavigation.ts`).
 -   `src/utils/` --- pseudo-markdown emphasis parser (`formatText.tsx`), localized date formatters (`date.ts`), and live OS-synced SVG favicon updater (`favicon.ts`).
 -   `src/i18n/` --- static translations and i18n config.
 -   `tailwind.config.*` --- theming, custom colors, transitions.
--   `public/` --- favicons (`favicon.svg` with live OS-theme sync, multi-resolution dark-tile `favicon.ico`, and `favicon-48x48.png` fallback for older Safari/search crawlers), opaque `#101318` dark-tile mobile Home Screen PNGs (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`), `site.webmanifest`, `robots.txt`, `sitemap.xml`, and `data/portfolio.json`. (Resumes, profile photo, and OG images are hosted on Cloudinary, configured via `.env` and `src/config/assets.ts`.)
+-   `public/` --- favicons (`favicon.svg` with live OS-theme sync, multi-resolution dark-tile `favicon.ico`, and `favicon-48x48.png` fallback for older Safari/search crawlers), opaque `#101318` dark-tile mobile Home Screen PNGs (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`), `site.webmanifest`, `robots.txt`, `sitemap.xml`, and `data/portfolio.json`. (Active resumes are resolved from MongoDB `resumes` with `.env` fallbacks in `src/config/assets.ts`; profile photo and OG images are hosted on Cloudinary via `.env`.)
+-   `.github/workflows/deploy.yml` --- GitHub Pages SSG build and deployment workflow triggered on pushes to `main` and via `workflow_dispatch` for API-driven redeployments.
 -   `src/components/` --- UI sections and reusable components (including `CountryFlag.tsx`, which renders inline SVG country flags instead of OS emoji fonts so flags display identically on Windows Chromium browsers, Linux, macOS, mobile, and TVs).
 
 ------------------------------------------------------------------------
@@ -180,23 +182,23 @@ To maintain a single source of truth across the ecosystem, detailed documentatio
 ## Print / PDF optimization 🖨️
 
 -   Native browser printing hides the webpage (`print:hidden`) and displays a full-page notice (`#print-warning`) directing visitors to download the localized PDF CV.
--   Pressing `Ctrl+P` (`Cmd+P` on macOS) is intercepted by `useKeyboardNavigation.ts` to fetch the localized Cloudinary PDF CV as a blob and open the browser print dialog directly for the PDF.
+-   Pressing `Ctrl+P` (`Cmd+P` on macOS) is intercepted by `useKeyboardNavigation.ts`, which resolves the localized PDF URL via `resolveResumeUrl` (`portfolioData.publicResumes` first, `.env` fallback second), fetches the PDF as an explicit `application/pdf` `Blob` via `fetchResumePdfWithFallback` (handling both Cloudinary `/raw/upload/...pdf` and legacy `/image/upload/...pdf` assets), and opens the browser print dialog directly for the PDF.
 -   The print media rule in `src/index.css` preserves exact colors and configures A4 page margins.
 
 > [!IMPORTANT]
-> Verify `Ctrl+P` / `Cmd+P` PDF printing and the "Download CV" button whenever Cloudinary resume URLs change in `.env`.
+> Verify `Ctrl+P` / `Cmd+P` PDF printing and the "Download CV" button whenever Cloudinary delivery settings or fallback resume URLs in `.env` change.
 
 ------------------------------------------------------------------------
 
 ## Deployment notes 📦
 
 -   The frontend builds completely statically via `npm run build`.
--   The build process automatically runs `node server/fetch-db.js`, which passes the MongoDB document through `server/sanitizePortfolio.js` (stripping `contact.phone`, `showOnWebsite: false` items, and inactive `focusAreas`) and sorts `projects` by descending `priorityScore` before writing `public/data/portfolio.json`.
--   **GitHub Pages**: Fully supported! You MUST add a repository secret named `MONGODB_URI` so the GitHub Action can authenticate during the build step.
+-   The build process automatically runs `node server/fetch-db.js`, which connects to MongoDB (`portfolio` database), queries both `professionals` and active `generalist_online_resume` records from `resumes`, validates HTTP reachability for resolved resume URLs, passes the document through `server/sanitizePortfolio.js` (stripping `contact.phone`, `showOnWebsite: false` items, and inactive `focusAreas` while preserving validated `publicResumes`), and sorts `projects` by descending `priorityScore` before writing `public/data/portfolio.json`.
+-   **GitHub Pages & API-Triggered Rebuilds**: `.github/workflows/deploy.yml` triggers on pushes to `main` and exposes `workflow_dispatch:`. External automations (such as `ai-resume-agent`) can trigger a fresh SSG rebuild and deploy via the GitHub Actions dispatch API using a Fine-Grained PAT scoped strictly to `Actions: Read and write`—picking up newly published `generalist_online_resume` URLs from MongoDB without editing `.env` or pushing Git commits. You MUST configure a repository secret named `MONGODB_URI` so the workflow can authenticate during the build step.
 -   **Environment Variables**: The project uses two environment files:
-    1.  `.env` (Public): Contains your Cloudinary asset URLs (`VITE_PROFILE_PHOTO_URL`, etc.). This file **is committed to Git** so the GitHub Actions runner can access these public URLs during the frontend build.
+    1.  `.env` (Public): Contains public Cloudinary image URLs (`VITE_PROFILE_PHOTO_URL`, `VITE_OG_IMAGE_URL`) and fallback resume URLs (`VITE_RESUME_EN_URL`, `VITE_RESUME_FR_URL`, `VITE_RESUME_PT_BR_URL`) used whenever MongoDB `publicResumes` omits a language or fails to load. This file **is committed to Git** so the GitHub Actions runner can access these public URLs during the frontend build.
     2.  `.env.local` (Private): Contains your sensitive database credentials (`MONGODB_URI`). This file is **ignored by Git** for security.
--   **Cloudflare**: Because the output is entirely static HTML/JS/JSON, it caches perfectly on Cloudflare. No backend configuration needed.
+-   **Cloudflare**: Because the output is entirely static HTML/JS/JSON, it caches cleanly on Cloudflare. No backend configuration needed.
 
 ------------------------------------------------------------------------
 

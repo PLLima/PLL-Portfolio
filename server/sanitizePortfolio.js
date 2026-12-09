@@ -8,6 +8,8 @@
  * - Filters website-scoped arrays to retain only entries with `metadata.showOnWebsite === true`.
  * - Filters `focusAreas` to retain only entries with `metadata.isActive !== false`.
  * - Eliminates hidden entries completely so none of their `_id` values or fields leak.
+ * - Preserves `publicResumes` with only supported language keys (`en`, `fr`, `pt-br`)
+ *   and valid `https://` URLs.
  */
 
 const WEBSITE_FILTERED_ARRAYS = [
@@ -19,7 +21,43 @@ const WEBSITE_FILTERED_ARRAYS = [
   'interests',
 ];
 
-function sanitizePublicPortfolio(doc) {
+const SUPPORTED_PUBLIC_RESUME_LANGUAGES = ['en', 'fr', 'pt-br'];
+
+function isValidHttpsUrl(value) {
+  if (typeof value !== 'string') {
+    return false;
+  }
+
+  const trimmed = value.trim();
+  if (!trimmed.startsWith('https://')) {
+    return false;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' && Boolean(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function sanitizePublicResumes(publicResumes) {
+  if (!publicResumes || typeof publicResumes !== 'object' || Array.isArray(publicResumes)) {
+    return {};
+  }
+
+  const sanitized = {};
+  for (const lang of SUPPORTED_PUBLIC_RESUME_LANGUAGES) {
+    const candidate = publicResumes[lang];
+    if (isValidHttpsUrl(candidate)) {
+      sanitized[lang] = candidate.trim();
+    }
+  }
+
+  return sanitized;
+}
+
+function sanitizePublicPortfolio(doc, publicResumes) {
   if (!doc || typeof doc !== 'object') {
     return doc;
   }
@@ -46,9 +84,17 @@ function sanitizePublicPortfolio(doc) {
     );
   }
 
+  const rawPublicResumes = publicResumes !== undefined ? publicResumes : sanitized.publicResumes;
+  if (rawPublicResumes !== undefined) {
+    sanitized.publicResumes = sanitizePublicResumes(rawPublicResumes);
+  }
+
   return sanitized;
 }
 
 module.exports = {
+  SUPPORTED_PUBLIC_RESUME_LANGUAGES,
+  isValidHttpsUrl,
+  sanitizePublicResumes,
   sanitizePublicPortfolio,
 };

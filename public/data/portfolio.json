@@ -160,12 +160,26 @@
       }
     },
     {
+      "_id": "6af01a2b3c4d5e6f708192a1",
+      "category": "hard_skill",
+      "subCategory": "Languages",
+      "proficiencyLevel": 2,
+      "metadata": {
+        "displayOrder": 5
+      },
+      "name": {
+        "en": "C#",
+        "pt-br": "C#",
+        "fr": "C#"
+      }
+    },
+    {
       "_id": "6a99809a7fc8019f7155bd8b",
       "category": "hard_skill",
       "subCategory": "Languages",
       "proficiencyLevel": 5,
       "metadata": {
-        "displayOrder": 5
+        "displayOrder": 6
       },
       "name": {
         "en": "C++",
@@ -202,12 +216,26 @@
       }
     },
     {
+      "_id": "6af01a2b3c4d5e6f708192a5",
+      "category": "hard_skill",
+      "subCategory": "Core Competencies",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 9
+      },
+      "name": {
+        "en": "Formal Verification",
+        "pt-br": "Verificação Formal",
+        "fr": "Vérification formelle"
+      }
+    },
+    {
       "_id": "6a99809a7fc8019f7155bd9a",
       "category": "hard_skill",
       "subCategory": "Core Competencies",
       "proficiencyLevel": 3,
       "metadata": {
-        "displayOrder": 9
+        "displayOrder": 10
       },
       "name": {
         "en": "Game Development",
@@ -221,7 +249,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 10
+        "displayOrder": 11
       },
       "name": {
         "en": "Gazebo",
@@ -235,7 +263,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 11
+        "displayOrder": 12
       },
       "name": {
         "en": "Gemini AI",
@@ -249,26 +277,12 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 12
+        "displayOrder": 13
       },
       "name": {
         "en": "Google Cloud Platform (GCP)",
         "pt-br": "Google Cloud Platform (GCP)",
         "fr": "Google Cloud Platform (GCP)"
-      }
-    },
-    {
-      "_id": "6aade3c8f436d26fa05c696b",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 13
-      },
-      "name": {
-        "en": "HTML & CSS",
-        "pt-br": "HTML & CSS",
-        "fr": "HTML & CSS"
       }
     },
     {
@@ -300,12 +314,26 @@
       }
     },
     {
-      "_id": "6a99809a7fc8019f7155bd8c",
+      "_id": "6aade3c8f436d26fa05c696b",
       "category": "hard_skill",
       "subCategory": "Languages",
       "proficiencyLevel": 4,
       "metadata": {
         "displayOrder": 16
+      },
+      "name": {
+        "en": "HTML & CSS",
+        "pt-br": "HTML & CSS",
+        "fr": "HTML & CSS"
+      }
+    },
+    {
+      "_id": "6a99809a7fc8019f7155bd8c",
+      "category": "hard_skill",
+      "subCategory": "Languages",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 17
       },
       "name": {
         "en": "Java",
@@ -319,7 +347,7 @@
       "subCategory": "Languages",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 17
+        "displayOrder": 18
       },
       "name": {
         "en": "JavaScript/TypeScript",
@@ -333,26 +361,12 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 18
+        "displayOrder": 19
       },
       "name": {
         "en": "Linux/Ubuntu",
         "pt-br": "Linux/Ubuntu",
         "fr": "Linux/Ubuntu"
-      }
-    },
-    {
-      "_id": "6aaebd8ff71edc1048250746",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 19
-      },
-      "name": {
-        "en": "MVC Pattern",
-        "pt-br": "Padrão MVC",
-        "fr": "Modèle MVC"
       }
     },
     {
@@ -384,12 +398,54 @@
       }
     },
     {
+      "_id": "6af01a2b3c4d5e6f708192a6",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 22
+      },
+      "name": {
+        "en": "MQTT",
+        "pt-br": "MQTT",
+        "fr": "MQTT"
+      }
+    },
+    {
+      "_id": "6aaebd8ff71edc1048250746",
+      "category": "hard_skill",
+      "subCategory": "Core Competencies",
+      "proficiencyLevel": 5,
+      "metadata": {
+        "displayOrder": 23
+      },
+      "name": {
+        "en": "MVC Pattern",
+        "pt-br": "Padrão MVC",
+        "fr": "Modèle MVC"
+      }
+    },
+    {
+      "_id": "6af01a2b3c4d5e6f708192a7",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 24
+      },
+      "name": {
+        "en": "OpenAI API",
+        "pt-br": "OpenAI API",
+        "fr": "OpenAI API"
+      }
+    },
+    {
       "_id": "6aaebd8ff71edc1048250747",
       "category": "hard_skill",
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 22
+        "displayOrder": 25
       },
       "name": {
         "en": "OpenGL",
@@ -398,26 +454,12 @@
       }
     },
     {
-      "_id": "6aaebd8ff71edc1048250749",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 3,
-      "metadata": {
-        "displayOrder": 23
-      },
-      "name": {
-        "en": "PX4 Autopilot",
-        "pt-br": "PX4 Autopilot",
-        "fr": "PX4 Autopilot"
-      }
-    },
-    {
       "_id": "6aaebd8ff71edc1048250748",
       "category": "hard_skill",
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 24
+        "displayOrder": 26
       },
       "name": {
         "en": "Prisma ORM",
@@ -426,12 +468,26 @@
       }
     },
     {
+      "_id": "6aaebd8ff71edc1048250749",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 3,
+      "metadata": {
+        "displayOrder": 27
+      },
+      "name": {
+        "en": "PX4 Autopilot",
+        "pt-br": "PX4 Autopilot",
+        "fr": "PX4 Autopilot"
+      }
+    },
+    {
       "_id": "6a99809a7fc8019f7155bd8a",
       "category": "hard_skill",
       "subCategory": "Languages",
       "proficiencyLevel": 5,
       "metadata": {
-        "displayOrder": 25
+        "displayOrder": 28
       },
       "name": {
         "en": "Python",
@@ -440,26 +496,12 @@
       }
     },
     {
-      "_id": "6aaebd8ff71edc104825074a",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 26
-      },
-      "name": {
-        "en": "ROS Noetic",
-        "pt-br": "ROS Noetic",
-        "fr": "ROS Noetic"
-      }
-    },
-    {
       "_id": "6a99809a7fc8019f7155bd95",
       "category": "hard_skill",
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 27
+        "displayOrder": 29
       },
       "name": {
         "en": "React & Next.js",
@@ -473,7 +515,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 28
+        "displayOrder": 30
       },
       "name": {
         "en": "Real-Time Logic",
@@ -487,7 +529,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 29
+        "displayOrder": 31
       },
       "name": {
         "en": "Relational Databases",
@@ -496,12 +538,40 @@
       }
     },
     {
+      "_id": "6aaebd8ff71edc104825074a",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 32
+      },
+      "name": {
+        "en": "ROS Noetic",
+        "pt-br": "ROS Noetic",
+        "fr": "ROS Noetic"
+      }
+    },
+    {
+      "_id": "6aaebd8ff71edc104825074b",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 33
+      },
+      "name": {
+        "en": "SharePoint",
+        "pt-br": "SharePoint",
+        "fr": "SharePoint"
+      }
+    },
+    {
       "_id": "6a99809a7fc8019f7155bd8e",
       "category": "hard_skill",
       "subCategory": "Languages",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 30
+        "displayOrder": 34
       },
       "name": {
         "en": "SQL",
@@ -515,7 +585,7 @@
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 31
+        "displayOrder": 35
       },
       "name": {
         "en": "STM32",
@@ -524,26 +594,12 @@
       }
     },
     {
-      "_id": "6aaebd8ff71edc104825074b",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 32
-      },
-      "name": {
-        "en": "SharePoint",
-        "pt-br": "SharePoint",
-        "fr": "SharePoint"
-      }
-    },
-    {
       "_id": "6aade3c8f436d26fa05c696c",
       "category": "hard_skill",
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 33
+        "displayOrder": 36
       },
       "name": {
         "en": "Streamlit",
@@ -557,7 +613,7 @@
       "subCategory": "Core Competencies",
       "proficiencyLevel": 5,
       "metadata": {
-        "displayOrder": 34
+        "displayOrder": 37
       },
       "name": {
         "en": "System Architecture",
@@ -571,7 +627,7 @@
       "subCategory": "Frameworks & Libraries",
       "proficiencyLevel": 3,
       "metadata": {
-        "displayOrder": 35
+        "displayOrder": 38
       },
       "name": {
         "en": "Tkinter",
@@ -580,17 +636,45 @@
       }
     },
     {
+      "_id": "6af01a2b3c4d5e6f708192a2",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 2,
+      "metadata": {
+        "displayOrder": 39
+      },
+      "name": {
+        "en": "Unity",
+        "pt-br": "Unity",
+        "fr": "Unity"
+      }
+    },
+    {
       "_id": "6aade3c8f436d26fa05c696d",
       "category": "hard_skill",
       "subCategory": "Tools & Environments",
       "proficiencyLevel": 4,
       "metadata": {
-        "displayOrder": 37
+        "displayOrder": 40
       },
       "name": {
         "en": "Vite",
         "pt-br": "Vite",
         "fr": "Vite"
+      }
+    },
+    {
+      "_id": "6af01a2b3c4d5e6f708192a8",
+      "category": "hard_skill",
+      "subCategory": "Tools & Environments",
+      "proficiencyLevel": 4,
+      "metadata": {
+        "displayOrder": 41
+      },
+      "name": {
+        "en": "Vitest",
+        "pt-br": "Vitest",
+        "fr": "Vitest"
       }
     },
     {
@@ -731,90 +815,6 @@
         "en": "Time Management",
         "pt-br": "Gestão de Tempo",
         "fr": "Gestion du temps"
-      }
-    },
-    {
-      "_id": "6af01a2b3c4d5e6f708192a1",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 2,
-      "metadata": {
-        "displayOrder": 6
-      },
-      "name": {
-        "en": "C#",
-        "pt-br": "C#",
-        "fr": "C#"
-      }
-    },
-    {
-      "_id": "6af01a2b3c4d5e6f708192a2",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 2,
-      "metadata": {
-        "displayOrder": 36
-      },
-      "name": {
-        "en": "Unity",
-        "pt-br": "Unity",
-        "fr": "Unity"
-      }
-    },
-    {
-      "_id": "6af01a2b3c4d5e6f708192a5",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 38
-      },
-      "name": {
-        "en": "Formal Verification",
-        "pt-br": "Verificação Formal",
-        "fr": "Vérification formelle"
-      }
-    },
-    {
-      "_id": "6af01a2b3c4d5e6f708192a6",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 39
-      },
-      "name": {
-        "en": "MQTT",
-        "pt-br": "MQTT",
-        "fr": "MQTT"
-      }
-    },
-    {
-      "_id": "6af01a2b3c4d5e6f708192a7",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 40
-      },
-      "name": {
-        "en": "OpenAI API",
-        "pt-br": "OpenAI API",
-        "fr": "OpenAI API"
-      }
-    },
-    {
-      "_id": "6af01a2b3c4d5e6f708192a8",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 41
-      },
-      "name": {
-        "en": "Vitest",
-        "pt-br": "Vitest",
-        "fr": "Vitest"
       }
     }
   ],
@@ -1218,7 +1218,7 @@
           "Conquistei a *Bolsa de Excelência BRAFITEC* para o ano acadêmico de 2025-2026. Classifiquei-me em *2º lugar entre 26 candidatos* na seleção institucional, integrando um grupo de *100 bolsistas em todo o Brasil* dentre mais de 500 inscritos."
         ],
         "fr": [
-          "Obtention de la *Bourse d'Excellence BRAFITEC* (2025-2026). Classement au *2e rang sur 26* lors de la sélection institutionnelle, intégrant une cohorte de *100 boursiers à l'échelle nationale* sur plus de 500 candidats."
+          "Obtention de la *Bourse d'excellence BRAFITEC* (2025-2026). Classement au *2e rang sur 26* lors de la sélection institutionnelle, intégrant une cohorte de *100 boursiers à l'échelle nationale* sur plus de 500 candidats."
         ]
       },
       "detailedDescription": {
@@ -1605,23 +1605,23 @@
         "fr": "VaccTracker – Aide à la décision vaccinale en pharmacie suisse"
       },
       "briefDescription": {
-        "en": "Selected among *49 participants* (*39 teams*) at the *ETH Entrepreneur Club* Zurich hackathon (*GSK* product case, *2,000 CHF* grand prize) to architect a zero-persistence *Next.js/TypeScript* vaccination decision-support app in a 3-person team over *36 hours*, achieving *40.82 ms* median latency across *208 cantonal rules* and *208 passing Vitest tests*.",
-        "pt-br": "Arquitetei, em equipe de 3 pessoas durante *36 horas* no hackathon do *ETH Entrepreneur Club* em Zurique (selecionado entre *49 participantes* e *39 equipes*, caso de produto *GSK*, prêmio principal de *2.000 CHF*), uma plataforma *Next.js/TypeScript* sem persistência para apoio vacinal, atingindo *40,82 ms* de latência mediana em *208 regras cantonais* e *208 testes Vitest*.",
-        "fr": "Conception en équipe de 3 personnes sur *36 heures* lors du hackathon de l'*ETH Entrepreneur Club* à Zurich (sélection parmi *49 participants* et *39 équipes*, cas produit *GSK*, grand prix de *2 000 CHF*) d'une plateforme *Next.js/TypeScript* sans persistance d'aide vaccinale, atteignant *40,82 ms* de latence médiane sur *208 règles cantonales* et *208 tests Vitest*."
+        "en": "Selected among *100+ builders* at *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, *GSK* case, *2,000 CHF* prize) to architect a zero-persistence *Next.js/TypeScript* vaccination decision-support app in a 3-person team over *36 hours*, achieving *40.82 ms* median latency across *208 cantonal rules* and *208 passing Vitest tests*.",
+        "pt-br": "Arquitetei, em equipe de 3 pessoas durante *36 horas* no *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, *100+ participantes*, caso *GSK*, prêmio de *2.000 CHF*), uma plataforma *Next.js/TypeScript* sem persistência para apoio vacinal, atingindo *40,82 ms* de latência mediana em *208 regras cantonais* e *208 testes Vitest*.",
+        "fr": "Conception en équipe de 3 personnes sur *36 heures* au *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, *100+ participants*, cas *GSK*, prix de *2 000 CHF*) d'une plateforme *Next.js/TypeScript* sans persistance d'aide vaccinale, atteignant *40,82 ms* de latence médiane sur *208 règles cantonales* et *208 tests Vitest*."
       },
       "detailedDescription": {
         "en": [
-          "Selected by the *ETH Entrepreneur Club* (Zurich) among *49 participants* (*39 teams*) competing across *3 corporate cases* (GSK, Cargo Sous Terrain, u-blox) for a *2,000 CHF* grand prize, building *VaccTracker* in a 3-person team over *36 hours* for the *GSK* Swiss pharmacy product challenge.",
+          "Selected among *100+ builders* from top European universities (ETH, TUM, Imperial College) at *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, *2,000 CHF* cash prize), building *VaccTracker* in a 3-person team over *36 hours* for the *GSK* Swiss pharmacy product case across *3 corporate cases* (GSK, Cargo Sous Terrain, u-blox).",
           "Engineered a stateless, zero-persistence *Next.js/TypeScript* decision-support engine evaluating *26 Swiss cantons* and *8 vaccines* (*208 SHA-256-verified rules*) with fail-closed abstention, achieving *40.82 ms median latency* (*51.04 ms p95*), *100% cantonal accuracy*, and *100% 4-language parity* (*DE/FR/EN/IT*).",
           "Isolated *OpenAI Vision OCR* (bounding-box booklet extraction) from an optional *Structured Outputs* wording assistant without clinical decision authority, cutting counter clicks by *68.1%* (*4.4 vs. 13.8*), adding RFC 5545 *.ics* reminders, and verifying reliability with *208 passing tests* (*18 Vitest suites*)."
         ],
         "pt-br": [
-          "Fui selecionado pelo *ETH Entrepreneur Club* (Zurique) entre *49 participantes* (*39 equipes*) em *3 casos corporativos* (GSK, Cargo Sous Terrain e u-blox) disputando um prêmio principal de *2.000 CHF*, desenvolvendo o *VaccTracker* em equipe de 3 pessoas durante *36 horas* para o desafio de produto da *GSK*.",
+          "Fui selecionado entre *mais de 100 participantes* de universidades europeias de ponta (ETH, TUM, Imperial College) no *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, prêmio de *2.000 CHF*), desenvolvendo o *VaccTracker* em equipe de 3 pessoas durante *36 horas* para o desafio de produto da *GSK* dentre *3 casos corporativos* (GSK, Cargo Sous Terrain e u-blox).",
           "Projetei um motor determinístico stateless sem persistência em *Next.js/TypeScript* avaliando *26 cantões suíços* e *8 vacinas* (*208 regras verificadas via SHA-256*) com abstenção segura (*fail-closed*), alcançando *40,82 ms de latência mediana* (*51,04 ms p95*), *100% de acurácia cantonal* e paridade total em *4 idiomas* (*DE/FR/EN/IT*).",
           "Isolei o *OpenAI Vision OCR* (extração por *bounding-box*) de um assistente opcional de redação via *Structured Outputs* sem autoridade clínica, reduzindo em *68,1%* os cliques no balcão (*4,4 vs. 13,8*), integrando lembretes *.ics* (RFC 5545) e validando o sistema com *208 testes automatizados* (*18 suítes Vitest*)."
         ],
         "fr": [
-          "Sélection par l'*ETH Entrepreneur Club* (Zurich) parmi *49 participants* (*39 équipes*) répartis sur *3 cas industriels* (GSK, Cargo Sous Terrain, u-blox) pour un grand prix de *2 000 CHF*, avec développement de *VaccTracker* en équipe de 3 personnes sur *36 heures* pour le défi produit de *GSK*.",
+          "Sélection parmi *plus de 100 participants* issus d'universités européennes de premier plan (ETH, TUM, Imperial College) au *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, prix de *2 000 CHF*), avec développement de *VaccTracker* en équipe de 3 personnes sur *36 heures* pour le défi produit de *GSK* parmi *3 cas industriels* (GSK, Cargo Sous Terrain, u-blox).",
           "Conception d'un moteur déterministe stateless sans persistance sous *Next.js/TypeScript* évaluant *26 cantons suisses* et *8 vaccins* (*208 règles vérifiées par SHA-256*) avec abstention sécurisée (*fail-closed*), atteignant *40,82 ms de latence médiane* (*51,04 ms p95*), *100 % d'exactitude cantonale* et une parité complète en *4 langues* (*DE/FR/EN/IT*).",
           "Isolation d'*OpenAI Vision OCR* (extraction par zones délimitées) d'un assistant rédactionnel optionnel via *Structured Outputs* sans autorité clinique, réduisant de *68,1 %* les clics au comptoir (*4,4 contre 13,8*), intégrant des rappels *.ics* (RFC 5545) et validant la fiabilité par *208 tests automatisés* (*18 suites Vitest*)."
         ]
@@ -1655,7 +1655,7 @@
       },
       "briefDescription": {
         "en": "Architected a full-stack AI automation platform (*React/Vite*, *Flask*) utilizing *Google Cloud Speech-to-Text V2* and *Vertex AI Gemini* to generate *CRM entities* from audio, built entirely in *under 48 hours* for *Hack-Nation's 3rd Global AI Hackathon*.",
-        "pt-br": "Arquitetei uma plataforma de automação AI full-stack (*React/Vite*, *Flask*) utilizando *Google Cloud Speech-to-Text V2* e *Vertex AI Gemini* para gerar *entidades de CRM* a partir de áudio, construída em *menos de 48 horas* para o *3º Hackathon Global de IA da Hack-Nation*.",
+        "pt-br": "Arquitetei uma plataforma de automação de IA full-stack (*React/Vite*, *Flask*) utilizando *Google Cloud Speech-to-Text V2* e *Vertex AI Gemini* para gerar *entidades de CRM* a partir de áudio, construída em *menos de 48 horas* para o *3º Hackathon Global de IA da Hack-Nation*.",
         "fr": "Conception d'une plateforme d'automatisation IA full-stack (*React/Vite*, *Flask*) exploitant *Google Cloud Speech-to-Text V2* et *Vertex AI Gemini* pour générer des *entités CRM* à partir d'audio, construite en *moins de 48 heures* pour le *3e Hackathon Mondial d'IA de Hack-Nation*."
       },
       "detailedDescription": {
@@ -1877,6 +1877,46 @@
   ],
   "achievements": [
     {
+      "_id": "6af01a2b3c4d5e6f708192aa",
+      "link": "https://github.com/4rturB4nd31r4/VaccTracker",
+      "dateIssued": [
+        "2026-12"
+      ],
+      "metadata": {
+        "showOnWebsite": true,
+        "linkText": {
+          "en": "VaccTracker",
+          "pt-br": "VaccTracker",
+          "fr": "VaccTracker"
+        },
+        "displayTitle": {
+          "en": "Selected Participant at GSK × START Hack League Zürich 2026 (START Global & ETH Entrepreneur's Club)",
+          "pt-br": "Participante Selecionado no GSK × START Hack League Zürich 2026 (START Global & ETH Entrepreneur's Club)",
+          "fr": "Participant sélectionné au GSK × START Hack League Zürich 2026 (START Global & ETH Entrepreneur's Club)"
+        }
+      },
+      "issuer": {
+        "en": "START Global, ETH Entrepreneur's Club & GSK",
+        "pt-br": "START Global, ETH Entrepreneur's Club & GSK",
+        "fr": "START Global, ETH Entrepreneur's Club & GSK"
+      },
+      "event": {
+        "en": "START Hack League Zürich 2026 (GSK Product Case)",
+        "pt-br": "START Hack League Zürich 2026 (Caso de Produto GSK)",
+        "fr": "START Hack League Zürich 2026 (Cas Produit GSK)"
+      },
+      "eventType": {
+        "en": "36-Hour Hackathon (START Global & ETH Entrepreneur's Club)",
+        "pt-br": "Hackathon de 36 Horas (START Global & ETH Entrepreneur's Club)",
+        "fr": "Hackathon de 36 heures (START Global & ETH Entrepreneur's Club)"
+      },
+      "awardOrRole": {
+        "en": "Selected Participant (100+ Builders)",
+        "pt-br": "Participante Selecionado (100+ Participantes)",
+        "fr": "Participant sélectionné (100+ participants)"
+      }
+    },
+    {
       "_id": "6a99809a7fc8019f7155bdb8",
       "link": "https://club-cstudio.itch.io/",
       "dateIssued": [
@@ -1917,6 +1957,46 @@
       }
     },
     {
+      "_id": "6af01a2b3c4d5e6f708192ab",
+      "link": "https://www.linkedin.com/in/pedro-lubaszewski/overlay/Project/1644544929/treasury?profileId=ACoAACxM1f8Bjai1wqLKpUrnPkCyjG3EInBDmuc",
+      "dateIssued": [
+        "2026-06"
+      ],
+      "metadata": {
+        "showOnWebsite": true,
+        "linkText": {
+          "en": "Airbus & IBM Hackathon",
+          "pt-br": "Hackathon Airbus & IBM",
+          "fr": "Hackathon Airbus & IBM"
+        },
+        "displayTitle": {
+          "en": "Top 10 Finalist at the Airbus & IBM Hackathon 2026",
+          "pt-br": "Top 10 Finalista no Hackathon Airbus & IBM 2026",
+          "fr": "Top 10 Finaliste au Hackathon Airbus & IBM 2026"
+        }
+      },
+      "issuer": {
+        "en": "Airbus & IBM",
+        "pt-br": "Airbus & IBM",
+        "fr": "Airbus & IBM"
+      },
+      "event": {
+        "en": "Airbus & IBM Hackathon 2026",
+        "pt-br": "Hackathon Airbus & IBM 2026",
+        "fr": "Hackathon Airbus & IBM 2026"
+      },
+      "eventType": {
+        "en": "Predictive Maintenance AI Hackathon",
+        "pt-br": "Hackathon de IA em Manutenção Preditiva",
+        "fr": "Hackathon d'IA en maintenance prédictive"
+      },
+      "awardOrRole": {
+        "en": "Top 10 Finalist",
+        "pt-br": "Top 10 Finalista",
+        "fr": "Top 10 Finaliste"
+      }
+    },
+    {
       "_id": "6a99809a7fc8019f7155bdb9",
       "link": "https://hack-nation.ai/",
       "dateIssued": [
@@ -1954,6 +2034,46 @@
         "en": "Participant",
         "pt-br": "Participante",
         "fr": "Participant"
+      }
+    },
+    {
+      "_id": "6af01a2b3c4d5e6f708192ac",
+      "link": "https://www.centralesupelec.fr/",
+      "dateIssued": [
+        "2025-09"
+      ],
+      "metadata": {
+        "showOnWebsite": true,
+        "linkText": {
+          "en": "CentraleSupélec",
+          "pt-br": "CentraleSupélec",
+          "fr": "CentraleSupélec"
+        },
+        "displayTitle": {
+          "en": "BRAFITEC Excellence Scholarship Recipient (2025–2026)",
+          "pt-br": "Bolsista de Excelência BRAFITEC (2025–2026)",
+          "fr": "Lauréat de la Bourse d'excellence BRAFITEC (2025–2026)"
+        }
+      },
+      "issuer": {
+        "en": "CAPES (Brazil) & CDEFI (France)",
+        "pt-br": "CAPES (Brasil) & CDEFI (França)",
+        "fr": "CAPES (Brésil) & CDEFI (France)"
+      },
+      "event": {
+        "en": "BRAFITEC Excellence Scholarship",
+        "pt-br": "Bolsa de Excelência BRAFITEC",
+        "fr": "Bourse d'excellence BRAFITEC"
+      },
+      "eventType": {
+        "en": "Franco-Brazilian Engineering Merit Scholarship",
+        "pt-br": "Bolsa de Mérito em Engenharia Brasil-França",
+        "fr": "Bourse d'excellence d'ingénierie franco-brésilienne"
+      },
+      "awardOrRole": {
+        "en": "2nd/26 at UFRGS · Top 100 Nationwide (500+ Applicants)",
+        "pt-br": "2º/26 na UFRGS · Top 100 Nacional (500+ Candidatos)",
+        "fr": "2e/26 à l'UFRGS · Top 100 national (500+ candidats)"
       }
     },
     {
@@ -2037,47 +2157,8 @@
         "pt-br": "Participante",
         "fr": "Participant"
       }
-    },
-    {
-      "_id": "6af01a2b3c4d5e6f708192aa",
-      "link": "https://github.com/4rturB4nd31r4/VaccTracker",
-      "dateIssued": [
-        "2026-12"
-      ],
-      "metadata": {
-        "showOnWebsite": true,
-        "linkText": {
-          "en": "VaccTracker",
-          "pt-br": "VaccTracker",
-          "fr": "VaccTracker"
-        },
-        "displayTitle": {
-          "en": "Selected Participant at GSK × START Hack League Zurich 2026 (ETH Entrepreneur Club)",
-          "pt-br": "Participante Selecionado no GSK × START Hack League Zurique 2026 (ETH Entrepreneur Club)",
-          "fr": "Participant sélectionné au GSK × START Hack League Zurich 2026 (ETH Entrepreneur Club)"
-        }
-      },
-      "issuer": {
-        "en": "ETH Entrepreneur Club & GSK",
-        "pt-br": "ETH Entrepreneur Club & GSK",
-        "fr": "ETH Entrepreneur Club & GSK"
-      },
-      "event": {
-        "en": "START Hack League Zurich 2026 (GSK Product Case)",
-        "pt-br": "START Hack League Zurique 2026 (Caso de Produto GSK)",
-        "fr": "START Hack League Zurich 2026 (Cas Produit GSK)"
-      },
-      "eventType": {
-        "en": "Selective 36-Hour Hackathon (ETH Zurich)",
-        "pt-br": "Hackathon Seletivo de 36 Horas (ETH Zurique)",
-        "fr": "Hackathon sélectif de 36 heures (ETH Zurich)"
-      },
-      "awardOrRole": {
-        "en": "Selected Participant (49 Participants / 39 Teams)",
-        "pt-br": "Participante Selecionado (49 Participantes / 39 Equipes)",
-        "fr": "Participant sélectionné (49 participants / 39 équipes)"
-      }
     }
   ],
-  "interests": []
+  "interests": [],
+  "publicResumes": {}
 }

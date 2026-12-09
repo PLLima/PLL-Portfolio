@@ -8,20 +8,19 @@ import { LanguageCode } from '@/types/database';
 import { Typewriter } from '@/components/Typewriter';
 import { CountryFlag } from '@/components/CountryFlag';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { assets } from '@/config/assets';
-
-const resumeUrls: Record<string, string> = {
-  en: assets.resumes.en,
-  pt: assets.resumes.pt,
-  fr: assets.resumes.fr,
-};
+import {
+  assets,
+  fetchResumePdfWithFallback,
+  getResumeBaseFilename,
+  resolveResumeUrl,
+} from '@/config/assets';
 
 export function HeroSection() {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language as LanguageCode;
-  const currentResumeUrl = resumeUrls[currentLang] || resumeUrls.en;
   const sectionRef = useRef<HTMLElement>(null);
   const { data: profile } = usePortfolioData();
+  const currentResumeUrl = resolveResumeUrl(currentLang, profile?.publicResumes);
   
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -31,25 +30,22 @@ export function HeroSection() {
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const decorativeY1 = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
   const decorativeY2 = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   if (!profile) return null;
 
   const handleDownload = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     try {
-      const response = await fetch(currentResumeUrl);
-      if (!response.ok) throw new Error('Network response was not ok');
-      const blob = await response.blob();
+      const { blob } = await fetchResumePdfWithFallback(currentLang, profile?.publicResumes);
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.style.display = 'none';
       a.href = url;
-      a.download = currentLang === 'en' ? 'Resume_EN.pdf' : currentLang === 'pt' ? 'Curriculo_PT-BR.pdf' : 'CV_FR.pdf';
+      a.download = `${getResumeBaseFilename(currentLang)}.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
+      window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
     } catch (error) {
       console.error('Download failed, opening in new tab instead', error);
       window.open(currentResumeUrl, '_blank', 'noopener,noreferrer');
