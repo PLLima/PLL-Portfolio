@@ -1,0 +1,139 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, Typecheck, Test & Build
+    runs-on: ubuntu-latest
+    outputs:
+      has_badges: ${{ steps.badges.outputs.has_badges }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install server dependencies
+        run: npm ci --prefix server
+
+      - name: Lint (ESLint)
+        id: lint
+        run: npm run lint
+
+      - name: Typecheck (TypeScript)
+        id: typecheck
+        run: npm run typecheck
+
+      - name: Run test suite & coverage (Vitest)
+        id: test
+        run: npx vitest run --coverage --reporter=default --reporter=json --outputFile=test-results/vitest-report.json
+
+      - name: Verify production bundle (Vite)
+        id: build
+        run: npm run build:ci
+
+      - name: Publish CI summary
+        if: always()
+        env:
+          STEP_LINT: ${{ steps.lint.outcome }}
+          STEP_TYPECHECK: ${{ steps.typecheck.outcome }}
+          STEP_TEST: ${{ steps.test.outcome }}
+          STEP_BUILD: ${{ steps.build.outcome }}
+        run: node scripts/ci-summary.mjs
+
+      - name: Generate Shields.io badge payloads
+        id: badges
+        if: always()
+        run: node scripts/generate-badges.mjs
+
+      - name: Upload coverage & test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-test-reports
+          path: |
+            coverage/
+            test-results/
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Upload badge payloads
+        if: >-
+          always() &&
+          steps.badges.outputs.has_badges == 'true' &&
+          github.ref == 'refs/heads/main' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-badge-data
+          path: test-results/badges/
+          retention-days: 1
+
+  publish-badges:
+    name: Publish README Badges
+    needs: quality
+    if: >-
+      always() &&
+      needs.quality.outputs.has_badges == 'true' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Download badge payloads
+        uses: actions/download-artifact@v4
+        with:
+          name: ci-badge-data
+          path: ${{ runner.temp }}/badge-data
+
+      - name: Push badge payloads to orphan badges branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin badges:refs/remotes/origin/badges 2>/dev/null || true
+          git checkout --orphan badges-next
+          git rm -rf --quiet . || true
+          if git rev-parse --verify refs/remotes/origin/badges >/dev/null 2>&1; then
+            git checkout refs/remotes/origin/badges -- . 2>/dev/null || true
+          fi
+          cp "${RUNNER_TEMP}/badge-data/"*.json .
+          git add *.json
+          if git rev-parse --verify refs/remotes/origin/badges >/dev/null 2>&1 && git diff --cached --quiet refs/remotes/origin/badges; then
+            echo "Badge metrics unchanged; skipping push."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(ci): update test and coverage badges"
+          git push --force origin HEAD:refs/heads/badges
