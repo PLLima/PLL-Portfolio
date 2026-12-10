@@ -1,211 +1,244 @@
-# PLL – Personal Portfolio 🎯
+# PLL — Personal Portfolio
 
-*A production-ready portfolio website showcasing Pedro Lubaszewski Lima
-– Software & Machine Learning Engineer.*
+[![CI](https://github.com/PLLima/PLL-Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/PLLima/PLL-Portfolio/actions/workflows/ci.yml)
+[![Deploy](https://github.com/PLLima/PLL-Portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/PLLima/PLL-Portfolio/actions/workflows/deploy.yml)
+[![Tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FPLLima%2FPLL-Portfolio%2Fbadges%2Ftests.json)](https://github.com/PLLima/PLL-Portfolio/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FPLLima%2FPLL-Portfolio%2Fbadges%2Fcoverage.json)](https://github.com/PLLima/PLL-Portfolio/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fpllima.com&label=pllima.com)](https://pllima.com)
 
-------------------------------------------------------------------------
+Personal portfolio website for **Pedro Lubaszewski Lima** — Software & Machine Learning Engineer, tailored toward tech-finance, software engineering, and machine learning roles.
 
-## Table of contents
+Built with React 18, TypeScript, and Vite using a **build-time Static Site Generation (SSG)** pipeline: dynamic profile content and active localized CV PDFs live in MongoDB, get fetched and sanitized during CI builds, and ship as static files on GitHub Pages behind Cloudflare with zero runtime backend.
 
--   [Project overview](#project-overview)
--   [Key features ✨](#key-features-)
--   [Tech stack 🧰](#tech-stack-)
--   [Quick start 🚀](#quick-start-)
--   [Important files and where to edit things 🗂️](#important-files-and-where-to-edit-things-%EF%B8%8F)
--   [Design and theming notes 🎨](#design-and-theming-notes-)
--   [Accessibility and keyboard navigation ♿️⌨️](#accessibility-and-keyboard-navigation-%EF%B8%8F%EF%B8%8F)
--   [SEO and social sharing 🔎📣](#seo-and-social-sharing-)
--   [Print / PDF optimization 🖨️](#print--pdf-optimization-%EF%B8%8F)
--   [Deployment notes 📦](#deployment-notes-)
--   [Quick reminders when editing 📝](#quick-reminders-when-editing-)
+---
 
-------------------------------------------------------------------------
+## Contents
 
-## Project overview
+- [Architecture at a Glance](#architecture-at-a-glance)
+- [Features & Engineering Details](#features--engineering-details)
+- [Tech Stack](#tech-stack)
+- [Quick Start](#quick-start)
+- [Automated Testing & CI Monitoring](#automated-testing--ci-monitoring)
+- [Project Map](#project-map)
+- [Deployment & Environment](#deployment--environment)
+- [Maintenance Checklist](#maintenance-checklist)
 
-This repository contains a production-ready personal portfolio website
-built to present a professional brand online, currently targeted towards tech-finance, software engineering, and machine learning roles. The site is built with React +
-TypeScript and optimized for performance, responsivity, accessibility (WCAG
-2.1 AA), multilingual experience (Portuguese, English, French), and SEO/social
-sharing (Open Graph, Twitter Card, JSON-LD). Key features include a dual
-light/dark theme (accent color #A52834) with live OS theme and SVG favicon synchronization, typewriter effects, and
-micro-interactions, Framer Motion animations with prefers-reduced-motion
-support, a keyboard shortcut system (Alt+1..6, ?, Ctrl+P to print CV PDF), and a print warning
-fallback to guide users to the official PDF. Static image URLs and fallback resume URLs are configured in `src/config/assets.ts` (via `.env`), static UI copy lives in `react-i18next` locale files, and all dynamic profile content (About, Experience, Education, Projects, Skills, Achievements, Interests) alongside active `generalist_online_resume` PDF URLs (`publicResumes`) is maintained in MongoDB and injected into the frontend using a **Build-Time Generation (SSG)** pattern. During the GitHub Actions build process (triggered either by pushes to `main` or externally via `workflow_dispatch`), the data is fetched, sanitized, and compiled into static JSON, allowing the entire site to be hosted statically and securely on GitHub Pages without requiring a live backend.
+---
 
-------------------------------------------------------------------------
+## Architecture at a Glance
 
-## Key features ✨
+Static UI labels live in `react-i18next` locale files (`EN`, `PT-BR`, `FR`), static image and fallback resume URLs live in `.env` (consumed through `src/config/assets.ts`), and all dynamic career records (`About`, `Experience`, `Education`, `Projects`, `Skills`, `Achievements`, `Interests`, `FocusAreas`) alongside active `generalist_online_resume` PDF URLs are maintained in MongoDB (`portfolio` database).
 
--   **Internationalization**: Browser language detection + manual
-    selector (PT-BR, EN, FR). Dynamic resume download per language.
--   **Dual-theme**: Live Light / Dark theme synced automatically with OS
-    `prefers-color-scheme` (including live SVG tab favicon updates without page
-    reload, `<meta name="color-scheme">`, live `<meta name="theme-color">`
-    syncing for browser chrome, and opaque `#101318` dark-tile PNG/ICO icons +
-    `site.webmanifest` for iOS/Android Add to Home Screen and older Safari),
-    pre-paint FOUC prevention, and a manual override toggle. Accent color:
-    **Mexican Red --- `#A52834`**.
--   **Animations**: Framer Motion scroll-triggered animations, parallax
-    hero, typewriter effect, reduced-motion support.
--   **Accessibility**: Skip-to-content, semantic markup, ARIA
-    attributes, strong keyboard navigation, focus indicators.
--   **Keyboard shortcuts**: Alt+1..6 to jump to sections, Home/End, `?`
-    or `/` to open help modal, Escape to close.
--   **SEO / Social**: OG & Twitter meta tags, JSON-LD person schema,
-    canonical url, multilingual sitemap.
--   **Print / PDF handling**: Intercepts `Ctrl+P` / `Cmd+P` to print the
-    localized PDF CV directly, while replacing native webpage printing with
-    a notice pointing to the downloadable PDF CV.
+```mermaid
+flowchart LR
+    DB["MongoDB (portfolio)<br/>professionals + resumes"] --> Fetch["Build / Dev Data Layer<br/>server/portfolioData.js"]
+    Fetch --> Sanitize["Privacy Filter<br/>server/sanitizePortfolio.js"]
+    Sanitize -->|"Production (fetch-db.js)"| JSON["Static Snapshot<br/>public/data/portfolio.json"]
+    Sanitize -->|"Development (server/index.js)"| API["Express Dev API<br/>GET /api/portfolio"]
+    JSON --> Vite["Vite Static Bundle<br/>GitHub Pages + Cloudflare"]
+    API --> DevClient["Vite Dev Server<br/>localhost:8080"]
+    Env[".env Public Assets<br/>Images + Fallback CV URLs"] --> Vite
+    Env --> DevClient
+```
 
-------------------------------------------------------------------------
+- **Production (SSG):** GitHub Actions runs `node server/fetch-db.js`, verifies HTTP reachability of resolved CV URLs, strips private/hidden fields, sorts projects by descending `priorityScore`, compiles `public/data/portfolio.json`, and deploys the static Vite bundle to GitHub Pages.
+- **Development (Live DB):** Running `node server/index.js` alongside `npm run dev` proxies `/api/portfolio` directly to MongoDB through Express so database edits appear without rebuilding.
+- **Website vs. CV granularity:** `Projects` and `Education` display `briefDescription` on the website, while `Experiences` display `detailedDescription` bullet points (including extra roles such as Physics Tutor omitted from the concise PDF CV). Complete records remain in MongoDB for automated CV generation.
 
-## Tech stack 🧰
+---
 
--   **Framework:** React 18 + TypeScript
--   **Build:** Vite
--   **Styling:** TailwindCSS
--   **Components:** shadcn/ui + Radix UI
--   **Animations:** Framer Motion
--   **I18n:** react-i18next + i18next-browser-languagedetector
--   **Backend (Build-Time):** Node.js, Express (Dev only), MongoDB (Mongoose)
--   **State/Data Fetching:** React Query (SSG mode)
--   **Other:** Custom hooks (theme, language, keyboard nav)
+## Features & Engineering Details
 
-------------------------------------------------------------------------
+### Internationalization (EN, PT-BR, FR)
+- Automatic browser language detection via `i18next-browser-languagedetector` with a manual language switcher (`LanguageSelector.tsx`).
+- Recursive `pt-br` / `pt-BR` to `pt` key mapping in `usePortfolioData.ts` so MongoDB documents align with `react-i18next`.
+- Localized PDF CV resolution per active language (`Resume_EN`, `CV_FR`, `Curriculo_PT-BR`).
+- Inline SVG country flags (`CountryFlag.tsx`) instead of Unicode flag emojis so flags render consistently on Windows Chromium browsers (where Segoe UI Emoji omits regional flag glyphs), Linux, macOS, mobile, and TVs.
 
-## Quick start 🚀
+### Dual Theme, Live OS Sync & Brand Identity
+- **Accent color:** Mexican Red (`#A52834`).
+- **Typography:** *Playfair Display* for headings and *Source Sans 3* for body copy.
+- **Live OS tracking:** `useTheme.ts` subscribes to `prefers-color-scheme` (`change`, `focus`, `visibilitychange`, with `matchMedia` / `addListener` guards for legacy browsers and Smart TVs) and coordinates across tabs via `storage` events under `pll-theme-override`. Switching manually back to the OS theme clears the override so live tracking resumes automatically.
+- **Zero-flash & browser chrome sync:** An inline pre-paint script in `index.html` prevents FOUC, while `<meta name="color-scheme">` and live `<meta name="theme-color">` (`#fafafa` light / `#101318` dark) keep browser chrome matched to the active theme.
+- **Icons & manifest:** `src/utils/favicon.ts` updates `link[rel="icon"][type="image/svg+xml"]` in place with `#000000` / `#ffffff` fills so Chromium and Firefox repaint the tab icon immediately without reloading, while preserving multi-resolution `favicon.ico`, `favicon-48x48.png`, opaque `#101318` dark-tile mobile Home Screen PNGs (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`), and `site.webmanifest`.
+
+### Accessibility & Keyboard Navigation (WCAG 2.1 AA)
+- Semantic HTML landmarks, skip-to-content link (`SkipToContent.tsx`), ARIA annotations, high-contrast focus rings, and Framer Motion animations (`HeroSection` parallax, `Typewriter` headline, scroll reveals) honoring `prefers-reduced-motion`.
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Alt + 1` – `Alt + 6` | Jump to section (`About`, `Skills`, `Experience`, `Education`, `Projects`, `Contact`) |
+| `Home` / `End` | Scroll to top / jump to Contact |
+| `?` or `/` | Toggle the keyboard shortcuts modal |
+| `Esc` | Close the keyboard shortcuts modal |
+| `Ctrl + P` / `Cmd + P` | Print the localized PDF CV directly |
+
+### Print & PDF Delivery
+- Native webpage printing hides the site (`print:hidden`) and displays `#print-warning`, directing visitors to download the localized PDF CV. Print rules in `src/index.css` preserve exact colors and configure A4 margins.
+- Pressing `Ctrl+P` / `Cmd+P` is intercepted by `useKeyboardNavigation.ts`, which resolves the localized PDF via `resolveResumeUrl` (preferring MongoDB `publicResumes` with `.env` fallback), fetches it through `fetchResumePdfWithFallback`, validates `%PDF-` magic bytes, wraps the bytes as an explicit `application/pdf` `Blob` (supporting both Cloudinary `resource_type="raw"` `/raw/upload/...pdf` and legacy `/image/upload/...pdf` assets), and triggers the browser print dialog directly on the PDF.
+
 > [!IMPORTANT]
-> These commands assume `npm`. If you use `pnpm` or `yarn` replace commands accordingly.
+> Verify both `Ctrl+P` / `Cmd+P` printing and the **Download CV** button whenever Cloudinary delivery settings or fallback resume URLs in `.env` change.
 
-### Install
+### SEO, Privacy & Social Sharing
+- Open Graph and Twitter Card tags, canonical URL (`https://pllima.com`), multilingual `public/sitemap.xml`, and `public/robots.txt` (`Disallow: /*.pdf$` to block crawler indexing of raw PDFs).
+- JSON-LD `Person` schema in `index.html` exposes `contact@pllima.com` and the metropolitan Paris area while excluding personal phone numbers.
+- External Cloudinary resume links include `rel="nofollow noopener noreferrer"`.
+- Build-time and dev API sanitization (`server/sanitizePortfolio.js`) guarantees `contact.phone`, `showOnWebsite !== true` records, and inactive `focusAreas` never appear in public payloads.
+
+> [!IMPORTANT]
+> When changing branding or meta tags, update `index.html` and regenerate the Open Graph social preview image if needed.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, TypeScript, Vite |
+| **Styling & UI** | TailwindCSS, shadcn/ui, Radix UI, Framer Motion |
+| **Internationalization** | `react-i18next`, `i18next-browser-languagedetector` |
+| **Data & State** | `@tanstack/react-query` (SSG / dev API), custom external theme store (`useSyncExternalStore`) |
+| **Build-Time / Dev Backend** | Node.js 24, Express (local dev only), MongoDB + Mongoose |
+| **Testing & Quality** | Vitest, Testing Library, V8 Coverage, ESLint, TypeScript (`tsc`) |
+| **CI/CD & Hosting** | GitHub Actions, GitHub Pages, Cloudflare |
+
+---
+
+## Quick Start
+
+> [!NOTE]
+> Commands assume `npm` and Node.js 24+. Adjust accordingly if using another package manager.
+
+### 1. Install Dependencies
 
 ```bash
 npm install
 npm install --prefix server
 ```
 
-### Run the application in Development (Live DB Fetching)
+### 2. Configure Private Database Credentials (Live Dev Only)
 
-To edit your database and see live updates locally, you can run the Express API alongside the Vite dev server. Open two separate terminal windows:
+Copy `.env.example` into a local `.env.local` file (gitignored) and populate `MONGODB_URI` if you want to query MongoDB locally or run `npm run fetch-db`. Public Cloudinary asset and fallback resume URLs already live in the committed `.env`.
 
-**Terminal 1 (Backend API):**
+### 3. Run Locally with Live MongoDB Updates
+
+Open two terminals:
+
 ```bash
+# Terminal 1 — Express API (port 5001)
 node server/index.js
-```
 
-**Terminal 2 (Frontend Client):**
-```bash
+# Terminal 2 — Vite dev server (port 8080, proxies /api to port 5001)
 npm run dev
 ```
 
-### Build for production
+*(Running `npm run dev` triggers `predev`, which refreshes `docs/database-structure.md` from `src/types/database.ts`.)*
 
-```
-npm run build
-```
+### Available Commands
 
-### Preview production build locally
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Regenerate DB docs and start the Vite dev server |
+| `npm run fetch-db` | Connect to MongoDB, sanitize data, and write `public/data/portfolio.json` |
+| `npm run build` | Run `fetch-db` (`prebuild`) and compile the production Vite bundle |
+| `npm run build:ci` | Compile the Vite bundle directly using the existing `public/data/portfolio.json` (no DB required) |
+| `npm run preview` | Preview the production `dist/` build locally |
+| `npm run lint` | Run ESLint across TypeScript/TSX sources and tests |
+| `npm run typecheck` | Type-check both `tsconfig.app.json` and `tsconfig.node.json` |
+| `npm test` | Run the full Vitest suite once |
+| `npm run test:watch` | Run Vitest in interactive watch mode |
+| `npm run test:coverage` | Run tests with V8 coverage and threshold enforcement |
+| `npm run check` | Run lint, typecheck, and test coverage in sequence |
+| `npm run generate-docs` | Regenerate `docs/database-structure.md` from `src/types/database.ts` |
 
-```
-npm run preview
-```
+---
 
-### Lint
+## Automated Testing & CI Monitoring
 
-```bash
-npm run lint
-```
+The status badges at the top of this README track both live GitHub Actions workflows and persistent test metrics:
 
-------------------------------------------------------------------------
+- **CI (`.github/workflows/ci.yml`):** Triggers on every push to `main`, every pull request targeting `main`, and manual `workflow_dispatch`. Runs ESLint, TypeScript typechecking, the Vitest suite with V8 coverage thresholds (80% statements/functions/lines, 75% branches), and a static Vite production build check (`npm run build:ci`).
+- **Tests & Coverage Badges (orphan `badges` branch):** On `main` pushes and manual runs, `scripts/generate-badges.mjs` emits Shields.io endpoint JSON (`tests.json`, `coverage.json`) and a scoped `publish-badges` job force-pushes a single-commit orphan `badges` branch when metrics change. Because Git branches do not expire, exact pass counts and coverage percentages stay visible in the README indefinitely without adding commits to `main`.
+- **Deploy (`.github/workflows/deploy.yml`):** Triggers on pushes to `main` and external `workflow_dispatch` calls to pull fresh MongoDB data and publish to GitHub Pages.
 
-## Important files and where to edit things 🗂️
+Every CI run also publishes a formatted **CI Quality & Test Report** directly in the GitHub Actions Job Summary (generated by `scripts/ci-summary.mjs`) containing pipeline outcomes, per-suite test counts and timings, and a collapsible per-file V8 coverage table, and uploads the HTML coverage report and raw JSON results as a downloadable `ci-test-reports` artifact (90-day retention, GitHub's maximum). Click the **CI**, **Tests**, or **Coverage** badge at the top of this README to view the latest run report.
 
-> [!NOTE]
-> Quick map to help you remember where to change common items later.
+### Test Suite Coverage
 
--   `server/` --- Node.js scripts for fetching MongoDB data during build (`fetch-db.js`), serving the development API (`index.js`), querying shared portfolio and `generalist_online_resume` records (`portfolioData.js`, database `portfolio`), and sanitizing public payloads (`sanitizePortfolio.js`). `fetch-db.js` and `index.js` attach `publicResumes: { en?, fr?, "pt-br"? }` from the newest valid `https://` `resumes` documents matching `metadata.templateUsed === "generalist_online_resume"` or legacy `metadata.targetRole === "Generalist Online Resume"` (with `fetch-db.js` verifying HTTP reachability so 401/403/404/410 URLs fall back to `.env`). `sanitizePublicPortfolio(doc, publicResumes)` preserves validated `publicResumes`, removes `contact.phone`, retains only `metadata.showOnWebsite === true` entries across `experiences`, `education`, `projects`, `volunteering`, `achievements`, and `interests`, and retains only `metadata.isActive !== false` entries in `focusAreas` before serializing `/data/portfolio.json` or responding to `GET /api/portfolio`.
--   `src/config/assets.ts` --- Static asset URLs and resume resolution helpers (`resolveResumeUrl`, `fetchResumePdfBlob`, `fetchResumePdfWithFallback`). Prefers MongoDB-sourced `portfolioData.publicResumes[normalizedLang]`, falls back to `.env` (`VITE_RESUME_EN_URL`, `VITE_RESUME_FR_URL`, `VITE_RESUME_PT_BR_URL`), and wraps fetched PDF bytes as an explicit `application/pdf` `Blob` so both Cloudinary `resource_type="raw"` (`/raw/upload/...pdf`) and legacy `/image/upload/...pdf` URLs work reliably.
--   `src/hooks/usePortfolioData.ts` --- React Query hook to fetch dynamic profile data.
--   `src/types/database.ts` --- TypeScript interfaces for the MongoDB document structure (plus the derived `publicResumes` field on `Professional`). `Projects` and `Education` display `briefDescription` on the website, `Experiences` display `detailedDescription` bullet items, and full details remain available for CV generation.
--   `src/hooks/` --- shared theme store (`useTheme.ts`), data fetching (`usePortfolioData.ts`), document language (`useDocumentLang.ts`), responsive masonry columns (`useColumns.ts`), and keyboard shortcuts / PDF print interception (`useKeyboardNavigation.ts`).
--   `src/utils/` --- pseudo-markdown emphasis parser (`formatText.tsx`), localized date formatters (`date.ts`), and live OS-synced SVG favicon updater (`favicon.ts`).
--   `src/i18n/` --- static translations and i18n config.
--   `tailwind.config.*` --- theming, custom colors, transitions.
--   `public/` --- favicons (`favicon.svg` with live OS-theme sync, multi-resolution dark-tile `favicon.ico`, and `favicon-48x48.png` fallback for older Safari/search crawlers), opaque `#101318` dark-tile mobile Home Screen PNGs (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`), `site.webmanifest`, `robots.txt`, `sitemap.xml`, and `data/portfolio.json`. (Active resumes are resolved from MongoDB `resumes` with `.env` fallbacks in `src/config/assets.ts`; profile photo and OG images are hosted on Cloudinary via `.env`.)
--   `.github/workflows/deploy.yml` --- GitHub Pages SSG build and deployment workflow triggered on pushes to `main` and via `workflow_dispatch` for API-driven redeployments.
--   `src/components/` --- UI sections and reusable components (including `CountryFlag.tsx`, which renders inline SVG country flags instead of OS emoji fonts so flags display identically on Windows Chromium browsers, Linux, macOS, mobile, and TVs).
+| Suite | Scope & Invariants Protected |
+| :--- | :--- |
+| `tests/server/sanitizePortfolio.test.ts` | Pure deep-cloning, `contact.phone` removal, `showOnWebsite === true` filtering across all 6 website arrays, active `focusAreas` filtering, HTTPS-only `publicResumes` validation |
+| `tests/server/portfolioData.test.ts` | Language normalization, `generalist_online_resume` & legacy `targetRole` matching, `ObjectId`/string candidate queries, newest resume tie-breaking, HTTP reachability filtering (drops 401/403/404/410, fails open on 5xx/timeouts), project `priorityScore` sorting |
+| `tests/server/publicPayloadIntegrity.test.ts` | Guards committed `public/data/portfolio.json`, `public/robots.txt`, `public/site.webmanifest` icons, and `index.html` JSON-LD against privacy leaks or broken assets |
+| `tests/server/generateBadges.test.ts` | Verifies Shields.io `tests.json` / `coverage.json` payload schemas, pass/fail formatting, and coverage color thresholds |
+| `tests/frontend/assets.test.ts` | Localized resume URL resolution, `%PDF-` magic-byte verification, `application/pdf` Blob normalization, primary-to-`.env` fallback retries |
+| `tests/frontend/date.test.ts` | Localized date ranges (`Present` / `Aujourd'hui` / `Atualmente`), achievement year deduplication, education completion/expected labels |
+| `tests/frontend/formatText.test.tsx` | Pseudo-markdown emphasis (`*bold*`, `**italic**`) rendering and Typewriter token splitting with zero leaked asterisks |
+| `tests/frontend/themeAndFavicon.test.ts` | Live OS `prefers-color-scheme` sync, `pll-theme-override` persistence/clearing, legacy `theme` cleanup, cross-tab `storage` sync, SVG data-URI favicon injection while preserving ICO/PNG fallbacks |
+| `tests/frontend/hooksAndComponents.test.tsx` | `usePortfolioData` `pt-br` key mirroring, `useColumns` breakpoints, `useDocumentLang`, `useKeyboardNavigation` (`Alt+1..6`, `Home`, `End`, `Ctrl+P` PDF print iframe, input guards), `CountryFlag` SVG mapping, `cn` utility |
+| `tests/frontend/i18nLocales.test.ts` | Strict key parity across `en`, `fr`, and `pt`, non-empty strings, placeholder consistency (`{centralesupelec}`, `{ufrgs}`), and French non-breaking space typography before `:` |
 
-------------------------------------------------------------------------
+---
 
-## Documentation 📚
+## Project Map
 
-To maintain a single source of truth across the ecosystem, detailed documentation regarding our data and asset architecture is stored as symlinks in the `docs/` folder, pointing directly to the global database.
+| Path | Role |
+| :--- | :--- |
+| `server/` | Build-time SSG fetcher (`fetch-db.js`), local Express API (`index.js`), MongoDB query & resume resolver (`portfolioData.js`), and payload sanitizer (`sanitizePortfolio.js`) |
+| `src/config/assets.ts` | Cloudinary static image URLs, `.env` fallback resume URLs, and PDF fetch/fallback helpers (`resolveResumeUrl`, `fetchResumePdfBlob`, `fetchResumePdfWithFallback`) |
+| `src/hooks/` | Shared hooks: theme store (`useTheme.ts`), portfolio query (`usePortfolioData.ts`), HTML `lang` sync (`useDocumentLang.ts`), masonry breakpoints (`useColumns.ts`), and keyboard/print interception (`useKeyboardNavigation.ts`) |
+| `src/utils/` | Pseudo-markdown parser (`formatText.tsx`), localized date formatters (`date.ts`), and live SVG favicon updater (`favicon.ts`) |
+| `src/components/` | Page sections and UI primitives, including inline SVG flags (`CountryFlag.tsx`) and keyboard shortcut modal (`KeyboardShortcutsHelp.tsx`) |
+| `src/i18n/` | `react-i18next` setup and static UI translation files (`locales/en.ts`, `fr.ts`, `pt.ts`) |
+| `src/types/database.ts` | TypeScript interfaces for MongoDB collections (`professionals`, `resumes`, `coverLetters`) and derived `publicResumes` |
+| `public/` | Static `data/portfolio.json`, SVG/ICO/PNG favicons and Home Screen icons, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `CNAME` |
+| `scripts/` | `generate-db-docs.js` (syncs `docs/database-structure.md` from TypeScript types), `ci-summary.mjs` (formats GitHub Actions Job Summaries), and `generate-badges.mjs` (writes Shields.io endpoint JSON for the orphan `badges` branch) |
+| `tests/` | Vitest server (`tests/server/`) and frontend (`tests/frontend/`) test suites + `tests/setup.ts` |
+| `.github/workflows/` | Automated quality suite (`ci.yml`) and GitHub Pages SSG deployment (`deploy.yml`) |
+| `tailwind.config.ts` | Theme tokens, brand colors, font families, and transitions |
 
-- **[Database Structure 🗄️](docs/database-structure.md)**: Detailed schema for our MongoDB collections (`professionals`, `resumes`, `coverLetters`).
-- **[Cloudinary Asset Structure ☁️](docs/cloudinary-structure.md)**: Standardized folder patterns for static assets like profile pictures, OG images, and localized resumes/cover letters.
+<details>
+<summary><strong>Deep Dive: Sanitization & Resume Resolution Pipeline</strong></summary>
 
-------------------------------------------------------------------------
+1. `server/portfolioData.js` queries MongoDB (`portfolio` database) for the `professionals` record and matching `resumes` documents where `metadata.templateUsed === "generalist_online_resume"` or legacy `metadata.targetRole === "Generalist Online Resume"`.
+2. It selects the newest valid `https://` `finalOutput.pdfUrl` per normalized language (`en`, `fr`, `pt-br`), tie-breaking by `_id` timestamp when `generatedAt` matches.
+3. During SSG builds (`server/fetch-db.js`), `filterReachablePublicResumes` sends HTTP `HEAD` checks and omits unreachable `401`/`403`/`404`/`410` URLs so the frontend falls back safely to `.env` (failing open on transient 5xx/timeouts).
+4. `sanitizePublicPortfolio(doc, publicResumes)` in `server/sanitizePortfolio.js` deep-clones the document, deletes `contact.phone`, filters `experiences`, `education`, `projects`, `volunteering`, `achievements`, and `interests` to `metadata.showOnWebsite === true`, filters `focusAreas` to `metadata.isActive !== false`, and preserves only validated `publicResumes`.
+5. `projects` are sorted by descending `metadata.priorityScore` before serializing to `public/data/portfolio.json` or responding to `GET /api/portfolio`.
 
-## Design and theming notes 🎨
+</details>
 
--   Accent color: **Mexican Red `#A52834`**
--   Typography: *Playfair Display* (titles) & *Source Sans 3* (body)
--   Motion: Framer Motion with reduced-motion fallbacks
--   Hero: Parallax + typewriter headline
+### External Architecture Docs
 
-------------------------------------------------------------------------
+Shared ecosystem documentation lives as symlinks in `docs/` so the portfolio, database, and resume automation share a single source of truth:
 
-## Accessibility and keyboard navigation ♿️⌨️
+- **[Database Structure](docs/database-structure.md)** — MongoDB schema for `professionals`, `resumes`, `coverLetters`, and derived public fields.
+- **[Cloudinary Asset Structure](docs/cloudinary-structure.md)** — Folder hierarchy and naming conventions for profile photos, OG images, resumes, and cover letters.
 
--   Skip-to-content
--   Semantic HTML structure
--   ARIA enhancements
--   Strong focus rings
--   Keyboard shortcuts with discoverability modal
+---
 
-------------------------------------------------------------------------
+## Deployment & Environment
 
-## SEO and social sharing 🔎📣
+### Environment Split
 
--   OG/Twitter meta tags
--   JSON-LD `Person` schema (uses `contact@pllima.com` and metropolitan Paris area; omits phone numbers)
--   Canonical tags
--   Multilingual sitemap and `robots.txt` (PDF indexing disabled for privacy)
--   External Cloudinary resume PDF links carry `rel="nofollow noopener noreferrer"` to reduce crawler indexing of raw PDF assets
+| File | Tracked in Git? | Purpose |
+| :--- | :---: | :--- |
+| `.env` | Yes | Public Cloudinary URLs (`VITE_PROFILE_PHOTO_URL`, `VITE_OG_IMAGE_URL`) and fallback resume URLs (`VITE_RESUME_EN_URL`, `VITE_RESUME_FR_URL`, `VITE_RESUME_PT_BR_URL`) used whenever MongoDB `publicResumes` omits a language or fails to load |
+| `.env.local` | No (gitignored) | Private MongoDB credentials (`MONGODB_URI`, `MONGODB_USERNAME`, `MONGODB_PASSWORD`) for local development and manual `fetch-db` runs |
 
-> [!IMPORTANT]
-> When changing meta content, update `index.html` and the Open Graph image; regenerate the social image if needed.
+### GitHub Pages, API-Triggered Rebuilds & Cloudflare
+- **Secret configuration:** Configure the `MONGODB_URI` repository secret in GitHub so `.github/workflows/deploy.yml` can fetch and compile `public/data/portfolio.json` during builds.
+- **External rebuilds (`workflow_dispatch`):** External automations (such as `ai-resume-agent`) can trigger a fresh SSG rebuild via the GitHub Actions dispatch API using a Fine-Grained PAT scoped strictly to `Actions: Read and write`, picking up newly published `generalist_online_resume` URLs from MongoDB without modifying `.env` or pushing Git commits.
+- **Cloudflare caching:** Because the deployed output is pure static HTML/JS/CSS/JSON, Cloudflare caches the site cleanly with zero backend rules required.
 
-------------------------------------------------------------------------
+---
 
-## Print / PDF optimization 🖨️
+## Maintenance Checklist
 
--   Native browser printing hides the webpage (`print:hidden`) and displays a full-page notice (`#print-warning`) directing visitors to download the localized PDF CV.
--   Pressing `Ctrl+P` (`Cmd+P` on macOS) is intercepted by `useKeyboardNavigation.ts`, which resolves the localized PDF URL via `resolveResumeUrl` (`portfolioData.publicResumes` first, `.env` fallback second), fetches the PDF as an explicit `application/pdf` `Blob` via `fetchResumePdfWithFallback` (handling both Cloudinary `/raw/upload/...pdf` and legacy `/image/upload/...pdf` assets), and opens the browser print dialog directly for the PDF.
--   The print media rule in `src/index.css` preserves exact colors and configures A4 page margins.
-
-> [!IMPORTANT]
-> Verify `Ctrl+P` / `Cmd+P` PDF printing and the "Download CV" button whenever Cloudinary delivery settings or fallback resume URLs in `.env` change.
-
-------------------------------------------------------------------------
-
-## Deployment notes 📦
-
--   The frontend builds completely statically via `npm run build`.
--   The build process automatically runs `node server/fetch-db.js`, which connects to MongoDB (`portfolio` database), queries both `professionals` and active `generalist_online_resume` records from `resumes`, validates HTTP reachability for resolved resume URLs, passes the document through `server/sanitizePortfolio.js` (stripping `contact.phone`, `showOnWebsite: false` items, and inactive `focusAreas` while preserving validated `publicResumes`), and sorts `projects` by descending `priorityScore` before writing `public/data/portfolio.json`.
--   **GitHub Pages & API-Triggered Rebuilds**: `.github/workflows/deploy.yml` triggers on pushes to `main` and exposes `workflow_dispatch:`. External automations (such as `ai-resume-agent`) can trigger a fresh SSG rebuild and deploy via the GitHub Actions dispatch API using a Fine-Grained PAT scoped strictly to `Actions: Read and write`—picking up newly published `generalist_online_resume` URLs from MongoDB without editing `.env` or pushing Git commits. You MUST configure a repository secret named `MONGODB_URI` so the workflow can authenticate during the build step.
--   **Environment Variables**: The project uses two environment files:
-    1.  `.env` (Public): Contains public Cloudinary image URLs (`VITE_PROFILE_PHOTO_URL`, `VITE_OG_IMAGE_URL`) and fallback resume URLs (`VITE_RESUME_EN_URL`, `VITE_RESUME_FR_URL`, `VITE_RESUME_PT_BR_URL`) used whenever MongoDB `publicResumes` omits a language or fails to load. This file **is committed to Git** so the GitHub Actions runner can access these public URLs during the frontend build.
-    2.  `.env.local` (Private): Contains your sensitive database credentials (`MONGODB_URI`). This file is **ignored by Git** for security.
--   **Cloudflare**: Because the output is entirely static HTML/JS/JSON, it caches cleanly on Cloudflare. No backend configuration needed.
-
-------------------------------------------------------------------------
-
-## Quick reminders when editing 📝
-
--  ✅ Sync translations when adding new languages
--  ✅ Update Tailwind tokens when changing brand colors
--  ✅ Regenerate OG images and mobile/fallback icons (from `public/favicon.svg`) when updating branding
--  ✅ Keep the shortcuts modal aligned with actual shortcuts
--  ✅ Note: The website experience section contains extra roles (e.g., Physics Tutor) omitted from the short PDF CV.
+- Sync all locale files (`src/i18n/locales/*.ts`) when adding UI keys or languages (enforced automatically by `i18nLocales.test.ts`).
+- Update Tailwind tokens (`tailwind.config.ts` / `src/index.css`) when changing brand colors.
+- Regenerate Open Graph social images and mobile/fallback icons (`apple-touch-icon.png`, `icon-*.png`, `favicon-48x48.png`, `favicon.ico`) from `public/favicon.svg` whenever branding changes.
+- Keep `KeyboardShortcutsHelp.tsx` aligned with actual keybindings in `useKeyboardNavigation.ts`.
+- Keep in mind that the website experience section intentionally includes extra roles (e.g., Physics Tutor) omitted from the concise PDF CV.
+- Run `npm run check` before pushing to catch lint, TypeScript, test, and coverage regressions locally.
