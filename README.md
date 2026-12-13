@@ -1,7 +1,7 @@
 # PLL — Personal Portfolio
 
-[![CI](https://github.com/PLLima/PLL-Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/PLLima/PLL-Portfolio/actions/workflows/ci.yml)
-[![Deploy](https://github.com/PLLima/PLL-Portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/PLLima/PLL-Portfolio/actions/workflows/deploy.yml)
+[![CI](https://github.com/PLLima/PLL-Portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PLLima/PLL-Portfolio/actions/workflows/ci.yml)
+[![Deploy](https://github.com/PLLima/PLL-Portfolio/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/PLLima/PLL-Portfolio/actions/workflows/deploy.yml)
 [![Tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FPLLima%2FPLL-Portfolio%2Fbadges%2Ftests.json)](https://github.com/PLLima/PLL-Portfolio/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FPLLima%2FPLL-Portfolio%2Fbadges%2Fcoverage.json)](https://github.com/PLLima/PLL-Portfolio/actions/workflows/ci.yml)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fpllima.com&label=pllima.com)](https://pllima.com)
@@ -141,8 +141,9 @@ npm run dev
 | :--- | :--- |
 | `npm run dev` | Regenerate DB docs and start the Vite dev server |
 | `npm run fetch-db` | Connect to MongoDB, sanitize data, and write `public/data/portfolio.json` |
-| `npm run build` | Run `fetch-db` (`prebuild`) and compile the production Vite bundle |
-| `npm run build:ci` | Compile the Vite bundle directly using the existing `public/data/portfolio.json` (no DB required) |
+| `npm run build` | Run `fetch-db` (`prebuild`), compile the Vite bundle, and verify zero circular chunk imports + bundle boot |
+| `npm run build:ci` | Compile the Vite bundle using existing `public/data/portfolio.json` (no DB required) and run `verify:bundle` |
+| `npm run verify:bundle` | Inspect `dist/assets/*.js` for circular static imports and run a V8 ESM + JSDOM boot smoke test |
 | `npm run preview` | Preview the production `dist/` build locally |
 | `npm run lint` | Run ESLint across TypeScript/TSX sources and tests |
 | `npm run typecheck` | Type-check both `tsconfig.app.json` and `tsconfig.node.json` |
@@ -172,6 +173,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `tests/server/portfolioData.test.ts` | Language normalization, `generalist_online_resume` & legacy `targetRole` matching, `ObjectId`/string candidate queries, newest resume tie-breaking, HTTP reachability filtering (drops 401/403/404/410, fails open on 5xx/timeouts), project `priorityScore` sorting |
 | `tests/server/publicPayloadIntegrity.test.ts` | Guards committed `public/data/portfolio.json`, `public/robots.txt`, `public/site.webmanifest` icons, and `index.html` JSON-LD against privacy leaks or broken assets |
 | `tests/server/generateBadges.test.ts` | Verifies Shields.io `tests.json` / `coverage.json` payload schemas, pass/fail formatting, and coverage color thresholds |
+| `tests/server/verifyBundle.test.ts` | Verifies minified static chunk import parsing, cycle detection (`vendor-react <-> vendor-i18n`, 3-node cycles, self-loops), and missing asset detection |
 | `tests/frontend/assets.test.ts` | Localized resume URL resolution, `%PDF-` magic-byte verification, `application/pdf` Blob normalization, primary-to-`.env` fallback retries |
 | `tests/frontend/date.test.ts` | Localized date ranges (`Present` / `Aujourd'hui` / `Atualmente`), achievement year deduplication, education completion/expected labels |
 | `tests/frontend/formatText.test.tsx` | Pseudo-markdown emphasis (`*bold*`, `**italic**`) rendering and Typewriter token splitting with zero leaked asterisks |
@@ -193,7 +195,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `src/i18n/` | `react-i18next` setup and static UI translation files (`locales/en.ts`, `fr.ts`, `pt.ts`) |
 | `src/types/database.ts` | TypeScript interfaces for MongoDB collections (`professionals`, `resumes`, `coverLetters`) and derived `publicResumes` |
 | `public/` | Static `data/portfolio.json`, SVG/ICO/PNG favicons and Home Screen icons, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `CNAME` |
-| `scripts/` | `generate-db-docs.js` (syncs `docs/database-structure.md` from TypeScript types), `ci-summary.mjs` (formats GitHub Actions Job Summaries), and `generate-badges.mjs` (writes Shields.io endpoint JSON for the orphan `badges` branch) |
+| `scripts/` | `generate-db-docs.js` (syncs `docs/database-structure.md` from TypeScript types), `ci-summary.mjs` (formats GitHub Actions Job Summaries), `generate-badges.mjs` (writes Shields.io endpoint JSON for the orphan `badges` branch), and `verify-bundle.mjs` (post-build static chunk cycle guard & V8 ESM boot smoke test) |
 | `tests/` | Vitest server (`tests/server/`) and frontend (`tests/frontend/`) test suites + `tests/setup.ts` |
 | `.github/workflows/` | Automated quality suite (`ci.yml`) and GitHub Pages SSG deployment (`deploy.yml`) |
 | `tailwind.config.ts` | Theme tokens, brand colors, font families, and transitions |
