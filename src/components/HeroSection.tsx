@@ -10,8 +10,8 @@ import { CountryFlag } from '@/components/CountryFlag';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import {
   assets,
-  fetchResumePdfWithFallback,
   getResumeBaseFilename,
+  loadResumePdf,
   resolveResumeUrl,
 } from '@/config/assets';
 
@@ -35,21 +35,24 @@ export function HeroSection() {
 
   const handleDownload = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    try {
-      const { blob } = await fetchResumePdfWithFallback(currentLang, profile?.publicResumes);
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.style.display = 'none';
-      a.href = url;
-      a.download = `${getResumeBaseFilename(currentLang)}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
-    } catch (error) {
-      console.error('Download failed, opening in new tab instead', error);
-      window.open(currentResumeUrl, '_blank', 'noopener,noreferrer');
+    const result = await loadResumePdf(
+      currentLang,
+      profile?.publicResumes,
+      t('resume.downloadError')
+    );
+    if (!result) {
+      return;
     }
+
+    const url = window.URL.createObjectURL(result.blob);
+    const a = document.createElement('a');
+    a.style.display = 'none';
+    a.href = url;
+    a.download = `${getResumeBaseFilename(currentLang)}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
   };
 
   return (

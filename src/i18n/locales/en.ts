@@ -72,6 +72,9 @@ export default {
     title: 'Please download the PDF CV',
     message: 'To print the CV with optimal formatting, please download it using the "Download CV" button, or press Ctrl+P (Cmd+P on Mac) on your keyboard.',
   },
+  resume: {
+    downloadError: 'The resume could not be downloaded. Please try again later.',
+  },
   accessibility: {
     skipToContent: 'Skip to main content',
     backToTop: 'Back to top',

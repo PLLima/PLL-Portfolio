@@ -72,6 +72,9 @@ export default {
     title: 'Por favor, baixe o CV em PDF',
     message: 'Para imprimir o CV com a formatação ideal, baixe-o através do botão "Baixar CV", ou utilize o atalho Ctrl+P (Cmd+P no Mac) no seu teclado.',
   },
+  resume: {
+    downloadError: 'Não foi possível baixar o currículo. Por favor, tente novamente mais tarde.',
+  },
   accessibility: {
     skipToContent: 'Pular para o conteúdo principal',
     backToTop: 'Voltar ao topo',

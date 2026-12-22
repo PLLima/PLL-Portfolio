@@ -75,7 +75,7 @@ flowchart LR
 
 ### Print & PDF Delivery
 - Native webpage printing hides the site (`print:hidden`) and displays `#print-warning`, directing visitors to download the localized PDF CV. Print rules in `src/index.css` preserve exact colors and configure A4 margins.
-- Pressing `Ctrl+P` / `Cmd+P` is intercepted by `useKeyboardNavigation.ts`, which resolves the localized PDF via `resolveResumeUrl` (preferring MongoDB `publicResumes` with `.env` fallback), fetches it through `fetchResumePdfWithFallback`, validates `%PDF-` magic bytes, wraps the bytes as an explicit `application/pdf` `Blob` (supporting both Cloudinary `resource_type="raw"` `/raw/upload/...pdf` and legacy `/image/upload/...pdf` assets), and triggers the browser print dialog directly on the PDF.
+- Pressing `Ctrl+P` / `Cmd+P` is intercepted by `useKeyboardNavigation.ts`, and clicking **Download CV** is handled by `HeroSection.tsx`. Both delegate to the shared `loadResumePdf` / `fetchResumePdfWithFallback` flow in `src/config/assets.ts`, which resolves the localized PDF via `resolveResumeUrl` (accepting versioned Cloudinary `/v<number>/` paths from MongoDB `publicResumes` and fixed `.env` fallback URLs), retries with a fresh `cache: 'no-store'` fetch of `/data/portfolio.json` if the initial link fails (covering pages left open across deploys), then tries the fixed `.env` fallback, validates `%PDF-` magic bytes, and wraps the bytes as an explicit `application/pdf` `Blob`. If all attempts fail, `ResumeDownloadAlert.tsx` displays a localized accessible `role="alert"` message without opening any failed URL in a new tab.
 
 > [!IMPORTANT]
 > Verify both `Ctrl+P` / `Cmd+P` printing and the **Download CV** button whenever Cloudinary delivery settings or fallback resume URLs in `.env` change.
@@ -174,11 +174,11 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `tests/server/publicPayloadIntegrity.test.ts` | Guards committed `public/data/portfolio.json`, `public/robots.txt`, `public/site.webmanifest` icons, and `index.html` JSON-LD against privacy leaks or broken assets |
 | `tests/server/generateBadges.test.ts` | Verifies Shields.io `tests.json` / `coverage.json` payload schemas, pass/fail formatting, and coverage color thresholds |
 | `tests/server/verifyBundle.test.ts` | Verifies minified static chunk import parsing, cycle detection (`vendor-react <-> vendor-i18n`, 3-node cycles, self-loops), and missing asset detection |
-| `tests/frontend/assets.test.ts` | Localized resume URL resolution, `%PDF-` magic-byte verification, `application/pdf` Blob normalization, primary-to-`.env` fallback retries |
+| `tests/frontend/assets.test.ts` | Localized resume URL resolution (including `/v<number>/` Cloudinary paths), `%PDF-` magic-byte verification, `application/pdf` Blob normalization, `cache: 'no-store'` `/data/portfolio.json` refresh retries, `.env` fallbacks, and error alert store |
 | `tests/frontend/date.test.ts` | Localized date ranges (`Present` / `Aujourd'hui` / `Atualmente`), achievement year deduplication, education completion/expected labels |
 | `tests/frontend/formatText.test.tsx` | Pseudo-markdown emphasis (`*bold*`, `**italic**`) rendering and Typewriter token splitting with zero leaked asterisks |
 | `tests/frontend/themeAndFavicon.test.ts` | Live OS `prefers-color-scheme` sync, `pll-theme-override` persistence/clearing, legacy `theme` cleanup, cross-tab `storage` sync, SVG data-URI favicon injection while preserving ICO/PNG fallbacks |
-| `tests/frontend/hooksAndComponents.test.tsx` | `usePortfolioData` `pt-br` key mirroring, `useColumns` breakpoints, `useDocumentLang`, `useKeyboardNavigation` (`Alt+1..6`, `Home`, `End`, `Ctrl+P` PDF print iframe, input guards), `CountryFlag` SVG mapping, `cn` utility |
+| `tests/frontend/hooksAndComponents.test.tsx` | `usePortfolioData` `pt-br` key mirroring, `useColumns` breakpoints, `useDocumentLang`, `useKeyboardNavigation` (`Alt+1..6`, `Home`, `End`, `Ctrl+P` PDF print iframe, refresh retry, alert on failure, input guards), `HeroSection` resume download & failure alert, `ResumeDownloadAlert`, `CountryFlag` SVG mapping, `cn` utility |
 | `tests/frontend/i18nLocales.test.ts` | Strict key parity across `en`, `fr`, and `pt`, non-empty strings, placeholder consistency (`{centralesupelec}`, `{ufrgs}`), and French non-breaking space typography before `:` |
 
 ---
@@ -188,10 +188,10 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | Path | Role |
 | :--- | :--- |
 | `server/` | Build-time SSG fetcher (`fetch-db.js`), local Express API (`index.js`), MongoDB query & resume resolver (`portfolioData.js`), and payload sanitizer (`sanitizePortfolio.js`) |
-| `src/config/assets.ts` | Cloudinary static image URLs, `.env` fallback resume URLs, and PDF fetch/fallback helpers (`resolveResumeUrl`, `fetchResumePdfBlob`, `fetchResumePdfWithFallback`) |
+| `src/config/assets.ts` | Cloudinary static image URLs, fixed `.env` fallback resume URLs, and shared PDF fetch/refresh/fallback helpers (`isValidHttpsUrl`, `resolveResumeUrl`, `fetchResumePdfBlob`, `fetchResumePdfWithFallback`, `loadResumePdf`) |
 | `src/hooks/` | Shared hooks: theme store (`useTheme.ts`), portfolio query (`usePortfolioData.ts`), HTML `lang` sync (`useDocumentLang.ts`), masonry breakpoints (`useColumns.ts`), and keyboard/print interception (`useKeyboardNavigation.ts`) |
 | `src/utils/` | Pseudo-markdown parser (`formatText.tsx`), localized date formatters (`date.ts`), and live SVG favicon updater (`favicon.ts`) |
-| `src/components/` | Page sections and UI primitives, including inline SVG flags (`CountryFlag.tsx`) and keyboard shortcut modal (`KeyboardShortcutsHelp.tsx`) |
+| `src/components/` | Page sections and UI primitives, including inline SVG flags (`CountryFlag.tsx`), keyboard shortcut modal (`KeyboardShortcutsHelp.tsx`), and accessible resume error notifications (`ResumeDownloadAlert.tsx`) |
 | `src/i18n/` | `react-i18next` setup and static UI translation files (`locales/en.ts`, `fr.ts`, `pt.ts`) |
 | `src/types/database.ts` | TypeScript interfaces for MongoDB collections (`professionals`, `resumes`, `coverLetters`) and derived `publicResumes` |
 | `public/` | Static `data/portfolio.json`, SVG/ICO/PNG favicons and Home Screen icons, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `CNAME` |

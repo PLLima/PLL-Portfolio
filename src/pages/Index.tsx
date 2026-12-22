@@ -10,6 +10,7 @@ import { Footer } from '@/components/Footer';
 import { SkipToContent } from '@/components/SkipToContent';
 import { BackToTop } from '@/components/BackToTop';
 import { PageLoader } from '@/components/PageLoader';
+import { ResumeDownloadAlert } from '@/components/ResumeDownloadAlert';
 import { KeyboardShortcutsProvider, KeyboardShortcutsModal } from '@/components/KeyboardShortcutsHelp';
 import { useDocumentLang } from '@/hooks/useDocumentLang';
 import { useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
@@ -42,6 +43,7 @@ const Index = () => {
   return (
     <KeyboardShortcutsProvider>
       <PageLoader forceLoading={isLoading} />
+      <ResumeDownloadAlert />
       {/* We only render the content when it's done loading to prevent UI flashes */}
       {!isLoading && (
         <div className="min-h-screen bg-background relative">

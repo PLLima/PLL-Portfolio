@@ -11,8 +11,13 @@ const {
 } = require('../../server/sanitizePortfolio.js');
 
 describe('isValidHttpsUrl', () => {
-  it('accepts valid HTTPS URLs and trims surrounding whitespace', () => {
+  it('accepts valid HTTPS URLs (including Cloudinary /v<number>/ segments) and trims surrounding whitespace', () => {
     expect(isValidHttpsUrl('https://res.cloudinary.com/demo/raw/upload/cv.pdf')).toBe(true);
+    expect(
+      isValidHttpsUrl(
+        'https://res.cloudinary.com/xyq78jfk/raw/upload/v1766427124/portfolio/resumes/en/generalist-online-resume_en_resume.pdf'
+      )
+    ).toBe(true);
     expect(isValidHttpsUrl('  https://pllima.com/cv.pdf  ')).toBe(true);
   });
 
@@ -30,10 +35,10 @@ describe('isValidHttpsUrl', () => {
 });
 
 describe('sanitizePublicResumes', () => {
-  it('retains only supported languages with valid HTTPS URLs', () => {
+  it('retains only supported languages with valid HTTPS URLs (preserving /v<number>/ version segments)', () => {
     const result = sanitizePublicResumes({
-      en: '  https://cdn.example.com/en.pdf  ',
-      fr: 'https://cdn.example.com/fr.pdf',
+      en: '  https://res.cloudinary.com/xyq78jfk/raw/upload/v1766427124/portfolio/resumes/en/generalist-online-resume_en_resume.pdf  ',
+      fr: 'https://res.cloudinary.com/xyq78jfk/raw/upload/v1766427130/portfolio/resumes/fr/generalist-online-resume_fr_resume.pdf',
       'pt-br': 'http://insecure.example.com/pt.pdf',
       de: 'https://cdn.example.com/de.pdf',
       pt: 'https://cdn.example.com/legacy-pt.pdf',
@@ -41,8 +46,8 @@ describe('sanitizePublicResumes', () => {
 
     expect(SUPPORTED_PUBLIC_RESUME_LANGUAGES).toEqual(['en', 'fr', 'pt-br']);
     expect(result).toEqual({
-      en: 'https://cdn.example.com/en.pdf',
-      fr: 'https://cdn.example.com/fr.pdf',
+      en: 'https://res.cloudinary.com/xyq78jfk/raw/upload/v1766427124/portfolio/resumes/en/generalist-online-resume_en_resume.pdf',
+      fr: 'https://res.cloudinary.com/xyq78jfk/raw/upload/v1766427130/portfolio/resumes/fr/generalist-online-resume_fr_resume.pdf',
     });
   });
 

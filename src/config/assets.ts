@@ -28,6 +28,63 @@ const RESUME_BASE_FILENAMES: Record<SupportedResumeLanguage, string> = {
 };
 
 const PDF_MAGIC_PREFIX = '%PDF-';
+const PORTFOLIO_DATA_URL = '/data/portfolio.json';
+const RESUME_ERROR_AUTO_DISMISS_MS = 8000;
+const DEFAULT_RESUME_ERROR_MESSAGE =
+  'The resume could not be downloaded. Please try again later.';
+
+type ResumeErrorListener = () => void;
+
+const resumeErrorListeners = new Set<ResumeErrorListener>();
+let currentResumeError: string | null = null;
+let resumeErrorDismissTimer: ReturnType<typeof setTimeout> | null = null;
+
+function emitResumeErrorChange(): void {
+  resumeErrorListeners.forEach((listener) => listener());
+}
+
+export function clearResumeError(): void {
+  if (resumeErrorDismissTimer !== null) {
+    clearTimeout(resumeErrorDismissTimer);
+    resumeErrorDismissTimer = null;
+  }
+
+  if (currentResumeError !== null) {
+    currentResumeError = null;
+    emitResumeErrorChange();
+  }
+}
+
+export function showResumeError(message: string): void {
+  if (resumeErrorDismissTimer !== null) {
+    clearTimeout(resumeErrorDismissTimer);
+    resumeErrorDismissTimer = null;
+  }
+
+  currentResumeError = message;
+  emitResumeErrorChange();
+
+  if (typeof window !== 'undefined') {
+    resumeErrorDismissTimer = setTimeout(() => {
+      resumeErrorDismissTimer = null;
+      if (currentResumeError !== null) {
+        currentResumeError = null;
+        emitResumeErrorChange();
+      }
+    }, RESUME_ERROR_AUTO_DISMISS_MS);
+  }
+}
+
+export function subscribeResumeError(listener: ResumeErrorListener): () => void {
+  resumeErrorListeners.add(listener);
+  return () => {
+    resumeErrorListeners.delete(listener);
+  };
+}
+
+export function getResumeErrorSnapshot(): string | null {
+  return currentResumeError;
+}
 
 export function normalizeResumeLanguage(lang?: string): SupportedResumeLanguage {
   if (!lang) {
@@ -44,7 +101,7 @@ export function normalizeResumeLanguage(lang?: string): SupportedResumeLanguage 
   return 'en';
 }
 
-function isValidHttpsUrl(url?: string): url is string {
+export function isValidHttpsUrl(url?: string): url is string {
   if (typeof url !== 'string') {
     return false;
   }
@@ -62,28 +119,36 @@ function isValidHttpsUrl(url?: string): url is string {
   }
 }
 
+function resolvePublicResumeUrl(
+  lang?: string,
+  publicResumes?: PublicResumesMap
+): string | undefined {
+  if (!publicResumes) {
+    return undefined;
+  }
+
+  const normalizedLang = normalizeResumeLanguage(lang);
+  const candidate =
+    normalizedLang === 'pt-br'
+      ? publicResumes['pt-br'] ?? publicResumes['pt-BR'] ?? publicResumes['pt']
+      : publicResumes[normalizedLang];
+
+  return isValidHttpsUrl(candidate) ? candidate.trim() : undefined;
+}
+
 /**
  * Resolves the active localized resume URL, preferring MongoDB-sourced `publicResumes`
- * and falling back to `.env` (`VITE_RESUME_*_URL`) values when absent.
+ * (including versioned Cloudinary `/v<number>/` paths) and falling back to `.env`
+ * (`VITE_RESUME_*_URL`) values when absent.
  */
 export function resolveResumeUrl(
   lang?: string,
   publicResumes?: PublicResumesMap
 ): string {
-  const normalizedLang = normalizeResumeLanguage(lang);
-
-  if (publicResumes) {
-    const candidate =
-      normalizedLang === 'pt-br'
-        ? publicResumes['pt-br'] ?? publicResumes['pt-BR'] ?? publicResumes['pt']
-        : publicResumes[normalizedLang];
-
-    if (isValidHttpsUrl(candidate)) {
-      return candidate.trim();
-    }
-  }
-
-  return FALLBACK_RESUME_URLS[normalizedLang];
+  return (
+    resolvePublicResumeUrl(lang, publicResumes) ??
+    FALLBACK_RESUME_URLS[normalizeResumeLanguage(lang)]
+  );
 }
 
 export function getFallbackResumeUrl(lang?: string): string {
@@ -123,30 +188,100 @@ export async function fetchResumePdfBlob(url: string): Promise<Blob> {
   return new Blob([buffer], { type: 'application/pdf' });
 }
 
+async function fetchFreshPublicResumes(): Promise<PublicResumesMap | undefined> {
+  try {
+    const response = await fetch(PORTFOLIO_DATA_URL, { cache: 'no-store' });
+    if (!response.ok) {
+      return undefined;
+    }
+
+    const payload = (await response.json()) as { publicResumes?: unknown };
+    if (
+      payload &&
+      typeof payload === 'object' &&
+      payload.publicResumes &&
+      typeof payload.publicResumes === 'object' &&
+      !Array.isArray(payload.publicResumes)
+    ) {
+      return payload.publicResumes as PublicResumesMap;
+    }
+  } catch (error) {
+    console.warn('Failed to refresh portfolio resume links:', error);
+  }
+
+  return undefined;
+}
+
 /**
- * Fetches the localized resume PDF as an `application/pdf` Blob, preferring the
- * MongoDB-sourced `publicResumes` URL and automatically retrying the `.env`
- * fallback URL if the primary URL fails (e.g., HTTP 404 or non-PDF payload).
+ * Fetches the localized resume PDF as an `application/pdf` Blob:
+ * 1. Tries the currently resolved URL (`publicResumes` or `.env` fallback).
+ * 2. On failure, re-fetches `/data/portfolio.json` with `cache: 'no-store'` and
+ *    retries its `publicResumes` URL if it differs from URLs already attempted.
+ * 3. Falls back to the fixed `.env` URL if it has not yet been attempted.
  */
 export async function fetchResumePdfWithFallback(
   lang?: string,
   publicResumes?: PublicResumesMap
 ): Promise<{ blob: Blob; url: string }> {
   const primaryUrl = resolveResumeUrl(lang, publicResumes);
-  const fallbackUrl = getFallbackResumeUrl(lang);
+  const triedUrls = new Set<string>([primaryUrl]);
+  let lastError: unknown;
 
   try {
     const blob = await fetchResumePdfBlob(primaryUrl);
     return { blob, url: primaryUrl };
   } catch (primaryError) {
-    if (fallbackUrl && fallbackUrl !== primaryUrl) {
-      console.warn(
-        `Primary resume URL failed (${primaryUrl}); retrying fallback URL (${fallbackUrl}).`,
-        primaryError
-      );
-      const blob = await fetchResumePdfBlob(fallbackUrl);
-      return { blob, url: fallbackUrl };
+    lastError = primaryError;
+  }
+
+  const freshPublicResumes = await fetchFreshPublicResumes();
+  const freshUrl = resolvePublicResumeUrl(lang, freshPublicResumes);
+
+  if (freshUrl && !triedUrls.has(freshUrl)) {
+    triedUrls.add(freshUrl);
+    console.warn(
+      `Primary resume URL failed (${primaryUrl}); retrying refreshed URL (${freshUrl}).`,
+      lastError
+    );
+    try {
+      const blob = await fetchResumePdfBlob(freshUrl);
+      return { blob, url: freshUrl };
+    } catch (freshError) {
+      lastError = freshError;
     }
-    throw primaryError;
+  }
+
+  const fallbackUrl = getFallbackResumeUrl(lang);
+  if (fallbackUrl && !triedUrls.has(fallbackUrl)) {
+    triedUrls.add(fallbackUrl);
+    console.warn(
+      `Resume URL failed; retrying fallback URL (${fallbackUrl}).`,
+      lastError
+    );
+    const blob = await fetchResumePdfBlob(fallbackUrl);
+    return { blob, url: fallbackUrl };
+  }
+
+  throw lastError;
+}
+
+/**
+ * Shared resume download loader used by both the Hero download button and Ctrl+P printing.
+ * Runs the full retry sequence (primary -> fresh `/data/portfolio.json` -> `.env` fallback)
+ * and displays an accessible `role="alert"` error message without opening any failed link.
+ */
+export async function loadResumePdf(
+  lang?: string,
+  publicResumes?: PublicResumesMap,
+  errorMessage: string = DEFAULT_RESUME_ERROR_MESSAGE
+): Promise<{ blob: Blob; url: string } | null> {
+  clearResumeError();
+
+  try {
+    return await fetchResumePdfWithFallback(lang, publicResumes);
+  } catch (error) {
+    console.error('Failed to download resume PDF:', error);
+    showResumeError(errorMessage);
+    return null;
   }
 }

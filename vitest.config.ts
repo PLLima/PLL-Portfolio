@@ -30,6 +30,7 @@ export default defineConfig({
         'src/hooks/usePortfolioData.ts',
         'src/hooks/useTheme.ts',
         'src/components/CountryFlag.tsx',
+        'src/components/ResumeDownloadAlert.tsx',
         'src/lib/utils.ts',
       ],
       thresholds: {
