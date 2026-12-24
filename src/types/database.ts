@@ -167,6 +167,7 @@ export interface Professional {
   metadata: {
     profilePicturePath: string;
     defaultLanguage: LanguageCode;
+    websiteMaxProjects?: number; // 1-50; maximum number of projects shown on the website (defaults to 6 when missing or invalid)
   };
   i18n_strings: {
     tagline: LocalizedString;

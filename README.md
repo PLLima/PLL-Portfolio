@@ -41,7 +41,7 @@ flowchart LR
     Env --> DevClient
 ```
 
-- **Production (SSG):** GitHub Actions runs `node server/fetch-db.js`, verifies HTTP reachability of resolved CV URLs, strips private/hidden fields, sorts projects by descending `priorityScore`, compiles `public/data/portfolio.json`, and deploys the static Vite bundle to GitHub Pages.
+- **Production (SSG):** GitHub Actions runs `node server/fetch-db.js`, verifies HTTP reachability of resolved CV URLs, strips private/hidden fields, sorts visible projects by descending `priorityScore` and caps them to `professionals.metadata.websiteMaxProjects` (whole number 1–50, default 6), compiles `public/data/portfolio.json`, and deploys the static Vite bundle to GitHub Pages.
 - **Development (Live DB):** Running `node server/index.js` alongside `npm run dev` proxies `/api/portfolio` directly to MongoDB through Express so database edits appear without rebuilding.
 - **Website vs. CV granularity:** `Projects` and `Education` display `briefDescription` on the website, while `Experiences` display `detailedDescription` bullet points (including extra roles such as Physics Tutor omitted from the concise PDF CV). Complete records remain in MongoDB for automated CV generation.
 
@@ -170,8 +170,8 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | Suite | Scope & Invariants Protected |
 | :--- | :--- |
 | `tests/server/sanitizePortfolio.test.ts` | Pure deep-cloning, `contact.phone` removal, `showOnWebsite === true` filtering across all 6 website arrays, active `focusAreas` filtering, HTTPS-only `publicResumes` validation |
-| `tests/server/portfolioData.test.ts` | Language normalization, `generalist_online_resume` & legacy `targetRole` matching, `ObjectId`/string candidate queries, newest resume tie-breaking, HTTP reachability filtering (drops 401/403/404/410, fails open on 5xx/timeouts), project `priorityScore` sorting |
-| `tests/server/publicPayloadIntegrity.test.ts` | Guards committed `public/data/portfolio.json`, `public/robots.txt`, `public/site.webmanifest` icons, and `index.html` JSON-LD against privacy leaks or broken assets |
+| `tests/server/portfolioData.test.ts` | Language normalization, `generalist_online_resume` & legacy `targetRole` matching, `ObjectId`/string candidate queries, newest resume tie-breaking, HTTP reachability filtering (drops 401/403/404/410, fails open on 5xx/timeouts), project `priorityScore` sorting, `websiteMaxProjects` validation & slicing (1–50, default 6), and `fetch-db.js` snapshot generation |
+| `tests/server/publicPayloadIntegrity.test.ts` | Guards committed `public/data/portfolio.json` (privacy, sorting, and `websiteMaxProjects` cap), `public/robots.txt`, `public/site.webmanifest` icons, and `index.html` JSON-LD against privacy leaks or broken assets |
 | `tests/server/generateBadges.test.ts` | Verifies Shields.io `tests.json` / `coverage.json` payload schemas, pass/fail formatting, and coverage color thresholds |
 | `tests/server/verifyBundle.test.ts` | Verifies minified static chunk import parsing, cycle detection (`vendor-react <-> vendor-i18n`, 3-node cycles, self-loops), and missing asset detection |
 | `tests/frontend/assets.test.ts` | Localized resume URL resolution (including `/v<number>/` Cloudinary paths), `%PDF-` magic-byte verification, `application/pdf` Blob normalization, `cache: 'no-store'` `/data/portfolio.json` refresh retries, `.env` fallbacks, and error alert store |
@@ -207,7 +207,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 2. It selects the newest valid `https://` `finalOutput.pdfUrl` per normalized language (`en`, `fr`, `pt-br`), tie-breaking by `_id` timestamp when `generatedAt` matches.
 3. During SSG builds (`server/fetch-db.js`), `filterReachablePublicResumes` sends HTTP `HEAD` checks and omits unreachable `401`/`403`/`404`/`410` URLs so the frontend falls back safely to `.env` (failing open on transient 5xx/timeouts).
 4. `sanitizePublicPortfolio(doc, publicResumes)` in `server/sanitizePortfolio.js` deep-clones the document, deletes `contact.phone`, filters `experiences`, `education`, `projects`, `volunteering`, `achievements`, and `interests` to `metadata.showOnWebsite === true`, filters `focusAreas` to `metadata.isActive !== false`, and preserves only validated `publicResumes`.
-5. `projects` are sorted by descending `metadata.priorityScore` before serializing to `public/data/portfolio.json` or responding to `GET /api/portfolio`.
+5. `projects` are sorted by descending `metadata.priorityScore` and capped to the first `N` items via `resolveWebsiteMaxProjects(profile.metadata?.websiteMaxProjects)` (whole number `1–50`, defaulting to `6` when missing or invalid) before serializing to `public/data/portfolio.json` or responding to `GET /api/portfolio`. Other sections are never capped.
 
 </details>
 

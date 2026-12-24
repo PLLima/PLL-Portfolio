@@ -10,6 +10,9 @@ const PROFESSIONAL_NAME = 'Pedro Lubaszewski Lima';
 const PUBLIC_RESUME_TEMPLATE = 'generalist_online_resume';
 const LEGACY_PUBLIC_RESUME_ROLE = 'Generalist Online Resume';
 const OBJECT_ID_HEX_REGEX = /^[a-fA-F0-9]{24}$/;
+const DEFAULT_WEBSITE_MAX_PROJECTS = 6;
+const MIN_WEBSITE_MAX_PROJECTS = 1;
+const MAX_WEBSITE_MAX_PROJECTS = 50;
 
 // Mongoose schemas with strict: false allow dynamic localized fields without rigid definitions.
 const professionalSchema = new mongoose.Schema(
@@ -256,6 +259,23 @@ async function filterReachablePublicResumes(publicResumes, fetchImpl = globalThi
   return reachable;
 }
 
+/**
+ * Resolves `professionals.metadata.websiteMaxProjects`.
+ * Accepts only integers in [1, 50]; falls back to 6 when missing or invalid.
+ */
+function resolveWebsiteMaxProjects(value) {
+  if (
+    typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= MIN_WEBSITE_MAX_PROJECTS &&
+    value <= MAX_WEBSITE_MAX_PROJECTS
+  ) {
+    return value;
+  }
+
+  return DEFAULT_WEBSITE_MAX_PROJECTS;
+}
+
 async function fetchSanitizedPortfolio(options = {}) {
   const { verifyResumeUrls = false } = options;
 
@@ -272,9 +292,12 @@ async function fetchSanitizedPortfolio(options = {}) {
   const sanitizedProfile = sanitizePublicPortfolio(profile, publicResumes);
 
   if (Array.isArray(sanitizedProfile.projects)) {
-    sanitizedProfile.projects.sort(
-      (a, b) => (b?.metadata?.priorityScore ?? 0) - (a?.metadata?.priorityScore ?? 0)
-    );
+    const maxProjects = resolveWebsiteMaxProjects(profile.metadata?.websiteMaxProjects);
+    sanitizedProfile.projects = sanitizedProfile.projects
+      .sort(
+        (a, b) => (b?.metadata?.priorityScore ?? 0) - (a?.metadata?.priorityScore ?? 0)
+      )
+      .slice(0, maxProjects);
   }
 
   return sanitizedProfile;
@@ -285,6 +308,9 @@ module.exports = {
   PROFESSIONAL_NAME,
   PUBLIC_RESUME_TEMPLATE,
   LEGACY_PUBLIC_RESUME_ROLE,
+  DEFAULT_WEBSITE_MAX_PROJECTS,
+  MIN_WEBSITE_MAX_PROJECTS,
+  MAX_WEBSITE_MAX_PROJECTS,
   Professional,
   Resume,
   normalizeResumeLanguage,
@@ -293,5 +319,6 @@ module.exports = {
   extractPublicResumes,
   filterReachablePublicResumes,
   fetchPublicResumes,
+  resolveWebsiteMaxProjects,
   fetchSanitizedPortfolio,
 };

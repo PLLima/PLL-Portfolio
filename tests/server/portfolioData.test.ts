@@ -1,10 +1,14 @@
 // @vitest-environment node
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
 import { createRequire } from 'module';
 import { describe, expect, it, vi } from 'vitest';
 
 const require = createRequire(import.meta.url);
 const mongoose = require('../../server/node_modules/mongoose');
 const {
+  DEFAULT_WEBSITE_MAX_PROJECTS,
   Professional,
   Resume,
   normalizeResumeLanguage,
@@ -13,8 +17,10 @@ const {
   extractPublicResumes,
   filterReachablePublicResumes,
   fetchPublicResumes,
+  resolveWebsiteMaxProjects,
   fetchSanitizedPortfolio,
 } = require('../../server/portfolioData.js');
+const { fetchAndSaveData } = require('../../server/fetch-db.js');
 
 describe('normalizeResumeLanguage (server)', () => {
   it('normalizes supported regional and case variants', () => {
@@ -271,5 +277,214 @@ describe('fetchPublicResumes & fetchSanitizedPortfolio', () => {
 
   it('returns an empty map from fetchPublicResumes when professionalId is missing', async () => {
     expect(await fetchPublicResumes(null)).toEqual({});
+  });
+});
+
+describe('resolveWebsiteMaxProjects & project limit in fetchSanitizedPortfolio', () => {
+  const buildProjects = (scores: number[]) =>
+    scores.map((score, index) => ({
+      _id: `proj-${index + 1}-score-${score}`,
+      metadata: { showOnWebsite: true, priorityScore: score },
+    }));
+
+  const mockProfileAndEmptyResumes = (profile: Record<string, unknown>) => {
+    vi.spyOn(Professional, 'findOne').mockReturnValue({
+      lean: vi.fn().mockResolvedValue(profile),
+    });
+    vi.spyOn(Resume, 'find').mockReturnValue({
+      lean: vi.fn().mockResolvedValue([]),
+    });
+  };
+
+  it('accepts whole numbers from 1 to 50 and falls back to 6 when missing or invalid', () => {
+    expect(DEFAULT_WEBSITE_MAX_PROJECTS).toBe(6);
+    expect(resolveWebsiteMaxProjects(1)).toBe(1);
+    expect(resolveWebsiteMaxProjects(6)).toBe(6);
+    expect(resolveWebsiteMaxProjects(12)).toBe(12);
+    expect(resolveWebsiteMaxProjects(50)).toBe(50);
+
+    // Missing values
+    expect(resolveWebsiteMaxProjects(undefined)).toBe(6);
+    expect(resolveWebsiteMaxProjects(null)).toBe(6);
+
+    // Invalid values: out of range, decimals, non-finite, text, booleans, objects
+    expect(resolveWebsiteMaxProjects(0)).toBe(6);
+    expect(resolveWebsiteMaxProjects(-3)).toBe(6);
+    expect(resolveWebsiteMaxProjects(51)).toBe(6);
+    expect(resolveWebsiteMaxProjects(2.5)).toBe(6);
+    expect(resolveWebsiteMaxProjects(Number.NaN)).toBe(6);
+    expect(resolveWebsiteMaxProjects(Number.POSITIVE_INFINITY)).toBe(6);
+    expect(resolveWebsiteMaxProjects('6')).toBe(6);
+    expect(resolveWebsiteMaxProjects('ten')).toBe(6);
+    expect(resolveWebsiteMaxProjects('')).toBe(6);
+    expect(resolveWebsiteMaxProjects(true)).toBe(6);
+    expect(resolveWebsiteMaxProjects({})).toBe(6);
+  });
+
+  it('uses default limit of 6 when websiteMaxProjects is missing and keeps highest-scoring visible projects', async () => {
+    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+    mockProfileAndEmptyResumes({
+      _id: profileId,
+      name: 'Pedro Lubaszewski Lima',
+      metadata: { profilePicturePath: 'https://cdn.example.com/pic.jpg', defaultLanguage: 'en' },
+      projects: [
+        ...buildProjects([3, 10, 1, 8, 5, 9, 2, 7]),
+        { _id: 'proj-hidden-999', metadata: { showOnWebsite: false, priorityScore: 999 } },
+      ],
+    });
+
+    const result = await fetchSanitizedPortfolio();
+    expect(result.projects).toHaveLength(6);
+    expect(
+      result.projects.map((p: { metadata: { priorityScore: number } }) => p.metadata.priorityScore)
+    ).toEqual([10, 9, 8, 7, 5, 3]);
+    expect(
+      result.projects.some((p: { _id: string }) => p._id === 'proj-hidden-999')
+    ).toBe(false);
+  });
+
+  it.each([0, 51, 2.5, '4', 'not-a-number'])(
+    'falls back to 6 when websiteMaxProjects is invalid (%p)',
+    async (invalidLimit) => {
+      const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+      mockProfileAndEmptyResumes({
+        _id: profileId,
+        name: 'Pedro Lubaszewski Lima',
+        metadata: { websiteMaxProjects: invalidLimit },
+        projects: buildProjects([2, 9, 4, 8, 1, 7, 6, 3]),
+      });
+
+      const result = await fetchSanitizedPortfolio();
+      expect(result.projects).toHaveLength(6);
+      expect(
+        result.projects.map(
+          (p: { metadata: { priorityScore: number } }) => p.metadata.priorityScore
+        )
+      ).toEqual([9, 8, 7, 6, 4, 3]);
+    }
+  );
+
+  it('keeps all visible projects sorted descending when fewer projects exist than websiteMaxProjects', async () => {
+    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+    mockProfileAndEmptyResumes({
+      _id: profileId,
+      name: 'Pedro Lubaszewski Lima',
+      metadata: { websiteMaxProjects: 10 },
+      projects: [
+        ...buildProjects([4, 9, 7]),
+        { _id: 'proj-hidden', metadata: { showOnWebsite: false, priorityScore: 50 } },
+      ],
+    });
+
+    const result = await fetchSanitizedPortfolio();
+    expect(result.projects).toHaveLength(3);
+    expect(
+      result.projects.map((p: { metadata: { priorityScore: number } }) => p.metadata.priorityScore)
+    ).toEqual([9, 7, 4]);
+  });
+
+  it('caps projects to websiteMaxProjects when more exist, keeps highest scores, and leaves other sections unlimited', async () => {
+    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+    const updateOneSpy = vi.spyOn(Professional, 'updateOne');
+    const findOneAndUpdateSpy = vi.spyOn(Professional, 'findOneAndUpdate');
+
+    const experiences = Array.from({ length: 8 }, (_, index) => ({
+      _id: `exp-${index + 1}`,
+      metadata: { showOnWebsite: true },
+    }));
+    const achievements = Array.from({ length: 7 }, (_, index) => ({
+      _id: `ach-${index + 1}`,
+      metadata: { showOnWebsite: true },
+    }));
+
+    mockProfileAndEmptyResumes({
+      _id: profileId,
+      name: 'Pedro Lubaszewski Lima',
+      metadata: { websiteMaxProjects: 3 },
+      experiences,
+      achievements,
+      projects: [
+        ...buildProjects([4, 10, 1, 9, 6, 8, 2]),
+        { _id: 'proj-hidden-100', metadata: { showOnWebsite: false, priorityScore: 100 } },
+      ],
+    });
+
+    const result = await fetchSanitizedPortfolio();
+    expect(result.projects).toHaveLength(3);
+    expect(
+      result.projects.map((p: { metadata: { priorityScore: number } }) => p.metadata.priorityScore)
+    ).toEqual([10, 9, 8]);
+    expect(result.experiences).toHaveLength(8);
+    expect(result.achievements).toHaveLength(7);
+    expect(updateOneSpy).not.toHaveBeenCalled();
+    expect(findOneAndUpdateSpy).not.toHaveBeenCalled();
+  });
+
+  it('respects boundary values 1 and 50 for websiteMaxProjects', async () => {
+    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+
+    mockProfileAndEmptyResumes({
+      _id: profileId,
+      name: 'Pedro Lubaszewski Lima',
+      metadata: { websiteMaxProjects: 1 },
+      projects: buildProjects([5, 12, 9]),
+    });
+    const singleResult = await fetchSanitizedPortfolio();
+    expect(singleResult.projects).toHaveLength(1);
+    expect(singleResult.projects[0].metadata.priorityScore).toBe(12);
+
+    const fiftyFiveScores = Array.from({ length: 55 }, (_, i) => i + 1);
+    mockProfileAndEmptyResumes({
+      _id: profileId,
+      name: 'Pedro Lubaszewski Lima',
+      metadata: { websiteMaxProjects: 50 },
+      projects: buildProjects(fiftyFiveScores),
+    });
+    const maxResult = await fetchSanitizedPortfolio();
+    expect(maxResult.projects).toHaveLength(50);
+    expect(maxResult.projects[0].metadata.priorityScore).toBe(55);
+    expect(maxResult.projects[49].metadata.priorityScore).toBe(6);
+  });
+
+  it('writes generated portfolio.json respecting websiteMaxProjects via server/fetch-db.js', async () => {
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const connectSpy = vi.spyOn(mongoose, 'connect').mockResolvedValue(mongoose);
+    const disconnectSpy = vi.spyOn(mongoose, 'disconnect').mockResolvedValue(undefined);
+    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+
+    mockProfileAndEmptyResumes({
+      _id: profileId,
+      name: 'Pedro Lubaszewski Lima',
+      contact: { email: 'contact@pllima.com', phone: '+33 6 00 00 00 00' },
+      metadata: { websiteMaxProjects: 4 },
+      projects: [
+        ...buildProjects([2, 10, 5, 9, 8, 7, 3]),
+        { _id: 'proj-hidden', metadata: { showOnWebsite: false, priorityScore: 99 } },
+      ],
+    });
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pll-portfolio-'));
+    const outputPath = path.join(tmpDir, 'portfolio.json');
+
+    try {
+      await fetchAndSaveData({
+        outputPath,
+        mongoUri: 'mongodb://mock-readonly',
+      });
+
+      const written = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
+      expect(written.contact).not.toHaveProperty('phone');
+      expect(written.projects).toHaveLength(4);
+      expect(
+        written.projects.map(
+          (p: { metadata: { priorityScore: number } }) => p.metadata.priorityScore
+        )
+      ).toEqual([10, 9, 8, 7]);
+      expect(connectSpy).toHaveBeenCalledTimes(1);
+      expect(disconnectSpy).toHaveBeenCalledTimes(1);
+      expect(logSpy).toHaveBeenCalled();
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

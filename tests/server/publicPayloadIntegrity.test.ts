@@ -9,6 +9,7 @@ const {
   SUPPORTED_PUBLIC_RESUME_LANGUAGES,
   isValidHttpsUrl,
 } = require('../../server/sanitizePortfolio.js');
+const { resolveWebsiteMaxProjects } = require('../../server/portfolioData.js');
 
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
@@ -46,7 +47,10 @@ describe('Committed public static payload & SEO privacy invariants', () => {
       }
     }
 
-    if (Array.isArray(payload.projects) && payload.projects.length > 1) {
+    if (Array.isArray(payload.projects)) {
+      const maxProjects = resolveWebsiteMaxProjects(payload.metadata?.websiteMaxProjects);
+      expect(payload.projects.length).toBeLessThanOrEqual(maxProjects);
+
       for (let i = 1; i < payload.projects.length; i++) {
         const previousScore = payload.projects[i - 1]?.metadata?.priorityScore ?? 0;
         const currentScore = payload.projects[i]?.metadata?.priorityScore ?? 0;
