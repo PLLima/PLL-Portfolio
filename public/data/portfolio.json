@@ -1,9 +1,7 @@
 {
-  "_id": "6a997dee4142bcbd49a90bc4",
   "name": "Pedro Lubaszewski Lima",
   "contact": {
     "email": "contact@pllima.com",
-    "website": "pllima.com",
     "linkedin": "linkedin.com/in/pedro-lubaszewski",
     "github": "github.com/PLLima"
   },
@@ -11,10 +9,6 @@
     "en": "Paris Area, France",
     "pt-br": "Região de Paris, França",
     "fr": "Région parisienne, France"
-  },
-  "metadata": {
-    "profilePicturePath": "https://res.cloudinary.com/xyq78jfk/image/upload/profile-photo-default.jpg",
-    "defaultLanguage": "en"
   },
   "i18n_strings": {
     "tagline": {
@@ -32,10 +26,6 @@
     {
       "_id": "6a99809a7fc8019f7155bd9d",
       "icon": "brain",
-      "metadata": {
-        "displayOrder": 1,
-        "isActive": true
-      },
       "title": {
         "en": "Machine Learning",
         "pt-br": "Aprendizado de Máquina",
@@ -45,15 +35,15 @@
         "en": "Predictive Modeling & AI Integrations",
         "pt-br": "Modelagem Preditiva & Integrações de IA",
         "fr": "Modélisation prédictive & intégrations d'IA"
+      },
+      "metadata": {
+        "displayOrder": 1,
+        "isActive": true
       }
     },
     {
       "_id": "6a99809a7fc8019f7155bd9e",
       "icon": "code",
-      "metadata": {
-        "displayOrder": 2,
-        "isActive": true
-      },
       "title": {
         "en": "Software Engineering",
         "pt-br": "Engenharia de Software",
@@ -63,15 +53,15 @@
         "en": "Full-Stack Development & API Design",
         "pt-br": "Desenvolvimento Full-Stack & Design de APIs",
         "fr": "Développement full-stack & conception d'API"
+      },
+      "metadata": {
+        "displayOrder": 2,
+        "isActive": true
       }
     },
     {
       "_id": "6a99809a7fc8019f7155bd9f",
       "icon": "server",
-      "metadata": {
-        "displayOrder": 3,
-        "isActive": true
-      },
       "title": {
         "en": "System Architecture",
         "pt-br": "Arquitetura de Sistemas",
@@ -81,15 +71,15 @@
         "en": "Scalable, Distributed & Cloud Systems",
         "pt-br": "Sistemas Escaláveis, Distribuídos & em Nuvem",
         "fr": "Systèmes évolutifs, distribués & cloud"
+      },
+      "metadata": {
+        "displayOrder": 3,
+        "isActive": true
       }
     },
     {
       "_id": "6a99809a7fc8019f7155bda0",
       "icon": "cpu",
-      "metadata": {
-        "displayOrder": 4,
-        "isActive": true
-      },
       "title": {
         "en": "Low-Level Systems",
         "pt-br": "Sistemas de Baixo Nível",
@@ -99,723 +89,481 @@
         "en": "C/C++, Algorithm Optimization & Real-Time Logic",
         "pt-br": "C/C++, Otimização de Algoritmos & Lógica em Tempo Real",
         "fr": "C/C++, optimisation d'algorithmes & logique en temps réel"
+      },
+      "metadata": {
+        "displayOrder": 4,
+        "isActive": true
       }
     }
   ],
   "skills": [
     {
-      "_id": "6aaebd8ff71edc1048250744",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 3,
-      "metadata": {
-        "displayOrder": 1
-      },
+      "_id": "6b294e28d7817d74e4a4c2c8",
       "name": {
-        "en": "Android Studio",
-        "pt-br": "Android Studio",
-        "fr": "Android Studio"
-      }
+        "en": "Agile (Jira)",
+        "fr": "Méthodes agiles (Jira)",
+        "pt-br": "Métodos Ágeis (Jira)"
+      },
+      "category": "hard_skill"
+    },
+    {
+      "_id": "6a99809a7fc8019f7155bd99",
+      "name": {
+        "en": "Android Development",
+        "fr": "Développement Android",
+        "pt-br": "Desenvolvimento Android"
+      },
+      "category": "hard_skill"
+    },
+    {
+      "_id": "6b29538fbc2ff759a7b49303",
+      "name": {
+        "en": "API Integration",
+        "fr": "Intégration d'API",
+        "pt-br": "Integração de APIs"
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6aade3c8f436d26fa05c6972",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 2
-      },
       "name": {
         "en": "Arduino",
         "pt-br": "Arduino",
         "fr": "Arduino"
-      }
+      },
+      "category": "hard_skill"
     },
     {
-      "_id": "6a99809a7fc8019f7155bd90",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 3,
-      "metadata": {
-        "displayOrder": 3
-      },
+      "_id": "6b29538fbc2ff759a7b49308",
       "name": {
-        "en": "Assembly",
-        "pt-br": "Assembly",
-        "fr": "Assembleur"
-      }
+        "en": "Automated Testing",
+        "fr": "Tests automatisés",
+        "pt-br": "Testes Automatizados"
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd8d",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 4
-      },
       "name": {
         "en": "C",
         "pt-br": "C",
         "fr": "C"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6af01a2b3c4d5e6f708192a1",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 2,
-      "metadata": {
-        "displayOrder": 5
-      },
       "name": {
         "en": "C#",
         "pt-br": "C#",
         "fr": "C#"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd8b",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 6
-      },
       "name": {
         "en": "C++",
         "pt-br": "C++",
         "fr": "C++"
-      }
+      },
+      "category": "hard_skill"
+    },
+    {
+      "_id": "6b29538fbc2ff759a7b49300",
+      "name": {
+        "en": "CatBoost/AutoGluon",
+        "fr": "CatBoost/AutoGluon",
+        "pt-br": "CatBoost/AutoGluon"
+      },
+      "category": "hard_skill"
+    },
+    {
+      "_id": "6b29538fbc2ff759a7b49306",
+      "name": {
+        "en": "Data Structures & Algorithms",
+        "fr": "Structures de données et algorithmes",
+        "pt-br": "Estruturas de Dados e Algoritmos"
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd9b",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 3,
-      "metadata": {
-        "displayOrder": 7
-      },
       "name": {
         "en": "Digital Circuits",
         "pt-br": "Circuitos Digitais",
         "fr": "Circuits numériques"
-      }
+      },
+      "category": "hard_skill"
+    },
+    {
+      "_id": "6b29538fbc2ff759a7b49307",
+      "name": {
+        "en": "Embedded Systems",
+        "fr": "Systèmes embarqués",
+        "pt-br": "Sistemas Embarcados"
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd96",
-      "category": "hard_skill",
-      "subCategory": "Frameworks & Libraries",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 8
-      },
       "name": {
         "en": "Flask",
         "pt-br": "Flask",
         "fr": "Flask"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6af01a2b3c4d5e6f708192a5",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 9
-      },
       "name": {
         "en": "Formal Verification",
         "pt-br": "Verificação Formal",
         "fr": "Vérification formelle"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd9a",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 3,
-      "metadata": {
-        "displayOrder": 10
-      },
       "name": {
         "en": "Game Development",
         "pt-br": "Desenvolvimento de Jogos",
         "fr": "Développement de jeux"
-      }
+      },
+      "category": "hard_skill"
     },
     {
-      "_id": "6aaebd8ff71edc1048250745",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 11
-      },
+      "_id": "6b29538fbc2ff759a7b49302",
       "name": {
-        "en": "Gazebo",
-        "pt-br": "Gazebo",
-        "fr": "Gazebo"
-      }
-    },
-    {
-      "_id": "6a99809a7fc8019f7155bd97",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 12
+        "en": "Git",
+        "fr": "Git",
+        "pt-br": "Git"
       },
-      "name": {
-        "en": "Gemini AI",
-        "pt-br": "Gemini AI",
-        "fr": "Gemini AI"
-      }
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd94",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 13
-      },
       "name": {
-        "en": "Google Cloud Platform (GCP)",
-        "pt-br": "Google Cloud Platform (GCP)",
-        "fr": "Google Cloud Platform (GCP)"
-      }
-    },
-    {
-      "_id": "6aade3c8f436d26fa05c6971",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 14
+        "en": "Google Cloud (Vertex AI)",
+        "fr": "Google Cloud (Vertex AI)",
+        "pt-br": "Google Cloud (Vertex AI)"
       },
-      "name": {
-        "en": "Hardware SPI",
-        "pt-br": "Hardware SPI",
-        "fr": "SPI matériel"
-      }
-    },
-    {
-      "_id": "6aade3c8f436d26fa05c696e",
-      "category": "hard_skill",
-      "subCategory": "Frameworks & Libraries",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 15
-      },
-      "name": {
-        "en": "HeroUI",
-        "pt-br": "HeroUI",
-        "fr": "HeroUI"
-      }
+      "category": "hard_skill"
     },
     {
       "_id": "6aade3c8f436d26fa05c696b",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 16
-      },
       "name": {
         "en": "HTML & CSS",
         "pt-br": "HTML & CSS",
         "fr": "HTML & CSS"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd8c",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 17
-      },
       "name": {
         "en": "Java",
         "pt-br": "Java",
         "fr": "Java"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd8f",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 18
-      },
       "name": {
         "en": "JavaScript/TypeScript",
         "pt-br": "JavaScript/TypeScript",
         "fr": "JavaScript/TypeScript"
-      }
+      },
+      "category": "hard_skill"
+    },
+    {
+      "_id": "6b294e29d7817d74e4a4c2c9",
+      "name": {
+        "en": "LaTeX",
+        "fr": "LaTeX",
+        "pt-br": "LaTeX"
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd9c",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 19
-      },
       "name": {
         "en": "Linux/Ubuntu",
         "pt-br": "Linux/Ubuntu",
         "fr": "Linux/Ubuntu"
-      }
+      },
+      "category": "hard_skill"
+    },
+    {
+      "_id": "6b29538fbc2ff759a7b49304",
+      "name": {
+        "en": "LLM Integration",
+        "fr": "Intégration de LLM",
+        "pt-br": "Integração de LLMs"
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd91",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 20
-      },
       "name": {
         "en": "Machine Learning",
         "pt-br": "Aprendizado de Máquina",
         "fr": "Apprentissage automatique"
-      }
+      },
+      "category": "hard_skill"
     },
     {
-      "_id": "6a99809a7fc8019f7155bd99",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 3,
-      "metadata": {
-        "displayOrder": 21
-      },
+      "_id": "6b294e2ad7817d74e4a4c2cb",
       "name": {
-        "en": "Mobile Development",
-        "pt-br": "Desenvolvimento Mobile",
-        "fr": "Développement mobile"
-      }
+        "en": "MATLAB",
+        "fr": "MATLAB",
+        "pt-br": "MATLAB"
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6af01a2b3c4d5e6f708192a6",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 22
-      },
       "name": {
         "en": "MQTT",
         "pt-br": "MQTT",
         "fr": "MQTT"
-      }
-    },
-    {
-      "_id": "6aaebd8ff71edc1048250746",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 23
       },
-      "name": {
-        "en": "MVC Pattern",
-        "pt-br": "Padrão MVC",
-        "fr": "Modèle MVC"
-      }
+      "category": "hard_skill"
     },
     {
       "_id": "6af01a2b3c4d5e6f708192a7",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 24
-      },
       "name": {
         "en": "OpenAI API",
         "pt-br": "OpenAI API",
         "fr": "OpenAI API"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6aaebd8ff71edc1048250747",
-      "category": "hard_skill",
-      "subCategory": "Frameworks & Libraries",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 25
-      },
       "name": {
         "en": "OpenGL",
         "pt-br": "OpenGL",
         "fr": "OpenGL"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6aaebd8ff71edc1048250748",
-      "category": "hard_skill",
-      "subCategory": "Frameworks & Libraries",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 26
-      },
       "name": {
         "en": "Prisma ORM",
         "pt-br": "Prisma ORM",
         "fr": "Prisma ORM"
-      }
+      },
+      "category": "hard_skill"
     },
     {
-      "_id": "6aaebd8ff71edc1048250749",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 3,
-      "metadata": {
-        "displayOrder": 27
-      },
+      "_id": "6b29538fbc2ff759a7b49301",
       "name": {
-        "en": "PX4 Autopilot",
-        "pt-br": "PX4 Autopilot",
-        "fr": "PX4 Autopilot"
-      }
+        "en": "Prover iLock & PiSPEC",
+        "fr": "Prover iLock & PiSPEC",
+        "pt-br": "Prover iLock & PiSPEC"
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd8a",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 28
-      },
       "name": {
         "en": "Python",
         "pt-br": "Python",
         "fr": "Python"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd95",
-      "category": "hard_skill",
-      "subCategory": "Frameworks & Libraries",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 29
-      },
       "name": {
         "en": "React & Next.js",
         "pt-br": "React & Next.js",
         "fr": "React & Next.js"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd98",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 30
-      },
       "name": {
         "en": "Real-Time Logic",
         "pt-br": "Lógica em Tempo Real",
         "fr": "Logique en temps réel"
-      }
-    },
-    {
-      "_id": "6a99809a7fc8019f7155bd93",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 31
       },
-      "name": {
-        "en": "Relational Databases",
-        "pt-br": "Bancos de Dados Relacionais",
-        "fr": "Bases de données relationnelles"
-      }
+      "category": "hard_skill"
     },
     {
       "_id": "6aaebd8ff71edc104825074a",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 32
-      },
       "name": {
-        "en": "ROS Noetic",
-        "pt-br": "ROS Noetic",
-        "fr": "ROS Noetic"
-      }
+        "en": "ROS/Gazebo/PX4",
+        "fr": "ROS/Gazebo/PX4",
+        "pt-br": "ROS/Gazebo/PX4"
+      },
+      "category": "hard_skill"
     },
     {
-      "_id": "6aaebd8ff71edc104825074b",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 33
-      },
+      "_id": "6b294e2ad7817d74e4a4c2cc",
       "name": {
-        "en": "SharePoint",
-        "pt-br": "SharePoint",
-        "fr": "SharePoint"
-      }
+        "en": "Scikit-Learn",
+        "fr": "Scikit-Learn",
+        "pt-br": "Scikit-Learn"
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd8e",
-      "category": "hard_skill",
-      "subCategory": "Languages",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 34
-      },
       "name": {
         "en": "SQL",
         "pt-br": "SQL",
         "fr": "SQL"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6aade3c8f436d26fa05c6970",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 35
-      },
       "name": {
         "en": "STM32",
         "pt-br": "STM32",
         "fr": "STM32"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6aade3c8f436d26fa05c696c",
-      "category": "hard_skill",
-      "subCategory": "Frameworks & Libraries",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 36
-      },
       "name": {
         "en": "Streamlit",
         "pt-br": "Streamlit",
         "fr": "Streamlit"
-      }
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bd92",
-      "category": "hard_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 37
-      },
       "name": {
         "en": "System Architecture",
         "pt-br": "Arquitetura de Sistemas",
         "fr": "Architecture de systèmes"
-      }
+      },
+      "category": "hard_skill"
     },
     {
-      "_id": "6aade3c8f436d26fa05c696f",
-      "category": "hard_skill",
-      "subCategory": "Frameworks & Libraries",
-      "proficiencyLevel": 3,
-      "metadata": {
-        "displayOrder": 38
-      },
+      "_id": "6b29538fbc2ff759a7b49305",
       "name": {
-        "en": "Tkinter",
-        "pt-br": "Tkinter",
-        "fr": "Tkinter"
-      }
+        "en": "Time-Series Forecasting",
+        "fr": "Prévision de séries temporelles",
+        "pt-br": "Previsão de Séries Temporais"
+      },
+      "category": "hard_skill"
     },
     {
       "_id": "6af01a2b3c4d5e6f708192a2",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 2,
-      "metadata": {
-        "displayOrder": 39
-      },
       "name": {
         "en": "Unity",
         "pt-br": "Unity",
         "fr": "Unity"
-      }
+      },
+      "category": "hard_skill"
     },
     {
-      "_id": "6aade3c8f436d26fa05c696d",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 40
-      },
+      "_id": "6b294e2bd7817d74e4a4c2ce",
       "name": {
-        "en": "Vite",
-        "pt-br": "Vite",
-        "fr": "Vite"
-      }
-    },
-    {
-      "_id": "6af01a2b3c4d5e6f708192a8",
-      "category": "hard_skill",
-      "subCategory": "Tools & Environments",
-      "proficiencyLevel": 4,
-      "metadata": {
-        "displayOrder": 41
+        "en": "XGBoost/LightGBM",
+        "fr": "XGBoost/LightGBM",
+        "pt-br": "XGBoost/LightGBM"
       },
-      "name": {
-        "en": "Vitest",
-        "pt-br": "Vitest",
-        "fr": "Vitest"
-      }
+      "category": "hard_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bda1",
-      "category": "soft_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 1
-      },
       "name": {
         "en": "Analytical Problem Solving",
         "pt-br": "Resolução Analítica de Problemas",
         "fr": "Résolution analytique de problèmes"
-      }
+      },
+      "category": "soft_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bda5",
-      "category": "soft_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 2
-      },
       "name": {
         "en": "Communication",
         "pt-br": "Comunicação",
         "fr": "Communication"
-      }
+      },
+      "category": "soft_skill"
     },
     {
       "_id": "6aaebd8ff71edc104825074c",
-      "category": "soft_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 3
-      },
       "name": {
         "en": "Mentoring & Teaching",
         "pt-br": "Mentoria e Ensino",
         "fr": "Mentorat et enseignement"
-      }
+      },
+      "category": "soft_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bda3",
-      "category": "soft_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 4
-      },
       "name": {
         "en": "Project Management",
         "pt-br": "Gestão de Projetos",
         "fr": "Gestion de projet"
-      }
+      },
+      "category": "soft_skill"
     },
     {
       "_id": "6aaebd8ff71edc104825074d",
-      "category": "soft_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 5
-      },
       "name": {
         "en": "Public Speaking",
         "pt-br": "Oratória",
         "fr": "Prise de parole en public"
-      }
+      },
+      "category": "soft_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bda2",
-      "category": "soft_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 6
-      },
       "name": {
         "en": "Rapid Learning",
         "pt-br": "Aprendizado Rápido",
         "fr": "Apprentissage rapide"
-      }
+      },
+      "category": "soft_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bda6",
-      "category": "soft_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 7
-      },
       "name": {
         "en": "Team Leadership",
         "pt-br": "Liderança de Equipes",
         "fr": "Leadership d'équipe"
-      }
+      },
+      "category": "soft_skill"
     },
     {
       "_id": "6aaebd8ff71edc104825074e",
-      "category": "soft_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 8
-      },
       "name": {
         "en": "Teamwork & Collaboration",
         "pt-br": "Trabalho em Equipe",
         "fr": "Travail en équipe"
-      }
+      },
+      "category": "soft_skill"
     },
     {
       "_id": "6a99809a7fc8019f7155bda4",
-      "category": "soft_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 9
-      },
       "name": {
         "en": "Technical Documentation",
         "pt-br": "Documentação Técnica",
         "fr": "Documentation technique"
-      }
+      },
+      "category": "soft_skill"
     },
     {
-      "_id": "6aaebd8ff71edc104825074f",
-      "category": "soft_skill",
-      "subCategory": "Core Competencies",
-      "proficiencyLevel": 5,
-      "metadata": {
-        "displayOrder": 10
-      },
+      "_id": "6b2aa82e1a5c828823986dae",
       "name": {
-        "en": "Time Management",
-        "pt-br": "Gestão de Tempo",
-        "fr": "Gestion du temps"
-      }
+        "en": "Probability & Statistics",
+        "fr": "Probabilités et statistiques",
+        "pt-br": "Probabilidade e Estatística"
+      },
+      "category": "hard_skill"
     }
   ],
   "languages": [
@@ -831,7 +579,6 @@
         "pt-br": "Nativo",
         "fr": "Natif"
       },
-      "frameworkOrStandard": "",
       "metadata": {
         "displayOrder": 1
       }
@@ -848,7 +595,6 @@
         "pt-br": "Fluente – C1",
         "fr": "Courant – C1"
       },
-      "frameworkOrStandard": "CEFR",
       "metadata": {
         "displayOrder": 2
       }
@@ -865,7 +611,6 @@
         "pt-br": "Fluente – C1",
         "fr": "Courant – C1"
       },
-      "frameworkOrStandard": "CEFR",
       "metadata": {
         "displayOrder": 3
       }
@@ -874,14 +619,6 @@
   "experiences": [
     {
       "_id": "6a99809a7fc8019f7155bda7",
-      "companyUrl": "https://idejr.com.br/",
-      "timeline": {
-        "startDate": "2024-01",
-        "endDate": null
-      },
-      "metadata": {
-        "showOnWebsite": true
-      },
       "title": {
         "en": "Web Developer & HR Assistant",
         "pt-br": "Desenvolvedor Web & Assistente de RH",
@@ -892,46 +629,36 @@
         "pt-br": "IDE Jr.",
         "fr": "IDE Jr."
       },
+      "companyUrl": "https://idejr.com.br/",
       "location": {
         "en": "Remote, Brazil",
         "pt-br": "Remoto, Brasil",
         "fr": "À distance, Brésil"
       },
+      "timeline": {
+        "startDate": "2024-01",
+        "endDate": null
+      },
       "detailedDescription": {
         "en": [
-          "Architected a full-stack portfolio website for a legal firm using *Next.js* and *React*, integrating the *Google Maps API* and secure contact forms to *centralize 120+ legal processes*.",
+          "Architected a full-stack portfolio website for a legal firm using *Next.js* and *React*, integrating the *Google Maps API* and secure contact forms to *centralize 120+ legal cases*.",
           "Conducted qualitative HR assessments and feedback cycles, monitoring team dynamics to *resolve internal bottlenecks* and maintain operational efficiency."
         ],
         "pt-br": [
-          "Arquitetei um site de portfólio full-stack para um escritório de advocacia usando *Next.js* e *React*, integrando a *API do Google Maps* e formulários seguros para *centralizar mais de 120 processos legais*.",
+          "Arquitetei um site de portfólio full-stack para um escritório de advocacia usando *Next.js* e *React*, integrando a *API do Google Maps* e formulários seguros para *centralizar mais de 120 processos jurídicos*.",
           "Conduzi avaliações qualitativas de RH e ciclos de feedback, monitorando a dinâmica da equipe para *resolver gargalos internos* e manter a eficiência operacional."
         ],
         "fr": [
-          "Conception d'un site web de portfolio full-stack pour un cabinet d'avocats utilisant *Next.js* et *React*, intégrant l'*API Google Maps* et des formulaires sécurisés pour *centraliser plus de 120 processus juridiques*.",
+          "Conception d'un site web de portfolio full-stack pour un cabinet d'avocats utilisant *Next.js* et *React*, intégrant l'*API Google Maps* et des formulaires sécurisés pour *centraliser plus de 120 dossiers juridiques*.",
           "Réalisation d'évaluations RH qualitatives et de cycles de feedback, avec surveillance de la dynamique d'équipe pour *résoudre les goulots d'étranglement internes* et maintenir l'efficacité opérationnelle."
         ]
       },
-      "briefDescription": {
-        "en": "Architected a *full-stack portfolio* using *Next.js and React*, centralizing *120+ legal processes*, while resolving team bottlenecks via qualitative HR assessments.",
-        "pt-br": "Arquitetei um *portfólio full-stack* usando *Next.js e React*, centralizando *mais de 120 processos*, enquanto resolvia gargalos da equipe via avaliações qualitativas de RH.",
-        "fr": "Conception d'un *portfolio full-stack* via *Next.js et React*, centralisant *plus de 120 processus*, et résolution des goulots d'étranglement internes par des évaluations RH qualitatives."
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bda5",
-        "6a99809a7fc8019f7155bd95",
-        "6aaebd8ff71edc104825074e"
-      ]
+      "metadata": {
+        "showOnWebsite": true
+      }
     },
     {
       "_id": "6a99809a7fc8019f7155bda8",
-      "companyUrl": "https://www.centralesupelec.fr/",
-      "timeline": {
-        "startDate": "2026-07",
-        "endDate": "2026-08"
-      },
-      "metadata": {
-        "showOnWebsite": true
-      },
       "title": {
         "en": "Summer School BasiCS Tutor",
         "pt-br": "Tutor de BasiCS (Summer School)",
@@ -942,10 +669,15 @@
         "pt-br": "CentraleSupélec",
         "fr": "CentraleSupélec"
       },
+      "companyUrl": "https://www.centralesupelec.fr/",
       "location": {
         "en": "France",
         "pt-br": "França",
         "fr": "France"
+      },
+      "timeline": {
+        "startDate": "2026-07",
+        "endDate": "2026-08"
       },
       "detailedDescription": {
         "en": [
@@ -961,41 +693,31 @@
           "Rédaction de *plus de 65 documents de cours* (diapositives, fiches d'exercices et évaluations interactives), *accélérant l'intégration des étudiants* sur un tiers du cours de Modélisation."
         ]
       },
-      "briefDescription": {
-        "en": "Instructed incoming international students by co-leading *15 intensive sessions* on dynamic systems and authoring *65+ curriculum documents* to accelerate academic onboarding.",
-        "pt-br": "Instruí estudantes internacionais, co-liderando *15 sessões intensivas* sobre sistemas dinâmicos e elaborando *mais de 65 documentos curriculares* para acelerar a integração acadêmica.",
-        "fr": "Enseignement aux étudiants internationaux entrants, avec co-animation de *15 sessions intensives* sur les systèmes dynamiques et rédaction de *plus de 65 documents de cours*."
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bda5",
-        "6aaebd8ff71edc104825074c",
-        "6aaebd8ff71edc104825074d"
-      ]
+      "metadata": {
+        "showOnWebsite": true
+      }
     },
     {
       "_id": "6a99809a7fc8019f7155bda9",
-      "companyUrl": "https://www.ufrgs.br/",
-      "timeline": {
-        "startDate": "2024-10",
-        "endDate": "2025-01"
-      },
-      "metadata": {
-        "showOnWebsite": true
-      },
       "title": {
         "en": "Algorithms & Programming Course Tutor",
         "pt-br": "Monitor da Disciplina Algoritmos e Programação",
-        "fr": "Tuteur du cours 'Algorithmes et Programmation'"
+        "fr": "Tuteur du cours « Algorithmes et Programmation »"
       },
       "company": {
         "en": "UFRGS",
         "pt-br": "UFRGS",
         "fr": "UFRGS"
       },
+      "companyUrl": "https://www.ufrgs.br/",
       "location": {
         "en": "Brazil",
         "pt-br": "Brasil",
         "fr": "Brésil"
+      },
+      "timeline": {
+        "startDate": "2024-10",
+        "endDate": "2025-01"
       },
       "detailedDescription": {
         "en": [
@@ -1011,27 +733,12 @@
           "Débogage du code des étudiants et renforcement des connaissances fondamentales en structures de données, gestion de la mémoire et fonctions récursives, *améliorant directement les résultats académiques*."
         ]
       },
-      "briefDescription": {
-        "en": "Managed *50% of instructional duties* across 10+ laboratory classes, guiding 15+ multidisciplinary STEM students in *C programming* and debugging recursive memory structures.",
-        "pt-br": "Gerenciei *50% das responsabilidades de instrução* em mais de 10 laboratórios, orientando mais de 15 estudantes de STEM em *programação em C* e depurando estruturas de memória.",
-        "fr": "Gestion de *50 % des tâches d'enseignement* pour plus de 10 laboratoires, encadrant plus de 15 étudiants en sciences sur la *programmation en C* et le débogage de structures mémoire."
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bd8d",
-        "6a99809a7fc8019f7155bda5",
-        "6aaebd8ff71edc104825074c"
-      ]
+      "metadata": {
+        "showOnWebsite": true
+      }
     },
     {
       "_id": "6a99809a7fc8019f7155bdaa",
-      "companyUrl": "https://www.ufrgs.br/",
-      "timeline": {
-        "startDate": "2023-10",
-        "endDate": "2024-02"
-      },
-      "metadata": {
-        "showOnWebsite": true
-      },
       "title": {
         "en": "Physics Tutor",
         "pt-br": "Monitor de Física",
@@ -1042,10 +749,15 @@
         "pt-br": "UFRGS",
         "fr": "UFRGS"
       },
+      "companyUrl": "https://www.ufrgs.br/",
       "location": {
         "en": "Brazil",
         "pt-br": "Brasil",
         "fr": "Brésil"
+      },
+      "timeline": {
+        "startDate": "2023-10",
+        "endDate": "2024-02"
       },
       "detailedDescription": {
         "en": [
@@ -1061,27 +773,12 @@
           "Accompagnement des étudiants dans la résolution et l'assimilation de *plus de 50 problèmes de physique*, renforçant leurs capacités analytiques de base."
         ]
       },
-      "briefDescription": {
-        "en": "Directed *72+ intensive tutoring shifts* over 18 weeks, guiding undergraduate engineering cohorts to consistently resolve and internalize *50+ physics problems*.",
-        "pt-br": "Dirigi *mais de 72 turnos intensivos de tutoria* ao longo de 18 semanas, guiando turmas de engenharia na resolução e internalização de *mais de 50 problemas de física*.",
-        "fr": "Direction de *plus de 72 sessions de tutorat intensif* sur 18 semaines, accompagnant les étudiants en ingénierie dans la résolution de *plus de 50 problèmes de physique*."
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bda1",
-        "6a99809a7fc8019f7155bda5",
-        "6aaebd8ff71edc104825074c"
-      ]
+      "metadata": {
+        "showOnWebsite": true
+      }
     },
     {
       "_id": "6a99809a7fc8019f7155bdab",
-      "companyUrl": "https://www.ufrgs.br/",
-      "timeline": {
-        "startDate": "2023-03",
-        "endDate": "2023-09"
-      },
-      "metadata": {
-        "showOnWebsite": true
-      },
       "title": {
         "en": "Undergraduate Researcher",
         "pt-br": "Bolsista de Iniciação Científica",
@@ -1092,10 +789,15 @@
         "pt-br": "UFRGS (Laboratório LASCAR)",
         "fr": "UFRGS (Laboratoire LASCAR)"
       },
+      "companyUrl": "https://www.ufrgs.br/",
       "location": {
         "en": "Brazil",
         "pt-br": "Brasil",
         "fr": "Brésil"
+      },
+      "timeline": {
+        "startDate": "2023-03",
+        "endDate": "2023-09"
       },
       "detailedDescription": {
         "en": [
@@ -1111,30 +813,12 @@
           "Rédaction et présentation de conclusions techniques devant une commission académique lors du *Salon d'Initiation Scientifique de l'UFRGS 2023*."
         ]
       },
-      "briefDescription": {
-        "en": "Dedicated *360+ hours* to engineering embedded software systems for 3D mapping UAVs (*ROS Noetic, PX4 Autopilot*), presenting findings at the *2023 UFRGS Scientific Initiation Exhibition*.",
-        "pt-br": "Dediquei *mais de 360 horas* projetando sistemas embarcados para VANTs de mapeamento 3D (*ROS Noetic, PX4*), apresentando descobertas no *Salão de Iniciação Científica da UFRGS de 2023*.",
-        "fr": "Investissement de *plus de 360 heures* dans la conception de systèmes embarqués pour drones de cartographie 3D (*ROS Noetic, PX4*), avec présentation au *Salon d'Initiation Scientifique UFRGS 2023*."
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bd8b",
-        "6aaebd8ff71edc1048250745",
-        "6aaebd8ff71edc1048250749",
-        "6aaebd8ff71edc104825074a",
-        "6a99809a7fc8019f7155bd92",
-        "6a99809a7fc8019f7155bda4"
-      ]
+      "metadata": {
+        "showOnWebsite": true
+      }
     },
     {
       "_id": "6a99809a7fc8019f7155bdac",
-      "companyUrl": "https://www.braskem.com.br/",
-      "timeline": {
-        "startDate": "2022-01",
-        "endDate": "2022-12"
-      },
-      "metadata": {
-        "showOnWebsite": true
-      },
       "title": {
         "en": "Electronics Maintenance Intern",
         "pt-br": "Estagiário de Manutenção Eletrônica",
@@ -1145,10 +829,15 @@
         "pt-br": "Braskem",
         "fr": "Braskem"
       },
+      "companyUrl": "https://www.braskem.com.br/",
       "location": {
         "en": "Brazil",
         "pt-br": "Brasil",
         "fr": "Brésil"
+      },
+      "timeline": {
+        "startDate": "2022-01",
+        "endDate": "2022-12"
       },
       "detailedDescription": {
         "en": [
@@ -1163,38 +852,18 @@
         ],
         "fr": [
           "Conception d'une station de test automatisée portable utilisant le *C et l'intégration matériel-logiciel*, réduisant le temps de déplacement de l'équipe de maintenance électronique de *50 %* sur 10 sites industriels.",
-          "Exécution et documentation de *plus de 20 procédures de maintenance journalières* sur des relais de protection, des variateurs de fréquence et des contrôleurs de machines synchrones.",
+          "Exécution et documentation de *plus de 20 procédures de maintenance d'une journée* sur des relais de protection, des variateurs de fréquence et des contrôleurs de machines synchrones.",
           "Archivage de données de diagnostic critiques pour *plus de 500 machines industrielles*, centralisant les rapports de gestion et les protocoles techniques sur SharePoint."
         ]
       },
-      "briefDescription": {
-        "en": "Engineered an automated testing station in *C* that reduced maintenance displacement time by *50%*, alongside executing *20+ day-long maintenance protocols* on critical industrial machines.",
-        "pt-br": "Projetei uma estação de testes automatizados em *C* que reduziu o tempo de deslocamento da equipe em *50%*, além de executar *mais de 20 protocolos de manutenção* em máquinas industriais.",
-        "fr": "Conception d'une station de test automatisée en *C* réduisant le temps de déplacement de la maintenance de *50 %*, et exécution de *plus de 20 protocoles de maintenance* industrielle."
-      },
-      "techStackRefs": [
-        "6a99809a7fc8019f7155bd8d",
-        "6a99809a7fc8019f7155bd9b",
-        "6aaebd8ff71edc104825074b",
-        "6a99809a7fc8019f7155bda4",
-        "6aaebd8ff71edc104825074f"
-      ]
+      "metadata": {
+        "showOnWebsite": true
+      }
     }
   ],
   "education": [
     {
       "_id": "6a99809a7fc8019f7155bdb3",
-      "institutionUrl": "https://www.centralesupelec.fr/",
-      "timeline": {
-        "startDate": "2025-09",
-        "endDate": "2029-12",
-        "courseworkEndDate": "2027-06"
-      },
-      "metadata": {
-        "ongoing": true,
-        "showOnWebsite": true,
-        "type": "degree"
-      },
       "degree": {
         "en": "Master of Engineering",
         "pt-br": "Mestrado em Engenharia",
@@ -1205,66 +874,29 @@
         "pt-br": "CentraleSupélec",
         "fr": "CentraleSupélec"
       },
+      "institutionUrl": "https://www.centralesupelec.fr/",
       "country": {
         "en": "France",
         "pt-br": "França",
         "fr": "France"
       },
-      "highlights": {
-        "en": [
-          "Awarded the *BRAFITEC Excellence Scholarship* for the 2025-2026 academic year. Ranked *2nd out of 26 candidates* in the institutional selection, joining an elite cohort of only *100 scholars nationwide* out of 500+ applicants."
-        ],
-        "pt-br": [
-          "Conquistei a *Bolsa de Excelência BRAFITEC* para o ano acadêmico de 2025-2026. Classifiquei-me em *2º lugar entre 26 candidatos* na seleção institucional, integrando um grupo de *100 bolsistas em todo o Brasil* dentre mais de 500 inscritos."
-        ],
-        "fr": [
-          "Obtention de la *Bourse d'excellence BRAFITEC* (2025-2026). Classement au *2e rang sur 26* lors de la sélection institutionnelle, intégrant une cohorte de *100 boursiers à l'échelle nationale* sur plus de 500 candidats."
-        ]
-      },
-      "detailedDescription": {
-        "en": [
-          "Double Degree in one of the top Engineering schools in France, part of the *Université Paris-Saclay* (ranked 13th worldwide by Shanghai Ranking 2025).",
-          "Core Coursework: *Applied Data Science*, *Corporate Accounting & Finance*, *Information Systems & Programming*, *Networks & Security*, Coding Weeks, Electronic Systems, Business Management & Transformation, and Model Representations & Analysis.",
-          "1-year research project developing an *interpretable multi-omic machine learning pipeline* (SGCCA, Elastic-Net) to predict pediatric DIPG brain tumor localization in *high-dimensional regimes*.",
-          "Academic project modeling a continuous-time dynamical system (ODEs) and *Petri Net simulation* in MATLAB to analyze the *fiscal stability* of Pay-As-You-Go pension schemes."
-        ],
-        "pt-br": [
-          "Ingressei no programa de Duplo Diploma em uma das melhores escolas de engenharia da França, integrante da *Université Paris-Saclay* (13ª no mundo no Shanghai Ranking 2025).",
-          "Disciplinas Principais: *Ciência de Dados Aplicada*, *Finanças Corporativas*, *Sistemas de Informação e Programação*, *Redes e Segurança*, Coding Weeks, Sistemas Eletrônicos, Gestão e Transformação de Empresas e Representação e Análise de Modelos.",
-          "Projeto de pesquisa de 1 ano desenvolvendo um *pipeline multi-ômico interpretável de aprendizado de máquina* (SGCCA, Elastic-Net) para prever a localização anatômica de tumores cerebrais pediátricos DIPG em *regimes de alta dimensionalidade*.",
-          "Projeto acadêmico modelando um sistema dinâmico de tempo contínuo (EDOs) e *simulação de Redes de Petri* no MATLAB para analisar a *estabilidade fiscal* de sistemas de previdência por repartição."
-        ],
-        "fr": [
-          "Double diplôme dans l'une des meilleures écoles d'ingénieurs de France, membre de l'*Université Paris-Saclay* (13e mondiale selon le classement de Shanghai 2025).",
-          "Cours principaux : *Science des données appliquée*, *Finance d'entreprise*, *Systèmes d'information et programmation*, *Réseaux et sécurité*, Coding Weeks, Systèmes électroniques, Gestion et transformation des entreprises et Représentations et analyse des modèles.",
-          "Projet de recherche (1 an) développant un *pipeline d'apprentissage automatique multi-omique interprétable* (SGCCA, Elastic-Net) pour prédire la localisation anatomique des tumeurs cérébrales pédiatriques DIPG en *régime de haute dimensionnalité*.",
-          "Projet académique modélisant un système dynamique à temps continu (EDO) et une *simulation de réseaux de Petri* sous MATLAB pour analyser la *stabilité fiscale* des systèmes de retraite par répartition."
-        ]
+      "timeline": {
+        "startDate": "2025-09",
+        "endDate": "2028-12",
+        "courseworkEndDate": "2027-06"
       },
       "briefDescription": {
         "en": "Double degree student at the *Université Paris-Saclay* (*13th worldwide*), awarded the *BRAFITEC Excellence Scholarship*. Coursework emphasizes *applied data science*, *information systems & programming*, *networks & security*, and *corporate finance*, complemented by a 1-year research project on *multi-omic machine learning pipelines* and *continuous-time dynamical systems* simulation.",
         "pt-br": "Estudante de duplo diploma na *Université Paris-Saclay* (*13ª no mundo*), contemplado com a *Bolsa de Excelência BRAFITEC*. O currículo destaca *ciência de dados aplicada*, *sistemas de informação e programação*, *redes e segurança* e *finanças corporativas*, complementado por 1 ano de pesquisa em *pipelines de aprendizado de máquina multi-ômicos* e simulação de *sistemas dinâmicos de tempo contínuo*.",
         "fr": "Étudiant en double diplôme à l'*Université Paris-Saclay* (*13e mondiale*), lauréat de la *Bourse d'excellence BRAFITEC*. Le cursus met l'accent sur la *science des données appliquée*, les *systèmes d'information et la programmation*, les *réseaux et la sécurité* ainsi que la *finance d'entreprise*, complété par 1 an de recherche sur des *pipelines d'apprentissage automatique multi-omiques* et la modélisation de *systèmes dynamiques à temps continu*."
       },
-      "resumeDescription": {
-        "en": "Awarded the *BRAFITEC Excellence Scholarship* (2025-2026). Ranked *2nd out of 26 candidates* in the institutional selection, joining a cohort of *100 scholars nationwide* out of 500+ applicants.",
-        "pt-br": "Conquistei a *Bolsa de Excelência BRAFITEC* (2025-2026). Classifiquei-me em *2º lugar entre 26 candidatos* na seleção institucional, integrando um grupo de *100 bolsistas em todo o Brasil* dentre mais de 500 inscritos.",
-        "fr": "Obtention de la *Bourse d'excellence BRAFITEC* (2025-2026). Classement au *2e rang sur 26* lors de la sélection institutionnelle, intégrant une cohorte de *100 boursiers à l'échelle nationale* sur plus de 500 candidats."
+      "metadata": {
+        "ongoing": true,
+        "showOnWebsite": true
       }
     },
     {
       "_id": "6a99809a7fc8019f7155bdb4",
-      "institutionUrl": "https://www.ufrgs.br/",
-      "timeline": {
-        "startDate": "2022-11",
-        "endDate": "2028-12",
-        "courseworkEndDate": null
-      },
-      "metadata": {
-        "ongoing": true,
-        "showOnWebsite": true,
-        "type": "degree"
-      },
       "degree": {
         "en": "Bachelor of Computer Engineering",
         "pt-br": "Graduação em Engenharia de Computação",
@@ -1275,66 +907,29 @@
         "pt-br": "Universidade Federal do Rio Grande do Sul (UFRGS)",
         "fr": "Université Fédérale du Rio Grande do Sul (UFRGS)"
       },
+      "institutionUrl": "https://www.ufrgs.br/",
       "country": {
         "en": "Brazil",
         "pt-br": "Brasil",
         "fr": "Brésil"
       },
-      "highlights": {
-        "en": [
-          "Admitted to the Computer Engineering program via the highly competitive annual vestibular entrance exams *(5 to 8 candidates per available spot)*."
-        ],
-        "pt-br": [
-          "Fui admitido no programa de Engenharia de Computação através do altamente competitivo concurso vestibular anual da universidade (*5 a 8 candidatos* por vaga)."
-        ],
-        "fr": [
-          "Admission au programme d'ingénierie informatique lors du très compétitif concours d'entrée annuel de l'université (*5 à 8 candidats* par place)."
-        ]
-      },
-      "detailedDescription": {
-        "en": [
-          "Grade: *9.808/10.0* (GPA 3.927/4.0; *33 A's across 34 graded courses*).",
-          "Core Software Coursework: *Data Structures & Algorithms*, *Operating Systems*, *Artificial Intelligence*, *Machine Learning*, Graph Theory & Combinatorial Analysis, Database Foundations, and Computer Networks.",
-          "Core Hardware Coursework: *Computer Architectures* (0, 1 & 2), *Digital Systems*, Digital Circuits Projects, and Project & Circuits Analysis.",
-          "Core Mathematics & Physics Coursework (Grade A across all): *Probability & Statistics*, *Numerical Analysis*, *Linear Algebra*, *Differential Equations*, *Applied Mathematics*, Calculus & Analytic Geometry (I & II), Discrete Mathematics, and Electromagnetism."
-        ],
-        "pt-br": [
-          "Nota: *9,808/10,0* (GPA 3,927/4,0; *33 conceitos A em 34 disciplinas avaliadas*).",
-          "Disciplinas (Software): *Estruturas de Dados e Algoritmos*, *Sistemas Operacionais*, *Inteligência Artificial*, *Aprendizado de Máquina*, Teoria dos Grafos e Análise Combinatória, Fundamentos de Banco de Dados e Redes de Computadores.",
-          "Disciplinas (Hardware): *Arquiteturas de Computadores* (0, 1 e 2), *Sistemas Digitais*, Projetos de Circuitos Digitais e Análise de Projetos e Circuitos.",
-          "Disciplinas (Matemática e Física, conceito A em todas): *Probabilidade e Estatística*, *Cálculo Numérico*, *Álgebra Linear*, *Equações Diferenciais*, *Matemática Aplicada*, Cálculo e Geometria Analítica (I e II), Matemática Discreta e Eletromagnetismo."
-        ],
-        "fr": [
-          "Note : *9,808/10,0* (GPA 3,927/4,0 ; *33 notes A sur 34 cours évalués*).",
-          "Cours principaux (Logiciel) : *Structures de données et algorithmes*, *Systèmes d'exploitation*, *Intelligence artificielle*, *Apprentissage automatique*, Théorie des graphes et analyse combinatoire, Fondamentaux des bases de données et Réseaux informatiques.",
-          "Cours principaux (Matériel) : *Architectures d'ordinateurs* (0, 1 et 2), *Systèmes numériques*, Projets de circuits numériques et Analyse de projets et circuits.",
-          "Cours principaux (Mathématiques et Physique, note A dans tous les cours) : *Probabilités et statistiques*, *Analyse numérique*, *Algèbre linéaire*, *Équations différentielles*, *Mathématiques appliquées*, Calcul différentiel et géométrie analytique (I et II), Mathématiques discrètes et Électromagnétisme."
-        ]
+      "timeline": {
+        "startDate": "2022-11",
+        "endDate": "2028-12",
+        "courseworkEndDate": null
       },
       "briefDescription": {
         "en": "Admitted to the *Computer Engineering* program, maintaining a *GPA of 3.927/4.0* (*33 A's across 34 graded courses*). Mastered a curriculum bridging *applied mathematics & probability*, *low-level hardware design* (*Computer Architectures*, *Digital Systems*), *software engineering*, and *Machine Learning*.",
         "pt-br": "Ingressei no programa de *Engenharia de Computação*, mantendo um *GPA de 3,927/4,0* (*33 conceitos A em 34 disciplinas avaliadas*). Dominei um currículo que une *matemática aplicada e probabilidade*, *design de hardware de baixo nível* (*Arquiteturas de Computadores*, *Sistemas Digitais*), *engenharia de software* e *Aprendizado de Máquina*.",
         "fr": "Admission au programme d'*ingénierie informatique*, avec maintien d'un *GPA de 3,927/4,0* (*33 notes A sur 34 cours évalués*). Maîtrise d'un cursus alliant *mathématiques appliquées et probabilités*, *conception matérielle bas niveau* (*architectures d'ordinateurs*, *systèmes numériques*), *ingénierie logicielle* et *apprentissage automatique*."
       },
-      "resumeDescription": {
-        "en": "Grade: *9.808/10.0* (GPA 3.927/4.0). Admitted to the Computer Engineering program via the annual vestibular entrance exams *(5 to 8 candidates per available spot)*.",
-        "pt-br": "Nota: *9,808/10,0* (GPA 3,927/4,0). Ingressei no programa de Engenharia de Computação através do concurso vestibular anual da universidade *(5 a 8 candidatos por vaga)*.",
-        "fr": "Note : *9,808/10,0* (GPA 3,927/4,0). Admission au programme d'ingénierie informatique lors du concours d'entrée annuel de l'université *(5 à 8 candidats par place)*."
+      "metadata": {
+        "ongoing": true,
+        "showOnWebsite": true
       }
     },
     {
       "_id": "6a99809a7fc8019f7155bdb5",
-      "institutionUrl": "https://www.institutoroche.com.br/",
-      "timeline": {
-        "startDate": "2024-08",
-        "endDate": "2025-06",
-        "courseworkEndDate": null
-      },
-      "metadata": {
-        "ongoing": false,
-        "showOnWebsite": true,
-        "type": "language_course"
-      },
       "degree": {
         "en": "French Language - Intermediate Level",
         "pt-br": "Língua Francesa - Nível Intermediário",
@@ -1345,51 +940,29 @@
         "pt-br": "Instituto Roche",
         "fr": "Institut Roche"
       },
+      "institutionUrl": "https://www.institutoroche.com.br/",
       "country": {
         "en": "Brazil",
         "pt-br": "Brasil",
         "fr": "Brésil"
       },
-      "highlights": {
-        "en": [],
-        "pt-br": [],
-        "fr": []
-      },
-      "detailedDescription": {
-        "en": [
-          "Completed *160 hours* of intensive French language immersion to prepare for the engineering double degree curriculum in France."
-        ],
-        "pt-br": [
-          "Concluí *160 horas* de imersão intensiva na língua francesa como preparação para o currículo do duplo diploma em engenharia na França."
-        ],
-        "fr": [
-          "Réalisation de *160 heures* d'immersion intensive en langue française en préparation au cursus de double diplôme d'ingénieur en France."
-        ]
+      "timeline": {
+        "startDate": "2024-08",
+        "endDate": "2025-06",
+        "courseworkEndDate": null
       },
       "briefDescription": {
         "en": "Completed *160 hours* of *French language immersion* to prepare for the *engineering double degree* curriculum in France.",
         "pt-br": "Concluí *160 horas* de *imersão na língua francesa* como preparação para o currículo do *duplo diploma em engenharia* na França.",
         "fr": "Réalisation de *160 heures* d'*immersion en langue française* en préparation au cursus de *double diplôme d'ingénieur* en France."
       },
-      "resumeDescription": {
-        "en": "Completed *160 hours* of *French language immersion* to prepare for the engineering double degree curriculum in France.",
-        "pt-br": "Concluí *160 horas* de *imersão na língua francesa* como preparação para o currículo do duplo diploma em engenharia na França.",
-        "fr": "Réalisation de *160 heures* d'*immersion en langue française* en préparation au cursus de double diplôme d'ingénieur en France."
+      "metadata": {
+        "ongoing": false,
+        "showOnWebsite": true
       }
     },
     {
       "_id": "6a99809a7fc8019f7155bdb6",
-      "institutionUrl": "https://www.liberato.com.br/",
-      "timeline": {
-        "startDate": "2018-02",
-        "endDate": "2023-02",
-        "courseworkEndDate": null
-      },
-      "metadata": {
-        "ongoing": false,
-        "showOnWebsite": true,
-        "type": "degree"
-      },
       "degree": {
         "en": "High School Diploma - Electronics Technician",
         "pt-br": "Ensino Médio Técnico em Eletrônica",
@@ -1400,60 +973,29 @@
         "pt-br": "Fundação Liberato",
         "fr": "Fundação Liberato"
       },
+      "institutionUrl": "https://www.liberato.com.br/",
       "country": {
         "en": "Brazil",
         "pt-br": "Brasil",
         "fr": "Brésil"
       },
-      "highlights": {
-        "en": [
-          "*Bronze Medal* at the Brazilian Kangaroo Mathematics Olympiad (Concurso Canguru de Matemática Brasil) in 2018 and 2019."
-        ],
-        "pt-br": [
-          "Conquistei a *Medalha de Bronze* no Concurso Canguru de Matemática Brasil em 2018 e 2019."
-        ],
-        "fr": [
-          "Obtention de la *Médaille de bronze* au Concours Kangourou des Mathématiques (Brésil) en 2018 et 2019."
-        ]
-      },
-      "detailedDescription": {
-        "en": [
-          "Completed *500+ hours* of hands-on laboratory work across a 5-year technical curriculum.",
-          "Core Coursework: *Microprocessed Systems*, *Digital & Analog Electronics*, Signal Processing, Electrical Drives, Automation, Programming Elements, and Communication Systems."
-        ],
-        "pt-br": [
-          "Concluí *mais de 500 horas* de trabalho prático em laboratório ao longo de um currículo técnico de 5 anos.",
-          "Disciplinas Principais: *Sistemas Microprocessados*, *Eletrônica Digital e Analógica*, Processamento de Sinais, Acionamentos Elétricos, Automação, Elementos de Programação e Sistemas de Comunicação."
-        ],
-        "fr": [
-          "Réalisation de *plus de 500 heures* de travaux pratiques en laboratoire dans le cadre d'un cursus technique de 5 ans.",
-          "Cours principaux : *Systèmes microprocesseurs*, *Électronique numérique et analogique*, Traitement du signal, Commandes électriques, Automatisation, Éléments de programmation et Systèmes de communication."
-        ]
+      "timeline": {
+        "startDate": "2018-02",
+        "endDate": "2023-02",
+        "courseworkEndDate": null
       },
       "briefDescription": {
         "en": "Completed *500+ hours* of *hands-on laboratory work* across a *5-year technical electronics curriculum*, earning a *Bronze Medal* at the *Brazilian Kangaroo Mathematics Olympiad*.",
         "pt-br": "Concluí *mais de 500 horas* de *trabalho prático em laboratório* ao longo de um *currículo técnico de eletrônica de 5 anos*, conquistando a *Medalha de Bronze* no *Concurso Canguru de Matemática Brasil*.",
         "fr": "Réalisation de *plus de 500 heures* de *travaux pratiques en laboratoire* dans le cadre d'un *cursus technique de 5 ans en électronique*, remportant une *Médaille de bronze* au *Concours Kangourou des mathématiques*."
       },
-      "resumeDescription": {
-        "en": "Completed *500+ hours* of *hands-on laboratory work* across a 5-year technical electronics curriculum. *Bronze Medal* at the *Brazilian Kangaroo Mathematics Olympiad* in 2018 and 2019.",
-        "pt-br": "Concluí *mais de 500 horas* de *trabalho prático em laboratório* ao longo de um currículo técnico de eletrônica de 5 anos. Conquistei a *Medalha de Bronze* no *Concurso Canguru de Matemática Brasil* em 2018 e 2019.",
-        "fr": "Réalisation de *plus de 500 heures* de *travaux pratiques en laboratoire* dans le cadre d'un cursus technique de 5 ans en électronique. Obtention de la *Médaille de bronze* au *Concours Kangourou des mathématiques* en 2018 et 2019."
+      "metadata": {
+        "ongoing": false,
+        "showOnWebsite": true
       }
     },
     {
       "_id": "6a99809a7fc8019f7155bdb7",
-      "institutionUrl": "https://www.wizard.com.br/",
-      "timeline": {
-        "startDate": "2014-07",
-        "endDate": "2019-08",
-        "courseworkEndDate": null
-      },
-      "metadata": {
-        "ongoing": false,
-        "showOnWebsite": true,
-        "type": "language_course"
-      },
       "degree": {
         "en": "English Language - Proficiency",
         "pt-br": "Língua Inglesa - Proficiência",
@@ -1464,309 +1006,176 @@
         "pt-br": "Wizard by Pearson",
         "fr": "Wizard by Pearson"
       },
+      "institutionUrl": "https://www.wizard.com.br/",
       "country": {
         "en": "Brazil",
         "pt-br": "Brasil",
         "fr": "Brésil"
       },
-      "highlights": {
-        "en": [],
-        "pt-br": [],
-        "fr": []
-      },
-      "detailedDescription": {
-        "en": [
-          "Completed *140 hours* of advanced English language coursework."
-        ],
-        "pt-br": [
-          "Concluí *140 horas* de estudos avançados de proficiência na língua inglesa."
-        ],
-        "fr": [
-          "Réalisation de *140 heures* de cours de perfectionnement en langue anglaise."
-        ]
+      "timeline": {
+        "startDate": "2014-07",
+        "endDate": "2019-08",
+        "courseworkEndDate": null
       },
       "briefDescription": {
         "en": "Completed *140 hours* of *English language coursework*.",
         "pt-br": "Concluí *140 horas* de *estudos de proficiência na língua inglesa*.",
         "fr": "Réalisation de *140 heures* de *cours de perfectionnement en langue anglaise*."
       },
-      "resumeDescription": {
-        "en": "Completed *140 hours* of *English language coursework*.",
-        "pt-br": "Concluí *140 horas* de *estudos de proficiência na língua inglesa*.",
-        "fr": "Réalisation de *140 heures* de *cours de perfectionnement en langue anglaise*."
+      "metadata": {
+        "ongoing": false,
+        "showOnWebsite": true
       }
     }
   ],
   "projects": [
     {
       "_id": "6a99f28d64161691115e9aed",
-      "url": "https://www.linkedin.com/in/pedro-lubaszewski/overlay/Project/1644544929/treasury?profileId=ACoAACxM1f8Bjai1wqLKpUrnPkCyjG3EInBDmuc",
-      "timeline": {
-        "startDate": "2026-06",
-        "endDate": "2026-06"
-      },
-      "metadata": {
-        "showOnWebsite": true,
-        "priorityScore": 10
-      },
       "name": {
         "en": "Predictive Maintenance: Aircraft Corrosion Risk Modeling",
         "pt-br": "Manutenção Preditiva: Modelagem de Risco de Corrosão em Aeronaves",
         "fr": "Maintenance Prédictive : Modélisation des Risques de Corrosion des Aéronefs"
       },
+      "url": "https://www.linkedin.com/in/pedro-lubaszewski/overlay/Project/1644544929/treasury?profileId=ACoAACxM1f8Bjai1wqLKpUrnPkCyjG3EInBDmuc",
       "briefDescription": {
         "en": "Collaborated in a 5-person team to develop an *XGBoost* machine learning pipeline predicting aircraft corrosion risk, secured a *Top 10 Finalist* placement and a *0.18266 Brier Score* in the *2026 Airbus & IBM Hackathon*. Note: Codebase remains strictly confidential.",
-        "pt-br": "Colaborei em uma equipe de 5 pessoas para desenvolver um pipeline de aprendizado de máquina com *XGBoost* predizendo o risco de corrosão em aeronaves, alcançando o *Top 10 Finalista* e um *Brier Score de 0,18266* no *Hackathon Airbus & IBM 2026*. Nota: Código-fonte confidencial.",
+        "pt-br": "Colaborei em uma equipe de 5 pessoas para desenvolver um pipeline de aprendizado de máquina com *XGBoost* predizendo o risco de corrosão em aeronaves, terminando como *finalista no Top 10* do *Hackathon Airbus & IBM 2026*, com um *Brier Score de 0,18266*. Nota: Código-fonte confidencial.",
         "fr": "Collaboration au sein d'une équipe de 5 personnes pour développer un pipeline d'apprentissage automatique *XGBoost* prédisant le risque de corrosion des aéronefs, atteignant la place de *Top 10 Finaliste* avec un *Score de Brier de 0,18266* lors du *Hackathon Airbus & IBM 2026*. Code source confidentiel."
-      },
-      "detailedDescription": {
-        "en": [
-          "Developed a machine learning pipeline predicting aircraft corrosion risk based on environmental exposure history, achieving a *Top 10 Finalist* position in the *2026 Airbus & IBM Hackathon*.",
-          "Transformed time-series environmental data into *calibrated risk probabilities* to shift aircraft maintenance from reactive to proactive, directly supporting Airbus's operational decision-making.",
-          "Trained and evaluated gradient boosting algorithms (*XGBoost*, LightGBM, Random Forest), applying Platt scaling and Isotonic regression to prevent time-series data leakage, achieving a *0.18266 Brier Score* with the optimized XGBoost model."
-        ],
-        "pt-br": [
-          "Desenvolvi um pipeline de aprendizado de máquina para prever o risco de corrosão em aeronaves com base no histórico de exposição, alcançando o *Top 10 Finalista* no *Hackathon da Airbus & IBM de 2026*.",
-          "Transformei dados ambientais de séries temporais em *probabilidades de risco calibradas* para mudar a manutenção de aeronaves de reativa para proativa, apoiando diretamente as decisões operacionais da Airbus.",
-          "Treinei e avaliei algoritmos de gradient boosting (*XGBoost*, LightGBM, Random Forest), aplicando Platt scaling e regressão isotônica para evitar o vazamento de dados temporais, alcançando um *Brier Score de 0,18266* com o modelo XGBoost otimizado."
-        ],
-        "fr": [
-          "Développement d'un pipeline d'apprentissage automatique prédisant le risque de corrosion des aéronefs basé sur l'historique d'exposition, atteignant la place de *Top 10 Finaliste* lors du *Hackathon Airbus & IBM 2026*.",
-          "Transformation de données environnementales de séries chronologiques en *probabilités de risque calibrées* pour faire passer la maintenance de réactive à proactive, soutenant les décisions opérationnelles d'Airbus.",
-          "Entraînement et évaluation d'algorithmes de gradient boosting (*XGBoost*, LightGBM, Random Forest), en appliquant la mise à l'échelle de Platt et la régression isotonique pour empêcher la fuite de données, atteignant un *Score de Brier de 0,18266* avec le modèle XGBoost."
-        ]
       },
       "techStackRefs": [
         "6a99809a7fc8019f7155bd91",
         "6a99809a7fc8019f7155bd8a",
-        "6aaebd8ff71edc104825074e"
-      ]
+        "6aaebd8ff71edc104825074e",
+        "6b294e2bd7817d74e4a4c2ce"
+      ],
+      "metadata": {
+        "priorityScore": 10,
+        "showOnWebsite": true
+      }
     },
     {
       "_id": "6a99809a7fc8019f7155bdad",
-      "url": "https://github.com/baunilhamarga/ei-climat",
-      "timeline": {
-        "startDate": "2026-06",
-        "endDate": "2026-06"
-      },
-      "metadata": {
-        "showOnWebsite": true,
-        "priorityScore": 9
-      },
       "name": {
         "en": "UK Energy Forecasting (EI Climat)",
         "pt-br": "Previsão de Energia no Reino Unido (EI Climat)",
         "fr": "Prévision Énergétique au Royaume-Uni (EI Climat)"
       },
+      "url": "https://github.com/baunilhamarga/ei-climat",
       "briefDescription": {
-        "en": "Developed an end-to-end machine learning pipeline and a *Streamlit dashboard* in partnership with *EDF* to forecast UK electricity consumption, evaluating *12+ models* to achieve a *validation RMSE of 0.0082*.",
-        "pt-br": "Desenvolvi um pipeline completo de aprendizado de máquina e um *dashboard no Streamlit* em parceria com a *EDF* para prever o consumo de eletricidade no Reino Unido, avaliando *mais de 12 modelos* para alcançar um *RMSE de validação de 0,0082*.",
-        "fr": "Développement d'un pipeline complet d'apprentissage automatique et d'un *tableau de bord Streamlit* en partenariat avec *EDF* pour prévoir la consommation d'électricité au Royaume-Uni, évaluant *plus de 12 modèles* pour atteindre un *RMSE de validation de 0,0082*."
-      },
-      "detailedDescription": {
-        "en": [
-          "Developed an end-to-end machine learning pipeline in partnership with *EDF* to forecast short and medium-term UK household electricity consumption across 3 socio-economic segments.",
-          "Evaluated and tuned *12+ predictive models* (including Ridge Regression, *XGBoost*, CatBoost, LightGBM, and *AutoGluon*), achieving a *best half-hourly validation RMSE of 0.0082* over *4,000+ rows*.",
-          "Engineered a *Streamlit dashboard* to visualize Exploratory Data Analysis (EDA), model predictions, and carbon footprint estimations, presenting final results to an academic panel of 3 researchers."
-        ],
-        "pt-br": [
-          "Desenvolvi um pipeline completo de aprendizado de máquina em parceria com a *EDF* para prever o consumo de eletricidade residencial no Reino Unido a curto e médio prazo, abrangendo 3 segmentos socioeconômicos.",
-          "Avaliei e otimizei *mais de 12 modelos preditivos* (incluindo Ridge Regression, *XGBoost*, CatBoost, LightGBM e *AutoGluon*), alcançando o *melhor RMSE de validação semi-horária de 0,0082* em mais de *4.000 linhas*.",
-          "Projetei um *dashboard no Streamlit* para visualizar a Análise Exploratória de Dados (EDA), previsões de modelos e estimativas de pegada de carbono, apresentando os resultados a um painel acadêmico de 3 pesquisadores."
-        ],
-        "fr": [
-          "Développement d'un pipeline complet d'apprentissage automatique en partenariat avec *EDF* pour prévoir la consommation d'électricité résidentielle à court et moyen terme au Royaume-Uni sur 3 segments socio-économiques.",
-          "Évaluation et optimisation de *plus de 12 modèles prédictifs* (incluant Ridge Regression, *XGBoost*, CatBoost, LightGBM et *AutoGluon*), atteignant un *RMSE de validation par demi-heure de 0,0082* sur plus de *4 000 lignes*.",
-          "Conception d'un *tableau de bord Streamlit* pour visualiser l'Analyse Exploratoire des Données (EDA), les prédictions des modèles et les estimations de l'empreinte carbone, avec présentation des résultats à un jury académique de 3 chercheurs."
-        ]
+        "en": "Developed an end-to-end machine learning pipeline and a *Streamlit dashboard* in partnership with *EDF* to forecast UK electricity consumption, evaluating *12+ models* to achieve a *test RMSE of 0.0074 kWh* for half-hourly and *0.3477 kWh* for daily forecasts.",
+        "pt-br": "Desenvolvi um pipeline completo de aprendizado de máquina e um *dashboard no Streamlit* em parceria com a *EDF* para prever o consumo de eletricidade no Reino Unido, avaliando *mais de 12 modelos* para alcançar um *RMSE de teste de 0,0074 kWh* na previsão semi-horária e de *0,3477 kWh* na previsão diária.",
+        "fr": "Développement d'un pipeline complet d'apprentissage automatique et d'un *tableau de bord Streamlit* en partenariat avec *EDF* pour prévoir la consommation d'électricité au Royaume-Uni, évaluant *plus de 12 modèles* pour atteindre un *RMSE de test de 0,0074 kWh* en prévision par demi-heure et de *0,3477 kWh* en prévision journalière."
       },
       "techStackRefs": [
         "6a99809a7fc8019f7155bda1",
         "6a99809a7fc8019f7155bda5",
         "6a99809a7fc8019f7155bd91",
         "6a99809a7fc8019f7155bd8a",
-        "6aade3c8f436d26fa05c696c"
-      ]
+        "6aade3c8f436d26fa05c696c",
+        "6b294e2bd7817d74e4a4c2ce",
+        "6b29538fbc2ff759a7b49300",
+        "6b29538fbc2ff759a7b49305"
+      ],
+      "metadata": {
+        "priorityScore": 9,
+        "showOnWebsite": true
+      }
     },
     {
       "_id": "6af01a2b3c4d5e6f708192a9",
-      "url": "https://github.com/4rturB4nd31r4/VaccTracker",
-      "timeline": {
-        "startDate": "2026-12",
-        "endDate": "2026-12"
-      },
-      "metadata": {
-        "showOnWebsite": true,
-        "priorityScore": 9
-      },
       "name": {
         "en": "VaccTracker – Swiss Pharmacy Vaccination Decision Support",
         "pt-br": "VaccTracker – Apoio à Decisão Vacinal em Farmácias Suíças",
         "fr": "VaccTracker – Aide à la décision vaccinale en pharmacie suisse"
       },
+      "url": "https://github.com/4rturB4nd31r4/VaccTracker",
       "briefDescription": {
         "en": "Selected among *100+ builders* at *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, *GSK* case, *2,000 CHF* prize) to architect a zero-persistence *Next.js/TypeScript* vaccination decision-support app in a 3-person team over *36 hours*, achieving *40.82 ms* median latency across *208 cantonal rules* and *208 passing Vitest tests*.",
-        "pt-br": "Arquitetei, em equipe de 3 pessoas durante *36 horas* no *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, *100+ participantes*, caso *GSK*, prêmio de *2.000 CHF*), uma plataforma *Next.js/TypeScript* sem persistência para apoio vacinal, atingindo *40,82 ms* de latência mediana em *208 regras cantonais* e *208 testes Vitest*.",
-        "fr": "Conception en équipe de 3 personnes sur *36 heures* au *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, *100+ participants*, cas *GSK*, prix de *2 000 CHF*) d'une plateforme *Next.js/TypeScript* sans persistance d'aide vaccinale, atteignant *40,82 ms* de latence médiane sur *208 règles cantonales* et *208 tests Vitest*."
-      },
-      "detailedDescription": {
-        "en": [
-          "Selected among *100+ builders* from top European universities (ETH, TUM, Imperial College) at *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, *2,000 CHF* cash prize), building *VaccTracker* in a 3-person team over *36 hours* for the *GSK* Swiss pharmacy product case across *3 corporate cases* (GSK, Cargo Sous Terrain, u-blox).",
-          "Engineered a stateless, zero-persistence *Next.js/TypeScript* decision-support engine evaluating *26 Swiss cantons* and *8 vaccines* (*208 SHA-256-verified rules*) with fail-closed abstention, achieving *40.82 ms median latency* (*51.04 ms p95*), *100% cantonal accuracy*, and *100% 4-language parity* (*DE/FR/EN/IT*).",
-          "Isolated *OpenAI Vision OCR* (bounding-box booklet extraction) from an optional *Structured Outputs* wording assistant without clinical decision authority, cutting counter clicks by *68.1%* (*4.4 vs. 13.8*), adding RFC 5545 *.ics* reminders, and verifying reliability with *208 passing tests* (*18 Vitest suites*)."
-        ],
-        "pt-br": [
-          "Fui selecionado entre *mais de 100 participantes* de universidades europeias de ponta (ETH, TUM, Imperial College) no *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, prêmio de *2.000 CHF*), desenvolvendo o *VaccTracker* em equipe de 3 pessoas durante *36 horas* para o desafio de produto da *GSK* dentre *3 casos corporativos* (GSK, Cargo Sous Terrain e u-blox).",
-          "Projetei um motor determinístico stateless sem persistência em *Next.js/TypeScript* avaliando *26 cantões suíços* e *8 vacinas* (*208 regras verificadas via SHA-256*) com abstenção segura (*fail-closed*), alcançando *40,82 ms de latência mediana* (*51,04 ms p95*), *100% de acurácia cantonal* e paridade total em *4 idiomas* (*DE/FR/EN/IT*).",
-          "Isolei o *OpenAI Vision OCR* (extração por *bounding-box*) de um assistente opcional de redação via *Structured Outputs* sem autoridade clínica, reduzindo em *68,1%* os cliques no balcão (*4,4 vs. 13,8*), integrando lembretes *.ics* (RFC 5545) e validando o sistema com *208 testes automatizados* (*18 suítes Vitest*)."
-        ],
-        "fr": [
-          "Sélection parmi *plus de 100 participants* issus d'universités européennes de premier plan (ETH, TUM, Imperial College) au *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, prix de *2 000 CHF*), avec développement de *VaccTracker* en équipe de 3 personnes sur *36 heures* pour le défi produit de *GSK* parmi *3 cas industriels* (GSK, Cargo Sous Terrain, u-blox).",
-          "Conception d'un moteur déterministe stateless sans persistance sous *Next.js/TypeScript* évaluant *26 cantons suisses* et *8 vaccins* (*208 règles vérifiées par SHA-256*) avec abstention sécurisée (*fail-closed*), atteignant *40,82 ms de latence médiane* (*51,04 ms p95*), *100 % d'exactitude cantonale* et une parité complète en *4 langues* (*DE/FR/EN/IT*).",
-          "Isolation d'*OpenAI Vision OCR* (extraction par zones délimitées) d'un assistant rédactionnel optionnel via *Structured Outputs* sans autorité clinique, réduisant de *68,1 %* les clics au comptoir (*4,4 contre 13,8*), intégrant des rappels *.ics* (RFC 5545) et validant la fiabilité par *208 tests automatisés* (*18 suites Vitest*)."
-        ]
+        "pt-br": "Fui selecionado entre *mais de 100 participantes* no *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, caso *GSK*, prêmio de *2.000 CHF*) para arquitetar, em equipe de 3 pessoas durante *36 horas*, um aplicativo *Next.js/TypeScript* sem persistência de apoio à decisão vacinal, atingindo *40,82 ms* de latência mediana em *208 regras cantonais* e *208 testes Vitest* aprovados.",
+        "fr": "Sélection parmi *100+ participants* au *START Hack League Zürich 2026* (*START Global & ETH Entrepreneur's Club*, cas *GSK*, prix de *2 000 CHF*) pour concevoir, à 3 personnes en *36 heures*, une application *Next.js/TypeScript* sans persistance d'aide à la décision vaccinale : *40,82 ms* de latence médiane sur *208 règles cantonales* et *208 tests Vitest* réussis."
       },
       "techStackRefs": [
         "6a99809a7fc8019f7155bd8f",
         "6af01a2b3c4d5e6f708192a7",
         "6a99809a7fc8019f7155bd95",
         "6a99809a7fc8019f7155bd92",
-        "6af01a2b3c4d5e6f708192a8",
         "6a99809a7fc8019f7155bda1",
         "6aaebd8ff71edc104825074e",
-        "6aaebd8ff71edc104825074f"
-      ]
+        "6b29538fbc2ff759a7b49302",
+        "6b29538fbc2ff759a7b49304",
+        "6b29538fbc2ff759a7b49308"
+      ],
+      "metadata": {
+        "priorityScore": 9,
+        "showOnWebsite": true
+      }
     },
     {
       "_id": "6a99809a7fc8019f7155bdae",
-      "url": "https://github.com/4rturB4nd31r4/Project3000",
-      "timeline": {
-        "startDate": "2025-11",
-        "endDate": "2025-11"
-      },
-      "metadata": {
-        "showOnWebsite": true,
-        "priorityScore": 8
-      },
       "name": {
         "en": "Voice CRM Platform",
         "pt-br": "Plataforma de CRM por Voz",
         "fr": "Plateforme CRM Vocale"
       },
+      "url": "https://github.com/4rturB4nd31r4/Project3000",
       "briefDescription": {
         "en": "Architected a full-stack AI automation platform (*React/Vite*, *Flask*) utilizing *Google Cloud Speech-to-Text V2* and *Vertex AI Gemini* to generate *CRM entities* from audio, built entirely in *under 48 hours* for *Hack-Nation's 3rd Global AI Hackathon*.",
         "pt-br": "Arquitetei uma plataforma de automação de IA full-stack (*React/Vite*, *Flask*) utilizando *Google Cloud Speech-to-Text V2* e *Vertex AI Gemini* para gerar *entidades de CRM* a partir de áudio, construída em *menos de 48 horas* para o *3º Hackathon Global de IA da Hack-Nation*.",
         "fr": "Conception d'une plateforme d'automatisation IA full-stack (*React/Vite*, *Flask*) exploitant *Google Cloud Speech-to-Text V2* et *Vertex AI Gemini* pour générer des *entités CRM* à partir d'audio, construite en *moins de 48 heures* pour le *3e Hackathon Mondial d'IA de Hack-Nation*."
       },
-      "detailedDescription": {
-        "en": [
-          "Architected a full-stack AI-powered automation platform (*React/Vite front-end, Flask backend*) utilizing *Google Cloud Speech-to-Text V2* to process remote audio files, developed entirely in *under 48 hours* for the *3rd Hack-Nation Global AI Hackathon*.",
-          "Integrated *Vertex AI Gemini* to semantically parse transcripts and autonomously trigger *HubSpot APIs*, dynamically creating *CRM entities* and eliminating manual data entry."
-        ],
-        "pt-br": [
-          "Arquitetei uma plataforma de automação full-stack baseada em IA (*front-end React/Vite, backend Flask*) utilizando o *Google Cloud Speech-to-Text V2* para processar áudios remotos, desenvolvida inteiramente em *menos de 48 horas* para o *3º Hackathon Global de IA da Hack-Nation*.",
-          "Integrei o *Vertex AI Gemini* para análise semântica de transcrições e acionamento autônomo das *APIs do HubSpot*, criando *entidades de CRM* dinamicamente e eliminando a entrada manual de dados."
-        ],
-        "fr": [
-          "Conception d'une plateforme d'automatisation full-stack basée sur l'IA (*front-end React/Vite, backend Flask*) exploitant *Google Cloud Speech-to-Text V2* pour traiter des fichiers audio, développée entièrement en *moins de 48 heures* pour le *3e Hackathon Mondial d'IA de Hack-Nation*.",
-          "Intégration de *Vertex AI Gemini* pour l'analyse sémantique des transcriptions et le déclenchement autonome des *API HubSpot*, générant dynamiquement des *entités CRM* et éliminant la saisie manuelle."
-        ]
-      },
       "techStackRefs": [
         "6a99809a7fc8019f7155bd96",
         "6a99809a7fc8019f7155bd94",
-        "6a99809a7fc8019f7155bd97",
         "6a99809a7fc8019f7155bd8a",
         "6a99809a7fc8019f7155bda2",
         "6a99809a7fc8019f7155bd95",
-        "6aaebd8ff71edc104825074f",
-        "6aade3c8f436d26fa05c696d"
-      ]
+        "6b29538fbc2ff759a7b49302",
+        "6b29538fbc2ff759a7b49303",
+        "6b29538fbc2ff759a7b49304"
+      ],
+      "metadata": {
+        "priorityScore": 8,
+        "showOnWebsite": true
+      }
     },
     {
       "_id": "6a99809a7fc8019f7155bdaf",
-      "url": "https://github.com/PLLima/HiDrone",
-      "timeline": {
-        "startDate": "2025-05",
-        "endDate": "2025-08"
-      },
-      "metadata": {
-        "showOnWebsite": true,
-        "priorityScore": 7
-      },
       "name": {
         "en": "HiDrone Web Marketplace",
         "pt-br": "Marketplace Web HiDrone",
         "fr": "Marketplace Web HiDrone"
       },
+      "url": "https://github.com/PLLima/HiDrone",
       "briefDescription": {
         "en": "Architected a drone delivery marketplace implementing a *MVC design pattern*, managing the entire software lifecycle to deploy a complete prototype featuring a *simulated front-end virtual credit payment system*.",
         "pt-br": "Arquitetei um marketplace de entrega por drones implementando o *padrão de projeto MVC*, gerenciando todo o ciclo de vida do software para implantar um protótipo com um *sistema front-end de pagamento por créditos virtuais simulado*.",
         "fr": "Conception de l'architecture d'une marketplace de livraison par drones implémentant un *modèle de conception MVC*, gérant le cycle de vie logiciel pour déployer un prototype avec un *système front-end de paiement par crédits virtuels simulé*."
       },
-      "detailedDescription": {
-        "en": [
-          "Directed the end-to-end software lifecycle for a drone delivery marketplace, leading requirements engineering, client simulation, and detailed system architecture documentation.",
-          "Architected a full-stack application implementing a *MVC design pattern*, utilizing *Next.js and HeroUI* for the frontend and *Prisma ORM* for strict backend data governance.",
-          "Engineered a user pipeline featuring secure authentication, dynamic order history tracking, live simulated delivery states, and a *simulated front-end virtual credit payment system*."
-        ],
-        "pt-br": [
-          "Dirigi o ciclo de vida de software de ponta a ponta para um marketplace de entrega por drones, liderando a engenharia de requisitos, simulação de clientes e documentação detalhada de arquitetura.",
-          "Arquitetei uma aplicação full-stack implementando o *padrão de projeto MVC*, utilizando *Next.js e HeroUI* para o frontend e *Prisma ORM* para governança estrita de dados no backend.",
-          "Projetei um pipeline de usuário com autenticação segura, rastreamento dinâmico de histórico de pedidos, estados de entrega simulados ao vivo e um *sistema front-end de pagamento por créditos virtuais simulado*."
-        ],
-        "fr": [
-          "Direction du cycle de vie logiciel de bout en bout pour une marketplace de livraison par drones, dirigeant l'ingénierie des exigences, la simulation client et la documentation détaillée de l'architecture système.",
-          "Conception d'une application full-stack implémentant un *modèle de conception MVC*, utilisant *Next.js et HeroUI* pour le frontend et *Prisma ORM* pour une gouvernance stricte des données backend.",
-          "Conception d'un pipeline utilisateur comprenant une authentification sécurisée, un suivi dynamique de l'historique des commandes, des états de livraison simulés en direct et un *système front-end de paiement par crédits virtuels simulé*."
-        ]
-      },
       "techStackRefs": [
-        "6aade3c8f436d26fa05c696e",
         "6a99809a7fc8019f7155bd8f",
-        "6aaebd8ff71edc1048250746",
         "6aaebd8ff71edc1048250748",
         "6a99809a7fc8019f7155bda3",
-        "6a99809a7fc8019f7155bd95"
-      ]
+        "6a99809a7fc8019f7155bd95",
+        "6a99809a7fc8019f7155bd92",
+        "6a99809a7fc8019f7155bd8e"
+      ],
+      "metadata": {
+        "priorityScore": 7,
+        "showOnWebsite": true
+      }
     },
     {
       "_id": "6af01a2b3c4d5e6f708192a3",
-      "url": "https://github.com/PLLima/Anubis",
-      "timeline": {
-        "startDate": "2026-10",
-        "endDate": "2026-10"
-      },
-      "metadata": {
-        "showOnWebsite": true,
-        "priorityScore": 6
-      },
       "name": {
         "en": "Anubis – 2D Narrative Puzzle Game",
         "pt-br": "Anubis – Jogo Puzzle Narrativo 2D",
         "fr": "Anubis – Jeu de réflexion narratif 2D"
       },
+      "url": "https://github.com/PLLima/Anubis",
       "briefDescription": {
         "en": "Led a 4-person team as *Head Programmer* to architect a 2D UI-driven narrative puzzle game in *Unity (C#)* in *under 24 hours*, winning *1st Place* out of *20+ teams* (*50+ participants*) at the *CStudio Game Jam 2026*.",
         "pt-br": "Atuei como *Programador Principal* em uma equipe de 4 pessoas para arquitetar um jogo puzzle narrativo 2D em *Unity (C#)* em *menos de 24 horas*, conquistando o *1º Lugar* entre *mais de 20 equipes* (*50+ participantes*) na *CStudio Game Jam 2026*.",
         "fr": "Direction de la programmation au sein d'une équipe de 4 personnes pour concevoir un jeu de réflexion narratif 2D sous *Unity (C#)* en *moins de 24 heures*, remportant la *1re Place* sur *plus de 20 équipes* (*plus de 50 participants*) lors de la *CStudio Game Jam 2026*."
-      },
-      "detailedDescription": {
-        "en": [
-          "Led a 4-person development team as *Head Programmer* to build a single-scene, UI-driven 2D narrative puzzle game from scratch in *24 hours* using *Unity and C#*, winning *1st Place* out of *20+ teams* (*50+ participants*) before an industry jury from *Ubisoft, Voodoo, and Madbox*.",
-          "Architected a decoupled, event-driven *Finite State Machine* (*10 game states*) using C# observer delegates and *Unity ScriptableObjects*, isolating randomized narrative branching from core execution logic.",
-          "Engineered interactive text-link parsing via *TextMeshPro utilities* for real-time clue extraction, alongside coroutine-based *SmoothStep* procedural animations and drag-and-drop deliberation mechanics."
-        ],
-        "pt-br": [
-          "Liderei o desenvolvimento em uma equipe de 4 pessoas como *Programador Principal* para construir do zero, em *24 horas*, um jogo puzzle narrativo 2D orientado a UI utilizando *Unity e C#*, conquistando o *1º Lugar* entre *mais de 20 equipes* (*50+ participantes*) perante um júri da *Ubisoft, Voodoo e Madbox*.",
-          "Arquitetei uma *Máquina de Estados Finitos* desacoplada e orientada a eventos (*10 estados de jogo*) utilizando *delegates* em C# e *ScriptableObjects da Unity*, isolando a ramificação narrativa aleatória da lógica central de execução.",
-          "Projetei um sistema de *parsing* de links de texto interativos via *utilitários do TextMeshPro* para extração de pistas em tempo real, aliado a animações procedurais via *Coroutines* (*SmoothStep*) e mecânicas de deliberação *drag-and-drop*."
-        ],
-        "fr": [
-          "Direction technique d'une équipe de 4 personnes en tant que *programmeur principal* pour développer de zéro, en *24 heures*, un jeu de réflexion narratif 2D orienté interface sous *Unity et C#*, remportant la *1re Place* sur *plus de 20 équipes* (*plus de 50 participants*) devant un jury d'experts d'*Ubisoft, Voodoo et Madbox*.",
-          "Conception d'une *machine à états finis* découplée et orientée événements (*10 états de jeu*) exploitant les délégués C# et les *ScriptableObjects Unity*, séparant la logique d'exécution des scénarios narratifs aléatoires.",
-          "Développement d'un système d'analyse de liens textuels interactifs via les *utilitaires TextMeshPro* pour l'extraction d'indices en temps réel, couplé à des animations procédurales par coroutines (*SmoothStep*) et des mécaniques de délibération en glisser-déposer."
-        ]
       },
       "techStackRefs": [
         "6af01a2b3c4d5e6f708192a1",
@@ -1776,102 +1185,11 @@
         "6a99809a7fc8019f7155bd92",
         "6a99809a7fc8019f7155bda6",
         "6aaebd8ff71edc104825074e",
-        "6aaebd8ff71edc104825074f"
-      ]
-    }
-  ],
-  "volunteering": [
-    {
-      "_id": "6a99db597fc8019f7155bdbc",
-      "organizationUrl": "https://www.liberato.com.br/",
-      "timeline": {
-        "startDate": "2019-06",
-        "endDate": "2019-12"
-      },
+        "6b29538fbc2ff759a7b49302"
+      ],
       "metadata": {
+        "priorityScore": 6,
         "showOnWebsite": true
-      },
-      "roleTitle": {
-        "en": "Mathematics Tutor",
-        "pt-br": "Monitor de Matemática",
-        "fr": "Tuteur de Mathématiques"
-      },
-      "organization": {
-        "en": "Fundação Liberato",
-        "pt-br": "Fundação Liberato",
-        "fr": "Fundação Liberato"
-      },
-      "location": {
-        "en": "Brazil",
-        "pt-br": "Brasil",
-        "fr": "Brésil"
-      },
-      "briefDescription": {
-        "en": "Dedicated *25+ afternoon shifts* to tutoring 30+ students in *advanced mathematics*, guiding them through *100+ complex exercises* to directly improve academic performance.",
-        "pt-br": "Dediquei *mais de 25 turnos* de monitoria a mais de 30 alunos em *matemática avançada*, orientando-os em *mais de 100 exercícios complexos* para melhorar diretamente o desempenho acadêmico.",
-        "fr": "Animation de *plus de 25 sessions* de tutorat pour plus de 30 étudiants en *mathématiques avancées*, avec un accompagnement sur *plus de 100 exercices complexes* pour une amélioration directe de leurs résultats académiques."
-      },
-      "detailedDescription": {
-        "en": [
-          "Dedicated *25+ afternoon tutoring shifts* to instructing 1st-3rd year students in advanced mathematics, covering complex numbers, spatial geometry, combinatorial analysis, and *Calculus I*.",
-          "Guided *30+ students* over a 6-month period to resolve and internalize the logic behind *100+ complex exercises*, directly improving their academic performance."
-        ],
-        "pt-br": [
-          "Dediquei *mais de 25 turnos extracurriculares de monitoria* à instrução de alunos do 1º ao 3º ano em matemática avançada, abrangendo números complexos, geometria espacial, análise combinatória e *Cálculo I*.",
-          "Orientei *mais de 30 alunos* ao longo de 6 meses na resolução e internalização da lógica de *mais de 100 exercícios complexos*, melhorando diretamente seu desempenho acadêmico."
-        ],
-        "fr": [
-          "Animation de *plus de 25 sessions de tutorat extrascolaire* en mathématiques avancées pour des élèves de la 1ère à la 3ème année, couvrant les nombres complexes, la géométrie spatiale, l'analyse combinatoire et le *Calcul I*.",
-          "Accompagnement de *plus de 30 étudiants* sur une période de 6 mois dans la résolution et l'assimilation de la logique de *plus de 100 exercices complexes*, pour une amélioration directe de leurs résultats académiques."
-        ]
-      }
-    },
-    {
-      "_id": "6ada322d18af5ef4a3bb0327",
-      "organizationUrl": "https://www.centralesupelec.fr/",
-      "timeline": {
-        "startDate": "2026-09",
-        "endDate": "2026-10"
-      },
-      "metadata": {
-        "showOnWebsite": true
-      },
-      "roleTitle": {
-        "en": "Urban Solidarity Volunteer",
-        "pt-br": "Voluntário em Solidariedade Urbana",
-        "fr": "Bénévole en solidarité urbaine"
-      },
-      "organization": {
-        "en": "Help Out CentraleSupélec",
-        "pt-br": "Help Out CentraleSupélec",
-        "fr": "Help Out CentraleSupélec"
-      },
-      "location": {
-        "en": "France",
-        "pt-br": "França",
-        "fr": "France"
-      },
-      "briefDescription": {
-        "en": "Dedicated *20 hours across 6 nocturnal patrols* in Paris (*30+ km on foot*), managing logistics and distributing essential care packages directly to *40+ individuals experiencing homelessness*.",
-        "pt-br": "Dediquei *20 horas ao longo de 6 rondas noturnas* em Paris (*mais de 30 km a pé*), gerenciando a logística e distribuindo kits de emergência para *mais de 40 pessoas em situação de rua*.",
-        "fr": "Réalisation de *20 heures d'action solidaire lors de 6 maraudes nocturnes* à Paris (*30+ km à pied*), assurant la logistique et la distribution de kits de première nécessité auprès de *plus de 40 personnes sans domicile fixe*."
-      },
-      "detailedDescription": {
-        "en": [
-          "Completed *20 hours of volunteer service* across *6 nocturnal outreach patrols* in Paris, commuting from Gif-sur-Yvette and covering *5+ km on foot per mission*.",
-          "Managed the inventory preparation and on-the-ground distribution of essential care packages (warm food, thermal garments, and hygiene items), directly assisting *6--7 vulnerable individuals per night* (*40+ people in total*).",
-          "Engaged in empathetic active listening and dialogue with individuals experiencing homelessness, breaking social isolation and establishing meaningful trusting relationships on the ground."
-        ],
-        "pt-br": [
-          "Dediquei *20 horas de serviço voluntário* distribuídas em *6 rondas noturnas* em Paris a partir de Gif-sur-Yvette, percorrendo *mais de 5 km a pé por missão*.",
-          "Coordenei a preparação logística e a entrega direta de kits de primeira necessidade (alimentos quentes, agasalhos e itens de higiene), prestando auxílio a *6 a 7 pessoas vulneráveis por ronda* (*mais de 40 pessoas no total*).",
-          "Promovi escuta ativa e diálogo acolhedor com indivíduos em situação de rua, criando laços de confiança e contribuindo para reduzir o isolamento social."
-        ],
-        "fr": [
-          "Réalisation de *20 heures d'activités solidaires* réparties sur *6 maraudes nocturnes* à Paris au départ de Gif-sur-Yvette, avec plus de *5 km de parcours pédestre par intervention*.",
-          "Préparation logistique et distribution sur le terrain de kits de première nécessité (nourriture chaude, vêtements thermiques et produits d'hygiène), apportant une aide concrète à *6 à 7 personnes sans domicile fixe par maraude* (*plus de 40 personnes accompagnées*).",
-          "Établissement d'un dialogue d'écoute bienveillante et de confiance avec les personnes en situation de grande précarité afin de rompre l'isolement social."
-        ]
       }
     }
   ],
@@ -1883,37 +1201,17 @@
         "2026-12"
       ],
       "metadata": {
-        "showOnWebsite": true,
+        "displayTitle": {
+          "en": "Selected Participant at GSK × START Hack League Zürich 2026 (START Global & ETH Entrepreneur's Club)",
+          "pt-br": "Participante Selecionado no GSK × START Hack League Zürich 2026 (START Global & ETH Entrepreneur's Club)",
+          "fr": "Participant sélectionné au GSK × START Hack League Zürich 2026 (START Global & ETH Entrepreneur's Club)"
+        },
         "linkText": {
           "en": "VaccTracker",
           "pt-br": "VaccTracker",
           "fr": "VaccTracker"
         },
-        "displayTitle": {
-          "en": "Selected Participant at GSK × START Hack League Zürich 2026 (START Global & ETH Entrepreneur's Club)",
-          "pt-br": "Participante Selecionado no GSK × START Hack League Zürich 2026 (START Global & ETH Entrepreneur's Club)",
-          "fr": "Participant sélectionné au GSK × START Hack League Zürich 2026 (START Global & ETH Entrepreneur's Club)"
-        }
-      },
-      "issuer": {
-        "en": "START Global, ETH Entrepreneur's Club & GSK",
-        "pt-br": "START Global, ETH Entrepreneur's Club & GSK",
-        "fr": "START Global, ETH Entrepreneur's Club & GSK"
-      },
-      "event": {
-        "en": "START Hack League Zürich 2026 (GSK Product Case)",
-        "pt-br": "START Hack League Zürich 2026 (Caso de Produto GSK)",
-        "fr": "START Hack League Zürich 2026 (Cas Produit GSK)"
-      },
-      "eventType": {
-        "en": "36-Hour Hackathon (START Global & ETH Entrepreneur's Club)",
-        "pt-br": "Hackathon de 36 Horas (START Global & ETH Entrepreneur's Club)",
-        "fr": "Hackathon de 36 heures (START Global & ETH Entrepreneur's Club)"
-      },
-      "awardOrRole": {
-        "en": "Selected Participant (100+ Builders)",
-        "pt-br": "Participante Selecionado (100+ Participantes)",
-        "fr": "Participant sélectionné (100+ participants)"
+        "showOnWebsite": true
       }
     },
     {
@@ -1923,37 +1221,17 @@
         "2026-10"
       ],
       "metadata": {
-        "showOnWebsite": true,
+        "displayTitle": {
+          "en": "1st Place Winner at the CStudio Game Jam 2026",
+          "pt-br": "1º Lugar na CStudio Game Jam 2026",
+          "fr": "1re Place à la CStudio Game Jam 2026"
+        },
         "linkText": {
           "en": "CStudio",
           "pt-br": "CStudio",
           "fr": "CStudio"
         },
-        "displayTitle": {
-          "en": "1st Place Winner at the CStudio Game Jam 2026",
-          "pt-br": "1º Lugar na CStudio Game Jam 2026",
-          "fr": "1re Place à la CStudio Game Jam 2026"
-        }
-      },
-      "issuer": {
-        "en": "CStudio (CentraleSupélec), Ubisoft, Voodoo & Madbox",
-        "pt-br": "CStudio (CentraleSupélec), Ubisoft, Voodoo & Madbox",
-        "fr": "CStudio (CentraleSupélec), Ubisoft, Voodoo & Madbox"
-      },
-      "event": {
-        "en": "CStudio Game Jam 2026",
-        "pt-br": "CStudio Game Jam 2026",
-        "fr": "CStudio Game Jam 2026"
-      },
-      "eventType": {
-        "en": "Game Development Competition",
-        "pt-br": "Competição de Desenvolvimento de Jogos",
-        "fr": "Compétition de développement de jeux"
-      },
-      "awardOrRole": {
-        "en": "1st Place Winner",
-        "pt-br": "1º Lugar",
-        "fr": "1re place"
+        "showOnWebsite": true
       }
     },
     {
@@ -1963,37 +1241,17 @@
         "2026-06"
       ],
       "metadata": {
-        "showOnWebsite": true,
+        "displayTitle": {
+          "en": "Top 10 Finalist at the Airbus & IBM Hackathon 2026",
+          "pt-br": "Top 10 Finalista no Hackathon Airbus & IBM 2026",
+          "fr": "Top 10 Finaliste au Hackathon Airbus & IBM 2026"
+        },
         "linkText": {
           "en": "Airbus & IBM Hackathon",
           "pt-br": "Hackathon Airbus & IBM",
           "fr": "Hackathon Airbus & IBM"
         },
-        "displayTitle": {
-          "en": "Top 10 Finalist at the Airbus & IBM Hackathon 2026",
-          "pt-br": "Top 10 Finalista no Hackathon Airbus & IBM 2026",
-          "fr": "Top 10 Finaliste au Hackathon Airbus & IBM 2026"
-        }
-      },
-      "issuer": {
-        "en": "Airbus & IBM",
-        "pt-br": "Airbus & IBM",
-        "fr": "Airbus & IBM"
-      },
-      "event": {
-        "en": "Airbus & IBM Hackathon 2026",
-        "pt-br": "Hackathon Airbus & IBM 2026",
-        "fr": "Hackathon Airbus & IBM 2026"
-      },
-      "eventType": {
-        "en": "Predictive Maintenance AI Hackathon",
-        "pt-br": "Hackathon de IA em Manutenção Preditiva",
-        "fr": "Hackathon d'IA en maintenance prédictive"
-      },
-      "awardOrRole": {
-        "en": "Top 10 Finalist",
-        "pt-br": "Top 10 Finalista",
-        "fr": "Top 10 Finaliste"
+        "showOnWebsite": true
       }
     },
     {
@@ -2003,37 +1261,17 @@
         "2025-11"
       ],
       "metadata": {
-        "showOnWebsite": true,
+        "displayTitle": {
+          "en": "Participant at the 3rd Hack-Nation's Global AI Hackathon",
+          "pt-br": "Participante do 3º Hack-Nation's Global AI Hackathon",
+          "fr": "Participant au 3e Hack-Nation's Global AI Hackathon"
+        },
         "linkText": {
           "en": "Hack-Nation",
           "pt-br": "Hack-Nation",
           "fr": "Hack-Nation"
         },
-        "displayTitle": {
-          "en": "Participant at the 3rd Hack-Nation's Global AI Hackathon",
-          "pt-br": "Participante do 3º Hack-Nation's Global AI Hackathon",
-          "fr": "Participant au 3e Hack-Nation's Global AI Hackathon"
-        }
-      },
-      "issuer": {
-        "en": "Hack-Nation",
-        "pt-br": "Hack-Nation",
-        "fr": "Hack-Nation"
-      },
-      "event": {
-        "en": "Hack-Nation's Global AI Hackathon",
-        "pt-br": "Hack-Nation's Global AI Hackathon",
-        "fr": "Hack-Nation's Global AI Hackathon"
-      },
-      "eventType": {
-        "en": "Global Competition",
-        "pt-br": "Competição Global",
-        "fr": "Compétition mondiale"
-      },
-      "awardOrRole": {
-        "en": "Participant",
-        "pt-br": "Participante",
-        "fr": "Participant"
+        "showOnWebsite": true
       }
     },
     {
@@ -2043,37 +1281,17 @@
         "2025-09"
       ],
       "metadata": {
-        "showOnWebsite": true,
+        "displayTitle": {
+          "en": "BRAFITEC Excellence Scholarship Recipient (2025–2026)",
+          "pt-br": "Bolsista de Excelência BRAFITEC (2025–2026)",
+          "fr": "Lauréat de la Bourse d'excellence BRAFITEC (2025–2026)"
+        },
         "linkText": {
           "en": "CentraleSupélec",
           "pt-br": "CentraleSupélec",
           "fr": "CentraleSupélec"
         },
-        "displayTitle": {
-          "en": "BRAFITEC Excellence Scholarship Recipient (2025–2026)",
-          "pt-br": "Bolsista de Excelência BRAFITEC (2025–2026)",
-          "fr": "Lauréat de la Bourse d'excellence BRAFITEC (2025–2026)"
-        }
-      },
-      "issuer": {
-        "en": "CAPES (Brazil) & CDEFI (France)",
-        "pt-br": "CAPES (Brasil) & CDEFI (França)",
-        "fr": "CAPES (Brésil) & CDEFI (France)"
-      },
-      "event": {
-        "en": "BRAFITEC Excellence Scholarship",
-        "pt-br": "Bolsa de Excelência BRAFITEC",
-        "fr": "Bourse d'excellence BRAFITEC"
-      },
-      "eventType": {
-        "en": "Franco-Brazilian Engineering Merit Scholarship",
-        "pt-br": "Bolsa de Mérito em Engenharia Brasil-França",
-        "fr": "Bourse d'excellence d'ingénierie franco-brésilienne"
-      },
-      "awardOrRole": {
-        "en": "2nd/26 at UFRGS · Top 100 Nationwide (500+ Applicants)",
-        "pt-br": "2º/26 na UFRGS · Top 100 Nacional (500+ Candidatos)",
-        "fr": "2e/26 à l'UFRGS · Top 100 national (500+ candidats)"
+        "showOnWebsite": true
       }
     },
     {
@@ -2084,37 +1302,17 @@
         "2019-11"
       ],
       "metadata": {
-        "showOnWebsite": true,
+        "displayTitle": {
+          "en": "Bronze Medal at Concurso Canguru de Matemática Brasil",
+          "pt-br": "Medalha de bronze no Concurso Canguru de Matemática Brasil",
+          "fr": "Médaille de bronze au Concurso Canguru de Matemática Brasil"
+        },
         "linkText": {
           "en": "Concurso Canguru de Matemática Brasil",
           "pt-br": "Concurso Canguru de Matemática Brasil",
           "fr": "Concurso Canguru de Matemática Brasil"
         },
-        "displayTitle": {
-          "en": "Bronze Medal at Concurso Canguru de Matemática Brasil",
-          "pt-br": "Medalha de bronze no Concurso Canguru de Matemática Brasil",
-          "fr": "Médaille de bronze au Concurso Canguru de Matemática Brasil"
-        }
-      },
-      "issuer": {
-        "en": "Association Kangourou sans Frontieres (AKSF)",
-        "pt-br": "Association Kangourou sans Frontieres (AKSF)",
-        "fr": "Association Kangourou sans Frontieres (AKSF)"
-      },
-      "event": {
-        "en": "Concurso Canguru de Matemática Brasil",
-        "pt-br": "Concurso Canguru de Matemática Brasil",
-        "fr": "Concurso Canguru de Matemática Brasil"
-      },
-      "eventType": {
-        "en": "National Mathematics Olympiad",
-        "pt-br": "Olimpíada Nacional de Matemática",
-        "fr": "Olympiade nationale de mathématiques"
-      },
-      "awardOrRole": {
-        "en": "Bronze Medal",
-        "pt-br": "Medalha de Bronze",
-        "fr": "Médaille de bronze"
+        "showOnWebsite": true
       }
     },
     {
@@ -2125,40 +1323,23 @@
         "2016-10"
       ],
       "metadata": {
-        "showOnWebsite": true,
+        "displayTitle": {
+          "en": "Participant at Mostratec Júnior",
+          "pt-br": "Participante da Mostratec Júnior",
+          "fr": "Participant à Mostratec Júnior"
+        },
         "linkText": {
           "en": "Mostratec Júnior",
           "pt-br": "Mostratec Júnior",
           "fr": "Mostratec Júnior"
         },
-        "displayTitle": {
-          "en": "Participant at Mostratec Júnior",
-          "pt-br": "Participante da Mostratec Júnior",
-          "fr": "Participant à Mostratec Júnior"
-        }
-      },
-      "issuer": {
-        "en": "Mostratec",
-        "pt-br": "Mostratec",
-        "fr": "Mostratec"
-      },
-      "event": {
-        "en": "Mostratec Júnior",
-        "pt-br": "Mostratec Júnior",
-        "fr": "Mostratec Júnior"
-      },
-      "eventType": {
-        "en": "International Science Fair",
-        "pt-br": "Feira Internacional de Ciências",
-        "fr": "Salon international des sciences"
-      },
-      "awardOrRole": {
-        "en": "Participant",
-        "pt-br": "Participante",
-        "fr": "Participant"
+        "showOnWebsite": true
       }
     }
   ],
-  "interests": [],
-  "publicResumes": {}
+  "publicResumes": {
+    "en": "https://res.cloudinary.com/xyq78jfk/raw/upload/v1798058951/portfolio/resumes/en/generalist-online-resume_en_resume.pdf",
+    "fr": "https://res.cloudinary.com/xyq78jfk/raw/upload/v1798058954/portfolio/resumes/fr/generalist-online-resume_fr_resume.pdf",
+    "pt-br": "https://res.cloudinary.com/xyq78jfk/raw/upload/v1798058956/portfolio/resumes/pt-br/generalist-online-resume_pt-br_resume.pdf"
+  }
 }
