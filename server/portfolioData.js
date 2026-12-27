@@ -6,7 +6,6 @@ const {
 } = require('./sanitizePortfolio');
 
 const DB_NAME = 'portfolio';
-const PROFESSIONAL_NAME = 'Pedro Lubaszewski Lima';
 const PUBLIC_RESUME_TEMPLATE = 'generalist_online_resume';
 const LEGACY_PUBLIC_RESUME_ROLE = 'Generalist Online Resume';
 const OBJECT_ID_HEX_REGEX = /^[a-fA-F0-9]{24}$/;
@@ -276,12 +275,46 @@ function resolveWebsiteMaxProjects(value) {
   return DEFAULT_WEBSITE_MAX_PROJECTS;
 }
 
-async function fetchSanitizedPortfolio(options = {}) {
-  const { verifyResumeUrls = false } = options;
+/**
+ * Validates and normalizes `PROFESSIONAL_ID` (24-character hexadecimal MongoDB ObjectId).
+ * Throws a descriptive error if missing or malformed so both SSG builds and Express dev
+ * fail fast without falling back to a hardcoded name.
+ */
+function resolveProfessionalId(rawId = process.env.PROFESSIONAL_ID) {
+  if (rawId === undefined || rawId === null || (typeof rawId === 'string' && rawId.trim() === '')) {
+    const error = new Error(
+      'PROFESSIONAL_ID is not set. Provide a 24-character hexadecimal MongoDB ObjectId in .env or .env.local.'
+    );
+    error.code = 'MISSING_PROFESSIONAL_ID';
+    throw error;
+  }
 
-  const profile = await Professional.findOne({ name: PROFESSIONAL_NAME }).lean();
+  const normalized = typeof rawId === 'string' ? rawId.trim() : '';
+  if (!OBJECT_ID_HEX_REGEX.test(normalized)) {
+    const error = new Error(
+      `PROFESSIONAL_ID must be a 24-character hexadecimal string (received "${String(rawId)}").`
+    );
+    error.code = 'INVALID_PROFESSIONAL_ID';
+    throw error;
+  }
+
+  return normalized;
+}
+
+async function fetchSanitizedPortfolio(options = {}) {
+  const { verifyResumeUrls = false, professionalId = process.env.PROFESSIONAL_ID } = options;
+
+  const normalizedId = resolveProfessionalId(professionalId);
+  const profile = await Professional.findOne({
+    _id: new mongoose.Types.ObjectId(normalizedId),
+  }).lean();
+
   if (!profile) {
-    return null;
+    const error = new Error(
+      `No professional profile found for PROFESSIONAL_ID "${normalizedId}".`
+    );
+    error.code = 'PROFILE_NOT_FOUND';
+    throw error;
   }
 
   let publicResumes = await fetchPublicResumes(profile._id);
@@ -305,7 +338,6 @@ async function fetchSanitizedPortfolio(options = {}) {
 
 module.exports = {
   DB_NAME,
-  PROFESSIONAL_NAME,
   PUBLIC_RESUME_TEMPLATE,
   LEGACY_PUBLIC_RESUME_ROLE,
   DEFAULT_WEBSITE_MAX_PROJECTS,
@@ -320,5 +352,6 @@ module.exports = {
   filterReachablePublicResumes,
   fetchPublicResumes,
   resolveWebsiteMaxProjects,
+  resolveProfessionalId,
   fetchSanitizedPortfolio,
 };

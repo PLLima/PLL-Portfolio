@@ -167,7 +167,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | Suite | Scope & Invariants Protected |
 | :--- | :--- |
 | `tests/server/sanitizePortfolio.test.ts` | Pure deep-cloning, `contact.phone` removal, `showOnWebsite === true` filtering across all 6 website arrays, active `focusAreas` filtering, HTTPS-only `publicResumes` validation |
-| `tests/server/portfolioData.test.ts` | Language normalization, `generalist_online_resume` & legacy `targetRole` matching, `ObjectId`/string candidate queries, newest resume tie-breaking, HTTP reachability filtering (drops 401/403/404/410, fails open on 5xx/timeouts), project `priorityScore` sorting, `websiteMaxProjects` validation & slicing (1–50, default 6), and `fetch-db.js` snapshot generation |
+| `tests/server/portfolioData.test.ts` | `PROFESSIONAL_ID` validation and `_id` lookup errors, language normalization, `generalist_online_resume` & legacy `targetRole` matching, `ObjectId`/string candidate queries, newest resume tie-breaking, HTTP reachability filtering (drops 401/403/404/410, fails open on 5xx/timeouts), project `priorityScore` sorting, `websiteMaxProjects` validation & slicing (1–50, default 6), and `fetch-db.js` snapshot generation |
 | `tests/server/collectionBoundary.test.ts` | Static AST and runtime Mongoose checks ensuring server code reads only `professionals` and `resumes` and never accesses private collections (`applications`, `jobPostings`, `coverLetters`, `companies`, or arbitrary collections) |
 | `tests/server/publicPayloadIntegrity.test.ts` | Guards committed `public/data/portfolio.json` (privacy, sorting, and `websiteMaxProjects` cap), `public/robots.txt`, `public/site.webmanifest` icons, and `index.html` JSON-LD against privacy leaks or broken assets |
 | `tests/server/generateBadges.test.ts` | Verifies Shields.io `tests.json` / `coverage.json` payload schemas, pass/fail formatting, and coverage color thresholds |
@@ -201,7 +201,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 <details>
 <summary><strong>Deep Dive: Sanitization & Resume Resolution Pipeline</strong></summary>
 
-1. `server/portfolioData.js` queries MongoDB (`portfolio` database) for the `professionals` record and matching `resumes` documents where `metadata.templateUsed === "generalist_online_resume"` or legacy `metadata.targetRole === "Generalist Online Resume"`.
+1. `server/portfolioData.js` validates `PROFESSIONAL_ID` (24-character hex MongoDB `ObjectId`, no fallback to profile name), queries `professionals` by `_id`, and queries matching `resumes` documents where `metadata.templateUsed === "generalist_online_resume"` or legacy `metadata.targetRole === "Generalist Online Resume"`.
 2. It selects the newest valid `https://` `finalOutput.pdfUrl` per normalized language (`en`, `fr`, `pt-br`), tie-breaking by `_id` timestamp when `generatedAt` matches.
 3. During SSG builds (`server/fetch-db.js`), `filterReachablePublicResumes` sends HTTP `HEAD` checks and omits unreachable `401`/`403`/`404`/`410` URLs so the frontend falls back safely to `.env` (failing open on transient 5xx/timeouts).
 4. `sanitizePublicPortfolio(doc, publicResumes)` in `server/sanitizePortfolio.js` deep-clones the document, deletes `contact.phone`, filters `experiences`, `education`, `projects`, `volunteering`, `achievements`, and `interests` to `metadata.showOnWebsite === true`, filters `focusAreas` to `metadata.isActive !== false`, and preserves only validated `publicResumes`.
@@ -224,8 +224,8 @@ Shared ecosystem documentation lives as symlinks in `docs/` so the portfolio, da
 
 | File | Tracked in Git? | Purpose |
 | :--- | :---: | :--- |
-| `.env` | Yes | Public Cloudinary URLs (`VITE_PROFILE_PHOTO_URL`, `VITE_OG_IMAGE_URL`) and fallback resume URLs (`VITE_RESUME_EN_URL`, `VITE_RESUME_FR_URL`, `VITE_RESUME_PT_BR_URL`) used whenever MongoDB `publicResumes` omits a language or fails to load |
-| `.env.local` | No (gitignored) | Private MongoDB credentials (`MONGODB_URI`, `MONGODB_USERNAME`, `MONGODB_PASSWORD`) for local development and manual `fetch-db` runs |
+| `.env` | Yes | Public Cloudinary URLs (`VITE_PROFILE_PHOTO_URL`, `VITE_OG_IMAGE_URL`), fallback resume URLs (`VITE_RESUME_EN_URL`, `VITE_RESUME_FR_URL`, `VITE_RESUME_PT_BR_URL`) used whenever MongoDB `publicResumes` omits a language or fails to load, and server-only `PROFESSIONAL_ID` (24-character hex `professionals._id`, no `VITE_` prefix) |
+| `.env.local` | No (gitignored) | Private MongoDB credentials (`MONGODB_URI`, `MONGODB_USERNAME`, `MONGODB_PASSWORD`) for local development and manual `fetch-db` runs, plus an optional `PROFESSIONAL_ID` override when targeting another database |
 
 ### GitHub Pages, API-Triggered Rebuilds & Cloudflare
 - **Secret configuration:** Configure the `MONGODB_URI` repository secret in GitHub so `.github/workflows/deploy.yml` can fetch and compile `public/data/portfolio.json` during builds.

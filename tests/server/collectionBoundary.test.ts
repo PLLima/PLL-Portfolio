@@ -311,7 +311,8 @@ describe('Server MongoDB collection boundary guard', () => {
   });
 
   it('reads only Professional and Resume when executing fetchSanitizedPortfolio', async () => {
-    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+    const inventedId = '112233445566778899aabbcc';
+    const profileId = new mongoose.Types.ObjectId(inventedId);
     const modelSpy = vi.spyOn(mongoose, 'model');
     const collectionSpy = vi.spyOn(mongoose.connection, 'collection');
 
@@ -327,7 +328,7 @@ describe('Server MongoDB collection boundary guard', () => {
       lean: vi.fn().mockResolvedValue([]),
     });
 
-    const result = await fetchSanitizedPortfolio();
+    const result = await fetchSanitizedPortfolio({ professionalId: inventedId });
 
     expect(result).not.toBeNull();
     expect(professionalFindSpy).toHaveBeenCalledTimes(1);

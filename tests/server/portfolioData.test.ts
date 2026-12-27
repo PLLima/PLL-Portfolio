@@ -3,10 +3,11 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { createRequire } from 'module';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const require = createRequire(import.meta.url);
 const mongoose = require('../../server/node_modules/mongoose');
+const portfolioDataModule = require('../../server/portfolioData.js');
 const {
   DEFAULT_WEBSITE_MAX_PROJECTS,
   Professional,
@@ -18,9 +19,20 @@ const {
   filterReachablePublicResumes,
   fetchPublicResumes,
   resolveWebsiteMaxProjects,
+  resolveProfessionalId,
   fetchSanitizedPortfolio,
-} = require('../../server/portfolioData.js');
+} = portfolioDataModule;
 const { fetchAndSaveData } = require('../../server/fetch-db.js');
+
+const INVENTED_PROFESSIONAL_ID = '112233445566778899aabbcc';
+
+beforeEach(() => {
+  vi.stubEnv('PROFESSIONAL_ID', INVENTED_PROFESSIONAL_ID);
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe('normalizeResumeLanguage (server)', () => {
   it('normalizes supported regional and case variants', () => {
@@ -63,7 +75,7 @@ describe('isGeneralistOnlineResume', () => {
 
 describe('buildProfessionalIdCandidates', () => {
   it('returns string and ObjectId variants for valid 24-hex strings', () => {
-    const upperHex = '6A997DEE4142BCBD49A90BC4';
+    const upperHex = INVENTED_PROFESSIONAL_ID.toUpperCase();
     const candidates = buildProfessionalIdCandidates(upperHex);
 
     expect(candidates).toContain(upperHex);
@@ -72,10 +84,10 @@ describe('buildProfessionalIdCandidates', () => {
   });
 
   it('returns string and ObjectId for an existing ObjectId instance', () => {
-    const objectId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+    const objectId = new mongoose.Types.ObjectId(INVENTED_PROFESSIONAL_ID);
     const candidates = buildProfessionalIdCandidates(objectId);
 
-    expect(candidates).toEqual(['6a997dee4142bcbd49a90bc4', objectId]);
+    expect(candidates).toEqual([INVENTED_PROFESSIONAL_ID, objectId]);
   });
 
   it('handles non-ObjectId strings and nullish inputs safely', () => {
@@ -197,19 +209,93 @@ describe('filterReachablePublicResumes', () => {
   });
 });
 
+describe('resolveProfessionalId', () => {
+  it('accepts a valid 24-character hexadecimal ID, trims surrounding whitespace, and drops PROFESSIONAL_NAME', () => {
+    expect(portfolioDataModule).not.toHaveProperty('PROFESSIONAL_NAME');
+    expect(resolveProfessionalId(INVENTED_PROFESSIONAL_ID)).toBe(INVENTED_PROFESSIONAL_ID);
+    expect(resolveProfessionalId(`  ${INVENTED_PROFESSIONAL_ID.toUpperCase()}  `)).toBe(
+      INVENTED_PROFESSIONAL_ID.toUpperCase()
+    );
+    expect(resolveProfessionalId()).toBe(INVENTED_PROFESSIONAL_ID);
+  });
+
+  it.each([undefined, null, '', '   '])(
+    'throws a clear MISSING_PROFESSIONAL_ID error when missing (%p)',
+    (missingValue) => {
+      vi.stubEnv('PROFESSIONAL_ID', '');
+      try {
+        resolveProfessionalId(missingValue as unknown as string);
+        expect.unreachable('Expected resolveProfessionalId to throw');
+      } catch (error) {
+        const err = error as Error & { code?: string };
+        expect(err.code).toBe('MISSING_PROFESSIONAL_ID');
+        expect(err.message).toMatch(/PROFESSIONAL_ID is not set/i);
+      }
+    }
+  );
+
+  it.each([
+    'short',
+    '112233445566778899aabbccdd',
+    'zzzzzzzzzzzzzzzzzzzzzzzz',
+    'Pedro Lubaszewski Lima',
+    123456,
+  ])(
+    'throws a clear INVALID_PROFESSIONAL_ID error when not 24 hex characters (%p)',
+    (invalidValue) => {
+      try {
+        resolveProfessionalId(invalidValue as unknown as string);
+        expect.unreachable('Expected resolveProfessionalId to throw');
+      } catch (error) {
+        const err = error as Error & { code?: string };
+        expect(err.code).toBe('INVALID_PROFESSIONAL_ID');
+        expect(err.message).toMatch(/24-character hexadecimal/i);
+      }
+    }
+  );
+});
+
 describe('fetchPublicResumes & fetchSanitizedPortfolio', () => {
-  it('returns null when no professional profile exists', async () => {
-    vi.spyOn(Professional, 'findOne').mockReturnValue({
+  it('throws MISSING_PROFESSIONAL_ID without querying MongoDB when PROFESSIONAL_ID is unset', async () => {
+    vi.stubEnv('PROFESSIONAL_ID', '');
+    const findOneSpy = vi.spyOn(Professional, 'findOne');
+
+    await expect(fetchSanitizedPortfolio()).rejects.toMatchObject({
+      code: 'MISSING_PROFESSIONAL_ID',
+      message: expect.stringMatching(/PROFESSIONAL_ID is not set/i),
+    });
+    expect(findOneSpy).not.toHaveBeenCalled();
+  });
+
+  it('throws INVALID_PROFESSIONAL_ID without querying MongoDB when PROFESSIONAL_ID is not 24 hex chars', async () => {
+    vi.stubEnv('PROFESSIONAL_ID', 'not-a-valid-object-id');
+    const findOneSpy = vi.spyOn(Professional, 'findOne');
+
+    await expect(fetchSanitizedPortfolio()).rejects.toMatchObject({
+      code: 'INVALID_PROFESSIONAL_ID',
+      message: expect.stringMatching(/24-character hexadecimal/i),
+    });
+    expect(findOneSpy).not.toHaveBeenCalled();
+  });
+
+  it('throws PROFILE_NOT_FOUND when no professional profile matches PROFESSIONAL_ID', async () => {
+    const findOneSpy = vi.spyOn(Professional, 'findOne').mockReturnValue({
       lean: vi.fn().mockResolvedValue(null),
     });
 
-    expect(await fetchSanitizedPortfolio()).toBeNull();
+    await expect(fetchSanitizedPortfolio()).rejects.toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+      message: expect.stringContaining(INVENTED_PROFESSIONAL_ID),
+    });
+    expect(findOneSpy).toHaveBeenCalledWith({
+      _id: new mongoose.Types.ObjectId(INVENTED_PROFESSIONAL_ID),
+    });
   });
 
-  it('sanitizes profile, attaches verified publicResumes, and sorts projects by descending priorityScore', async () => {
-    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+  it('looks up by _id, sanitizes profile, attaches verified publicResumes, and sorts projects by descending priorityScore', async () => {
+    const profileId = new mongoose.Types.ObjectId(INVENTED_PROFESSIONAL_ID);
 
-    vi.spyOn(Professional, 'findOne').mockReturnValue({
+    const findOneSpy = vi.spyOn(Professional, 'findOne').mockReturnValue({
       lean: vi.fn().mockResolvedValue({
         _id: profileId,
         name: 'Pedro Lubaszewski Lima',
@@ -261,6 +347,7 @@ describe('fetchPublicResumes & fetchSanitizedPortfolio', () => {
 
     const result = await fetchSanitizedPortfolio({ verifyResumeUrls: true });
 
+    expect(findOneSpy).toHaveBeenCalledWith({ _id: profileId });
     expect(result).not.toBeNull();
     expect(result.contact).not.toHaveProperty('phone');
     expect(result.focusAreas.map((area: { _id: string }) => area._id)).toEqual(['fa-active']);
@@ -322,7 +409,7 @@ describe('resolveWebsiteMaxProjects & project limit in fetchSanitizedPortfolio',
   });
 
   it('uses default limit of 6 when websiteMaxProjects is missing and keeps highest-scoring visible projects', async () => {
-    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+    const profileId = new mongoose.Types.ObjectId(INVENTED_PROFESSIONAL_ID);
     mockProfileAndEmptyResumes({
       _id: profileId,
       name: 'Pedro Lubaszewski Lima',
@@ -346,7 +433,7 @@ describe('resolveWebsiteMaxProjects & project limit in fetchSanitizedPortfolio',
   it.each([0, 51, 2.5, '4', 'not-a-number'])(
     'falls back to 6 when websiteMaxProjects is invalid (%p)',
     async (invalidLimit) => {
-      const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+      const profileId = new mongoose.Types.ObjectId(INVENTED_PROFESSIONAL_ID);
       mockProfileAndEmptyResumes({
         _id: profileId,
         name: 'Pedro Lubaszewski Lima',
@@ -365,7 +452,7 @@ describe('resolveWebsiteMaxProjects & project limit in fetchSanitizedPortfolio',
   );
 
   it('keeps all visible projects sorted descending when fewer projects exist than websiteMaxProjects', async () => {
-    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+    const profileId = new mongoose.Types.ObjectId(INVENTED_PROFESSIONAL_ID);
     mockProfileAndEmptyResumes({
       _id: profileId,
       name: 'Pedro Lubaszewski Lima',
@@ -384,7 +471,7 @@ describe('resolveWebsiteMaxProjects & project limit in fetchSanitizedPortfolio',
   });
 
   it('caps projects to websiteMaxProjects when more exist, keeps highest scores, and leaves other sections unlimited', async () => {
-    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+    const profileId = new mongoose.Types.ObjectId(INVENTED_PROFESSIONAL_ID);
     const updateOneSpy = vi.spyOn(Professional, 'updateOne');
     const findOneAndUpdateSpy = vi.spyOn(Professional, 'findOneAndUpdate');
 
@@ -421,7 +508,7 @@ describe('resolveWebsiteMaxProjects & project limit in fetchSanitizedPortfolio',
   });
 
   it('respects boundary values 1 and 50 for websiteMaxProjects', async () => {
-    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+    const profileId = new mongoose.Types.ObjectId(INVENTED_PROFESSIONAL_ID);
 
     mockProfileAndEmptyResumes({
       _id: profileId,
@@ -450,7 +537,7 @@ describe('resolveWebsiteMaxProjects & project limit in fetchSanitizedPortfolio',
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
     const connectSpy = vi.spyOn(mongoose, 'connect').mockResolvedValue(mongoose);
     const disconnectSpy = vi.spyOn(mongoose, 'disconnect').mockResolvedValue(undefined);
-    const profileId = new mongoose.Types.ObjectId('6a997dee4142bcbd49a90bc4');
+    const profileId = new mongoose.Types.ObjectId(INVENTED_PROFESSIONAL_ID);
 
     mockProfileAndEmptyResumes({
       _id: profileId,
@@ -486,5 +573,36 @@ describe('resolveWebsiteMaxProjects & project limit in fetchSanitizedPortfolio',
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  it('rejects cleanly in server/fetch-db.js when PROFESSIONAL_ID is missing, invalid, or unmatched', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const connectSpy = vi.spyOn(mongoose, 'connect').mockResolvedValue(mongoose);
+    const disconnectSpy = vi.spyOn(mongoose, 'disconnect').mockResolvedValue(undefined);
+
+    vi.stubEnv('PROFESSIONAL_ID', '');
+    await expect(
+      fetchAndSaveData({ mongoUri: 'mongodb://mock-readonly' })
+    ).rejects.toMatchObject({ code: 'MISSING_PROFESSIONAL_ID' });
+    expect(connectSpy).not.toHaveBeenCalled();
+
+    vi.stubEnv('PROFESSIONAL_ID', 'invalid-id');
+    await expect(
+      fetchAndSaveData({ mongoUri: 'mongodb://mock-readonly' })
+    ).rejects.toMatchObject({ code: 'INVALID_PROFESSIONAL_ID' });
+    expect(connectSpy).not.toHaveBeenCalled();
+
+    vi.stubEnv('PROFESSIONAL_ID', INVENTED_PROFESSIONAL_ID);
+    vi.spyOn(Professional, 'findOne').mockReturnValue({
+      lean: vi.fn().mockResolvedValue(null),
+    });
+    await expect(
+      fetchAndSaveData({ mongoUri: 'mongodb://mock-readonly' })
+    ).rejects.toMatchObject({ code: 'PROFILE_NOT_FOUND' });
+    expect(connectSpy).toHaveBeenCalledTimes(1);
+    expect(disconnectSpy).toHaveBeenCalledTimes(1);
+    expect(errorSpy).toHaveBeenCalled();
+    expect(logSpy).toHaveBeenCalled();
   });
 });

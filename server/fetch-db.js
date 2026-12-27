@@ -1,7 +1,11 @@
 const path = require('path');
 const mongoose = require('mongoose');
 const fs = require('fs');
-const { DB_NAME, fetchSanitizedPortfolio } = require('./portfolioData');
+const {
+  DB_NAME,
+  resolveProfessionalId,
+  fetchSanitizedPortfolio,
+} = require('./portfolioData');
 
 const DEFAULT_OUTPUT_PATH = path.join(__dirname, '..', 'public', 'data', 'portfolio.json');
 
@@ -9,6 +13,7 @@ async function fetchAndSaveData(options = {}) {
   const {
     outputPath = DEFAULT_OUTPUT_PATH,
     mongoUri = process.env.MONGODB_URI,
+    professionalId = process.env.PROFESSIONAL_ID,
     exitOnError = false,
   } = options;
 
@@ -21,17 +26,27 @@ async function fetchAndSaveData(options = {}) {
     throw new Error(message);
   }
 
+  let resolvedProfessionalId;
+  try {
+    resolvedProfessionalId = resolveProfessionalId(professionalId);
+  } catch (error) {
+    console.error(`ERROR: ${error.message}`);
+    if (exitOnError) {
+      process.exit(1);
+    }
+    throw error;
+  }
+
   try {
     console.log(`Connecting to MongoDB (${DB_NAME})...`);
     await mongoose.connect(mongoUri, { dbName: DB_NAME });
     console.log(`Connected to MongoDB (${DB_NAME}).`);
 
     console.log('Fetching professional profile and active public resumes...');
-    const sanitizedProfile = await fetchSanitizedPortfolio({ verifyResumeUrls: true });
-
-    if (!sanitizedProfile) {
-      throw new Error('Professional profile not found.');
-    }
+    const sanitizedProfile = await fetchSanitizedPortfolio({
+      verifyResumeUrls: true,
+      professionalId: resolvedProfessionalId,
+    });
 
     const publicDir = path.dirname(outputPath);
     if (!fs.existsSync(publicDir)) {
