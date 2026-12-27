@@ -59,8 +59,8 @@ export function ExperienceSection() {
                     <div className="group card-elevated p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:border-primary/20">
                       <div className="flex items-start justify-between gap-4 mb-3">
                         <div className="flex items-center gap-2">
-                          <Briefcase size={16} className="text-primary" aria-hidden="true" />
-                          <time className="text-sm font-medium text-primary">
+                          <Briefcase size={16} className="text-primary-text" aria-hidden="true" />
+                          <time className="text-sm font-medium text-primary-text">
                             {formatDateRange({ 
                               startDate: exp.timeline.startDate, 
                               endDate: exp.timeline.endDate, 
@@ -74,7 +74,7 @@ export function ExperienceSection() {
                         </div>
                       </div>
 
-                      <h3 className="font-display text-lg font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
+                      <h3 className="font-display text-lg font-semibold text-foreground mb-1 group-hover:text-primary-text transition-colors">
                         {exp.title[currentLang]}
                       </h3>
                       {exp.companyUrl ? (
@@ -82,7 +82,7 @@ export function ExperienceSection() {
                           href={exp.companyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-muted-foreground font-medium mb-4 hover:text-primary transition-colors inline-flex items-center gap-1"
+                          className="text-muted-foreground font-medium mb-4 hover:text-primary-text transition-colors inline-flex items-center gap-1"
                         >
                           {exp.company[currentLang]}
                           <ExternalLink size={14} aria-hidden="true" />

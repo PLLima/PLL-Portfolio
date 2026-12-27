@@ -52,7 +52,7 @@ export function SkillsSection() {
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors" aria-hidden="true">
                   <Wrench size={20} className="text-primary group-hover:text-primary-foreground transition-colors" />
                 </div>
-                <h3 className="font-display text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+                <h3 className="font-display text-xl font-semibold text-foreground group-hover:text-primary-text transition-colors">
                   {t('skills.technical')}
                 </h3>
               </div>
@@ -76,7 +76,7 @@ export function SkillsSection() {
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors" aria-hidden="true">
                   <Users size={20} className="text-primary group-hover:text-primary-foreground transition-colors" />
                 </div>
-                <h3 className="font-display text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+                <h3 className="font-display text-xl font-semibold text-foreground group-hover:text-primary-text transition-colors">
                   {t('skills.soft')}
                 </h3>
               </div>
@@ -97,7 +97,7 @@ export function SkillsSection() {
         {/* Achievements */}
         <AnimatedSection delay={0.3} className="mt-12 max-w-4xl mx-auto">
           <article className="group card-elevated p-6 sm:p-8 border-l-4 border-l-primary transition-all duration-300 hover:shadow-lg hover:border-l-primary/80">
-            <h3 className="font-display text-xl font-semibold text-foreground mb-4 group-hover:text-primary transition-colors">
+            <h3 className="font-display text-xl font-semibold text-foreground mb-4 group-hover:text-primary-text transition-colors">
               {t('skills.achievements')}
             </h3>
             <ul className="space-y-3" role="list">
@@ -118,7 +118,7 @@ export function SkillsSection() {
                             href={achievement.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-primary hover:underline inline-flex items-center gap-1"
+                            className="text-primary-text hover:underline inline-flex items-center gap-1"
                           >
                             {linkText}
                             <ExternalLink size={12} className="inline" aria-hidden="true" />
@@ -133,7 +133,7 @@ export function SkillsSection() {
                             href={achievement.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-primary hover:underline inline-flex items-center gap-1"
+                            className="text-primary-text hover:underline inline-flex items-center gap-1"
                           >
                             {linkText}
                             <ExternalLink size={12} className="inline" aria-hidden="true" />

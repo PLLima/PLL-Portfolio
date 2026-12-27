@@ -28,6 +28,7 @@ export default {
           DEFAULT: "hsl(var(--primary) / <alpha-value>)",
           foreground: "hsl(var(--primary-foreground) / <alpha-value>)",
           glow: "hsl(var(--primary-glow) / <alpha-value>)",
+          text: "hsl(var(--primary-text) / <alpha-value>)",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary) / <alpha-value>)",

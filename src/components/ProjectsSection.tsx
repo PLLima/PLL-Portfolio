@@ -55,7 +55,7 @@ export function ProjectsSection() {
                           </div>
                         </div>
 
-                        <h3 className="font-display text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                        <h3 className="font-display text-xl font-semibold text-foreground mb-2 group-hover:text-primary-text transition-colors">
                           {project.url ? (
                             <a
                               href={project.url}
@@ -96,7 +96,7 @@ export function ProjectsSection() {
                                 key={skill._id}
                                 className={`px-2 py-1 text-xs font-medium rounded-md transition-colors duration-300 ${
                                   skill.category === 'hard_skill'
-                                    ? 'bg-muted text-muted-foreground group-hover:bg-primary/15 group-hover:text-primary'
+                                    ? 'bg-muted text-muted-foreground group-hover:bg-primary/15 group-hover:text-primary-text'
                                     : 'bg-muted/40 text-muted-foreground/60 group-hover:bg-muted group-hover:text-muted-foreground'
                                 }`}
                               >

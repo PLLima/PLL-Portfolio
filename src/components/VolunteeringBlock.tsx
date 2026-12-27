@@ -47,7 +47,7 @@ export function VolunteeringBlock({ entries = [] }: VolunteeringBlockProps) {
                 <article className="group h-full card-elevated p-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:border-primary/20">
                   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-2 text-xs">
                     {dates && (
-                      <div className="flex items-center gap-1.5 font-medium text-primary dark:text-accent-foreground">
+                      <div className="flex items-center gap-1.5 font-medium text-primary-text">
                         <HeartHandshake size={14} className="flex-shrink-0" aria-hidden="true" />
                         <span>{dates}</span>
                       </div>
@@ -63,7 +63,7 @@ export function VolunteeringBlock({ entries = [] }: VolunteeringBlockProps) {
                   {role && (
                     <h4
                       lang={role.lang}
-                      className="font-display text-base font-semibold text-foreground mb-1 group-hover:text-primary dark:group-hover:text-accent-foreground transition-colors"
+                      className="font-display text-base font-semibold text-foreground mb-1 group-hover:text-primary-text transition-colors"
                     >
                       {role.text}
                     </h4>
@@ -75,7 +75,7 @@ export function VolunteeringBlock({ entries = [] }: VolunteeringBlockProps) {
                           href={entry.organizationUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-primary dark:hover:text-accent-foreground transition-colors"
+                          className="hover:text-primary-text transition-colors"
                         >
                           <span lang={organization.lang}>{organization.text}</span>
                           <ExternalLink size={12} className="inline-block ml-1 align-middle shrink-0" aria-hidden="true" />

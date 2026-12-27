@@ -31,7 +31,7 @@ const Index = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background text-foreground text-center p-4">
         <div>
-          <h1 className="text-3xl font-display font-bold mb-4 text-primary">Error Loading Portfolio</h1>
+          <h1 className="text-3xl font-display font-bold mb-4 text-primary-text">Error Loading Portfolio</h1>
           <p className="text-muted-foreground max-w-md mx-auto">
             {error.message || 'There was an issue connecting to the database. Please try again later.'}
           </p>

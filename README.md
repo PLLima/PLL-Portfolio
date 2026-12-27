@@ -57,7 +57,7 @@ flowchart LR
 - Inline SVG country flags (`CountryFlag.tsx`) instead of Unicode flag emojis so flags render consistently on Windows Chromium browsers (where Segoe UI Emoji omits regional flag glyphs), Linux, macOS, mobile, and TVs.
 
 ### Dual Theme, Live OS Sync & Brand Identity
-- **Accent color:** Mexican Red (`#A52834`).
+- **Accent color:** Mexican Red (`#A52834`). Red text and links use `text-primary-text`, which is lighter in the dark theme to reach a contrast of 4.5:1; `text-primary` is only for icons and decoration.
 - **Typography:** *Playfair Display* for headings and *Source Sans 3* for body copy.
 - **Live OS tracking:** `useTheme.ts` subscribes to `prefers-color-scheme` (`change`, `focus`, `visibilitychange`, with `matchMedia` / `addListener` guards for legacy browsers and Smart TVs) and coordinates across tabs via `storage` events under `pll-theme-override`. Switching manually back to the OS theme clears the override so live tracking resumes automatically.
 - **Zero-flash & browser chrome sync:** An inline pre-paint script in `index.html` prevents FOUC, while `<meta name="color-scheme">` and live `<meta name="theme-color">` (`#fafafa` light / `#101318` dark) keep browser chrome matched to the active theme.
@@ -177,6 +177,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `tests/frontend/date.test.ts` | Localized date ranges (`Present` / `Aujourd'hui` / `Atualmente`), newest-first timeline order, achievement year deduplication, education completion/expected labels |
 | `tests/frontend/formatText.test.tsx` | Pseudo-markdown emphasis (`*bold*`, `**italic**`) rendering and Typewriter token splitting with zero leaked asterisks |
 | `tests/frontend/themeAndFavicon.test.ts` | Live OS `prefers-color-scheme` sync, `pll-theme-override` persistence/clearing, legacy `theme` cleanup, cross-tab `storage` sync, SVG data-URI favicon injection while preserving ICO/PNG fallbacks |
+| `tests/frontend/textContrast.test.ts` | Contrast of at least 4.5:1 for red text on every surface it stands on in both themes, the unchanged brand red in the light theme, and no text left with `text-primary` |
 | `tests/frontend/hooksAndComponents.test.tsx` | `usePortfolioData` `pt-br` key mirroring, `useColumns` breakpoints, `useDocumentLang`, `useKeyboardNavigation` (`Alt+1..6`, `Home`, `End`, `Ctrl+P` PDF print iframe, refresh retry, alert on failure, input guards), `HeroSection` resume download & failure alert, `ResumeDownloadAlert`, `CountryFlag` SVG mapping, `cn` utility |
 | `tests/frontend/volunteeringBlock.test.tsx` | `VolunteeringBlock` with no, one, and several entries, newest-first order, ongoing entries, safe external links, optional and untranslated texts, titles in EN/FR/PT-BR, and heading levels inside `ExperienceSection` |
 | `tests/frontend/i18nLocales.test.ts` | Strict key parity across `en`, `fr`, and `pt`, non-empty strings, placeholder consistency (`{centralesupelec}`, `{ufrgs}`), and French non-breaking space typography before `:` |

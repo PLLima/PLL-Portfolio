@@ -24,6 +24,8 @@
     --primary: 354 62% 40%;
     --primary-foreground: 0 0% 100%;
     --primary-glow: 354 62% 50%;
+    /* The primary red as text and links: same as --primary here, lighter in the dark theme (4.5:1). */
+    --primary-text: 354 62% 40%;
 
     --secondary: 220 14% 96%;
     --secondary-foreground: 220 15% 20%;
@@ -78,6 +80,7 @@
     --primary: 354 62% 50%;
     --primary-foreground: 0 0% 100%;
     --primary-glow: 354 62% 60%;
+    --primary-text: 354 62% 70%;
 
     --secondary: 220 16% 18%;
     --secondary-foreground: 220 14% 90%;

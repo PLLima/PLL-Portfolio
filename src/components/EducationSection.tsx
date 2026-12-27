@@ -51,7 +51,7 @@ export function EducationSection() {
                 <Globe size={24} className="text-primary group-hover:text-primary-foreground transition-colors" />
               </div>
               <div>
-                <h3 className="font-display text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                <h3 className="font-display text-xl font-semibold text-foreground mb-2 group-hover:text-primary-text transition-colors">
                   {t('education.doubleDegree')}
                 </h3>
                 <p className="text-muted-foreground">
@@ -65,7 +65,7 @@ export function EducationSection() {
                             href="https://www.centralesupelec.fr/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-primary hover:underline inline-flex items-center gap-1"
+                            className="text-primary-text hover:underline inline-flex items-center gap-1"
                           >
                             CentraleSupélec
                             <ExternalLink size={12} aria-hidden="true" />
@@ -79,7 +79,7 @@ export function EducationSection() {
                             href="https://www.ufrgs.br/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-primary hover:underline inline-flex items-center gap-1"
+                            className="text-primary-text hover:underline inline-flex items-center gap-1"
                           >
                             UFRGS
                             <ExternalLink size={12} aria-hidden="true" />
@@ -115,7 +115,7 @@ export function EducationSection() {
                     />
                   </div>
 
-                  <h3 className="font-display text-lg font-semibold text-foreground mb-1 line-clamp-2 group-hover:text-primary transition-colors">
+                  <h3 className="font-display text-lg font-semibold text-foreground mb-1 line-clamp-2 group-hover:text-primary-text transition-colors">
                     {edu.degree[currentLang]}
                   </h3>
                   {edu.institutionUrl ? (
@@ -123,7 +123,7 @@ export function EducationSection() {
                       href={edu.institutionUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors inline"
+                      className="text-sm text-muted-foreground hover:text-primary-text transition-colors inline"
                     >
                       {edu.institution[currentLang]}
                       <ExternalLink size={12} className="inline-block ml-1 align-middle shrink-0" aria-hidden="true" />
@@ -134,7 +134,7 @@ export function EducationSection() {
                       {edu.institution[currentLang]}
                     </p>
                   )}
-                  <time className="text-xs text-primary font-medium mt-3 block">
+                  <time className="text-xs text-primary-text font-medium mt-3 block">
                     {(() => {
                       const isOngoing = edu.metadata.ongoing || false;
                       

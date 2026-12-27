@@ -47,7 +47,7 @@ export function AboutSection() {
               
               {/* Languages */}
               <div className="mt-8 pt-6 border-t border-border group-hover:border-primary/30 transition-colors">
-                <h3 className="font-display text-lg font-semibold text-foreground mb-4 group-hover:text-primary transition-colors">
+                <h3 className="font-display text-lg font-semibold text-foreground mb-4 group-hover:text-primary-text transition-colors">
                   {t('about.languages')}
                 </h3>
                 <ul className="flex flex-wrap gap-3" role="list">
@@ -76,7 +76,7 @@ export function AboutSection() {
                   >
                     <DynamicIcon name={area.icon} size={24} className="text-accent-foreground group-hover:text-primary-foreground" />
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  <h3 className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary-text transition-colors">
                     {area.title[currentLang]}
                   </h3>
                   <p className="text-sm text-muted-foreground">

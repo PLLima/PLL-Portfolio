@@ -101,7 +101,7 @@ export function Header() {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-display text-xl md:text-2xl font-semibold text-foreground hover:text-primary transition-colors rounded-md"
+            className="font-display text-xl md:text-2xl font-semibold text-foreground hover:text-primary-text transition-colors rounded-md"
             aria-label="Pedro Lubaszewski Lima - Home"
           >
             PLL<span className="text-primary" aria-hidden="true">.</span>
@@ -117,7 +117,7 @@ export function Header() {
                 className={cn(
                   'link-underline text-sm font-medium transition-colors rounded-sm whitespace-nowrap',
                   activeSection === item.href.replace('#', '')
-                    ? 'text-primary'
+                    ? 'text-primary-text'
                     : 'text-muted-foreground hover:text-foreground'
                 )}
                 aria-current={activeSection === item.href.replace('#', '') ? 'true' : undefined}
@@ -161,7 +161,7 @@ export function Header() {
                     className={cn(
                       'block px-4 py-3 text-sm font-medium rounded-lg transition-colors',
                       activeSection === item.href.replace('#', '')
-                        ? 'text-primary bg-accent'
+                        ? 'text-primary-text bg-accent'
                         : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
                     )}
                     aria-current={activeSection === item.href.replace('#', '') ? 'true' : undefined}
