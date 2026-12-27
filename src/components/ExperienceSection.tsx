@@ -1,6 +1,7 @@
 import { Briefcase, MapPin, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { AnimatedSection, AnimatedItem } from '@/components/AnimatedSection';
+import { AnimatedSection } from '@/components/AnimatedSection';
+import { TimelineItem } from '@/components/TimelineItem';
 import { VolunteeringBlock } from '@/components/VolunteeringBlock';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
@@ -38,82 +39,66 @@ export function ExperienceSection() {
         </AnimatedSection>
 
         <div className="max-w-3xl mx-auto">
-          {/* Timeline */}
-          <div className="relative" role="list" aria-label={t('accessibility.experienceTimeline')}>
+          {/* Timeline: one line behind the experiences and the volunteering at its end */}
+          <div className="relative">
             {/* Timeline line - decorative */}
             <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-1/2" aria-hidden="true" />
 
-            {jobs.map((exp, index) => (
-              <AnimatedItem key={exp._id} className="mb-12 last:mb-0" delay={0.1 + index * 0.1}>
-                <article
-                  className={`relative flex flex-col md:flex-row gap-4 md:gap-8 ${
-                    index % 2 === 0 ? 'md:flex-row-reverse' : ''
-                  }`}
-                  role="listitem"
-                >
-                  {/* Timeline dot - decorative */}
-                  <div className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background -translate-x-1/2 mt-2" aria-hidden="true" />
-
-                  {/* Content */}
-                  <div className={`flex-1 ml-8 md:ml-0 ${index % 2 === 0 ? 'md:pl-12' : 'md:pr-12'}`}>
-                    <div className="group card-elevated p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:border-primary/20">
-                      <div className="flex items-start justify-between gap-4 mb-3">
-                        <div className="flex items-center gap-2">
-                          <Briefcase size={16} className="text-primary-text" aria-hidden="true" />
-                          <time className="text-sm font-medium text-primary-text">
-                            {formatDateRange({ 
-                              startDate: exp.timeline.startDate, 
-                              endDate: exp.timeline.endDate, 
-                              lang: currentLang 
-                            })}
-                          </time>
-                        </div>
-                        <div className="flex items-center gap-1 text-xs text-muted-foreground text-right">
-                          <MapPin size={12} className="flex-shrink-0" aria-hidden="true" />
-                          <span>{exp.location[currentLang]}</span>
-                        </div>
-                      </div>
-
-                      <h3 className="font-display text-lg font-semibold text-foreground mb-1 group-hover:text-primary-text transition-colors">
-                        {exp.title[currentLang]}
-                      </h3>
-                      {exp.companyUrl ? (
-                        <a
-                          href={exp.companyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-muted-foreground font-medium mb-4 hover:text-primary-text transition-colors inline-flex items-center gap-1"
-                        >
-                          {exp.company[currentLang]}
-                          <ExternalLink size={14} aria-hidden="true" />
-                          <span className="sr-only">({t('accessibility.externalLink')})</span>
-                        </a>
-                      ) : (
-                        <p className="text-muted-foreground font-medium mb-4">
-                          {exp.company[currentLang]}
-                        </p>
-                      )}
-
-                      <ul className="space-y-2" role="list">
-                        {exp.detailedDescription[currentLang]?.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                            <span className="text-primary" aria-hidden="true">•</span>
-                            <span>{formatTextWithEmphasis(item)}</span>
-                          </li>
-                        ))}
-                      </ul>
+            <div role="list" aria-label={t('accessibility.experienceTimeline')}>
+              {jobs.map((exp, index) => (
+                <TimelineItem key={exp._id} position={index} delay={0.1 + index * 0.1}>
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <div className="flex items-center gap-2">
+                      <Briefcase size={16} className="text-primary-text" aria-hidden="true" />
+                      <time className="text-sm font-medium text-primary-text">
+                        {formatDateRange({ 
+                          startDate: exp.timeline.startDate, 
+                          endDate: exp.timeline.endDate, 
+                          lang: currentLang 
+                        })}
+                      </time>
+                    </div>
+                    <div className="flex items-center gap-1 text-xs text-muted-foreground text-right">
+                      <MapPin size={12} className="flex-shrink-0" aria-hidden="true" />
+                      <span>{exp.location[currentLang]}</span>
                     </div>
                   </div>
 
-                  {/* Spacer for alternating layout */}
-                  <div className="hidden md:block flex-1" aria-hidden="true" />
-                </article>
-              </AnimatedItem>
-            ))}
+                  <h3 className="font-display text-lg font-semibold text-foreground mb-1 group-hover:text-primary-text transition-colors">
+                    {exp.title[currentLang]}
+                  </h3>
+                  {exp.companyUrl ? (
+                    <a
+                      href={exp.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground font-medium mb-4 hover:text-primary-text transition-colors inline-flex items-center gap-1"
+                    >
+                      {exp.company[currentLang]}
+                      <ExternalLink size={14} aria-hidden="true" />
+                      <span className="sr-only">({t('accessibility.externalLink')})</span>
+                    </a>
+                  ) : (
+                    <p className="text-muted-foreground font-medium mb-4">
+                      {exp.company[currentLang]}
+                    </p>
+                  )}
+
+                  <ul className="space-y-2" role="list">
+                    {exp.detailedDescription[currentLang]?.map((item, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <span className="text-primary" aria-hidden="true">•</span>
+                        <span>{formatTextWithEmphasis(item)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </TimelineItem>
+              ))}
+            </div>
+
+            <VolunteeringBlock entries={profile.volunteering} cardsBefore={jobs.length} />
           </div>
         </div>
-
-        <VolunteeringBlock entries={profile.volunteering} />
       </div>
     </section>
   );

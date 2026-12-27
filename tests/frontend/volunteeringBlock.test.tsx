@@ -165,6 +165,17 @@ describe('ExperienceSection', () => {
     ]);
   });
 
+  it('goes on with the timeline: the same line, and cards that keep changing sides', () => {
+    const { container } = renderSection([buildEntry(), buildEntry({ _id: 'vol-2' })]);
+
+    const line = container.querySelector('.w-px')!;
+    expect(line.parentElement).toContainElement(screen.getByRole('list', { name: 'Volunteering' }));
+    const onTheRight = Array.from(container.querySelectorAll('article')).map((card) =>
+      card.classList.contains('md:flex-row-reverse')
+    );
+    expect(onTheRight).toEqual([true, false, true]);
+  });
+
   it('stays as it was with published data that has no volunteering yet', () => {
     renderSection(undefined);
 
