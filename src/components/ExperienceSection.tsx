@@ -44,9 +44,9 @@ export function ExperienceSection() {
             <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-1/2" aria-hidden="true" />
 
             {jobs.map((exp, index) => (
-              <AnimatedItem key={exp._id} delay={0.1 + index * 0.1}>
+              <AnimatedItem key={exp._id} className="mb-12 last:mb-0" delay={0.1 + index * 0.1}>
                 <article
-                  className={`relative flex flex-col md:flex-row gap-4 md:gap-8 mb-12 last:mb-0 ${
+                  className={`relative flex flex-col md:flex-row gap-4 md:gap-8 ${
                     index % 2 === 0 ? 'md:flex-row-reverse' : ''
                   }`}
                   role="listitem"
@@ -55,7 +55,7 @@ export function ExperienceSection() {
                   <div className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background -translate-x-1/2 mt-2" aria-hidden="true" />
 
                   {/* Content */}
-                  <div className={`flex-1 ml-8 md:ml-0 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
+                  <div className={`flex-1 ml-8 md:ml-0 ${index % 2 === 0 ? 'md:pl-12' : 'md:pr-12'}`}>
                     <div className="group card-elevated p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:border-primary/20">
                       <div className="flex items-start justify-between gap-4 mb-3">
                         <div className="flex items-center gap-2">
