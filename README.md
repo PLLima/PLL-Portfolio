@@ -133,13 +133,11 @@ node server/index.js
 npm run dev
 ```
 
-*(Running `npm run dev` triggers `predev`, which refreshes `docs/database-structure.md` from `src/types/database.ts`.)*
-
 ### Available Commands
 
 | Command | Purpose |
 | :--- | :--- |
-| `npm run dev` | Regenerate DB docs and start the Vite dev server |
+| `npm run dev` | Start the Vite dev server |
 | `npm run fetch-db` | Connect to MongoDB, sanitize data, and write `public/data/portfolio.json` |
 | `npm run build` | Run `fetch-db` (`prebuild`), compile the Vite bundle, and verify zero circular chunk imports + bundle boot |
 | `npm run build:ci` | Compile the Vite bundle using existing `public/data/portfolio.json` (no DB required) and run `verify:bundle` |
@@ -151,7 +149,6 @@ npm run dev
 | `npm run test:watch` | Run Vitest in interactive watch mode |
 | `npm run test:coverage` | Run tests with V8 coverage and threshold enforcement |
 | `npm run check` | Run lint, typecheck, and test coverage in sequence |
-| `npm run generate-docs` | Regenerate `docs/database-structure.md` from `src/types/database.ts` |
 
 ---
 
@@ -195,7 +192,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `src/i18n/` | `react-i18next` setup and static UI translation files (`locales/en.ts`, `fr.ts`, `pt.ts`) |
 | `src/types/database.ts` | TypeScript interfaces for MongoDB collections (`professionals`, `resumes`, `coverLetters`) and derived `publicResumes` |
 | `public/` | Static `data/portfolio.json`, SVG/ICO/PNG favicons and Home Screen icons, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `CNAME` |
-| `scripts/` | `generate-db-docs.js` (syncs `docs/database-structure.md` from TypeScript types), `ci-summary.mjs` (formats GitHub Actions Job Summaries), `generate-badges.mjs` (writes Shields.io endpoint JSON for the orphan `badges` branch), and `verify-bundle.mjs` (post-build static chunk cycle guard & V8 ESM boot smoke test) |
+| `scripts/` | `ci-summary.mjs` (formats GitHub Actions Job Summaries), `generate-badges.mjs` (writes Shields.io endpoint JSON for the orphan `badges` branch), and `verify-bundle.mjs` (post-build static chunk cycle guard & V8 ESM boot smoke test) |
 | `tests/` | Vitest server (`tests/server/`) and frontend (`tests/frontend/`) test suites + `tests/setup.ts` |
 | `.github/workflows/` | Automated quality suite (`ci.yml`) and GitHub Pages SSG deployment (`deploy.yml`) |
 | `tailwind.config.ts` | Theme tokens, brand colors, font families, and transitions |
@@ -215,7 +212,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 
 Shared ecosystem documentation lives as symlinks in `docs/` so the portfolio, database, and resume automation share a single source of truth:
 
-- **[Database Structure](docs/database-structure.md)** — MongoDB schema for `professionals`, `resumes`, `coverLetters`, and derived public fields.
+- **[Database Structure](docs/database-structure.md)** — Shared MongoDB schema maintained by Career Architect (this website reads only `professionals` and `resumes`, plus derived `publicResumes`).
 - **[Cloudinary Asset Structure](docs/cloudinary-structure.md)** — Folder hierarchy and naming conventions for profile photos, OG images, resumes, and cover letters.
 
 ---
