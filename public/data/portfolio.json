@@ -1193,6 +1193,39 @@
       }
     }
   ],
+  "volunteering": [
+    {
+      "_id": "6ada322d18af5ef4a3bb0327",
+      "roleTitle": {
+        "en": "Urban Solidarity Volunteer",
+        "pt-br": "Voluntário em Solidariedade Urbana",
+        "fr": "Bénévole en solidarité urbaine"
+      },
+      "organization": {
+        "en": "Help Out CentraleSupélec",
+        "pt-br": "Help Out CentraleSupélec",
+        "fr": "Help Out CentraleSupélec"
+      },
+      "organizationUrl": "https://www.centralesupelec.fr/",
+      "location": {
+        "en": "France",
+        "pt-br": "França",
+        "fr": "France"
+      },
+      "timeline": {
+        "startDate": "2026-09",
+        "endDate": "2026-10"
+      },
+      "briefDescription": {
+        "en": "Dedicated *20 hours across 6 nocturnal patrols* in Paris (*30+ km on foot*), managing logistics and distributing essential care packages directly to *40+ individuals experiencing homelessness*.",
+        "pt-br": "Dediquei *20 horas ao longo de 6 rondas noturnas* em Paris (*mais de 30 km a pé*), gerenciando a logística e distribuindo kits de emergência para *mais de 40 pessoas em situação de rua*.",
+        "fr": "Réalisation de *20 heures d'action solidaire lors de 6 maraudes nocturnes* à Paris (*30+ km à pied*), assurant la logistique et la distribution de kits de première nécessité auprès de *plus de 40 personnes sans domicile fixe*."
+      },
+      "metadata": {
+        "showOnWebsite": true
+      }
+    }
+  ],
   "achievements": [
     {
       "_id": "6af01a2b3c4d5e6f708192aa",
