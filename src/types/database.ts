@@ -195,16 +195,16 @@ export interface Professional {
 
 export interface Resume {
   _id: string;
-  professionalId: string; // Reference to Professional._id
+  professionalId: string; // Reference to Professional._id (ObjectId in MongoDB; readers also accept the string that older records hold)
   metadata: {
-    generatedAt: Date | string; // Depends on how the API fetch is performed
+    generatedAt: Date | string; // Stored as an ISO 8601 string in UTC
     targetLanguage: LanguageCode;
     targetRole: string;
     targetCompany: string;
     targetCountry: string;
     templateUsed: string;
   };
-  contentRefs: {
+  contentRefs?: { // Present only on the oldest resume records
     includedExperienceIds: string[];
     includedProjectIds: string[];
     includedEducationIds: string[];
@@ -212,6 +212,10 @@ export interface Resume {
     includedAchievementIds: string[];
     includedSkillIds: string[];
     includedInterestIds: string[];
+  };
+  resumeChoice?: { // Entries shown on a one-page resume (absent on master_cv and older records)
+    entries: { section: string; id: string; title: string }[];
+    about?: string; // Present only on generalist_online_resume
   };
   finalOutput: {
     latexPromptContext: string;
@@ -222,9 +226,9 @@ export interface Resume {
 
 export interface CoverLetter {
   _id: string;
-  professionalId: string; // Reference to Professional._id
+  professionalId: string; // Reference to Professional._id (ObjectId in MongoDB; readers also accept the string that older records hold)
   metadata: {
-    generatedAt: Date | string;
+    generatedAt: Date | string; // Stored as an ISO 8601 string in UTC
     targetLanguage: LanguageCode;
     targetRole: string;
     targetCompany: string;
