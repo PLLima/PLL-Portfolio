@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatedSection, AnimatedItem } from '@/components/AnimatedSection';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
-import { formatDateRange } from '@/utils/date';
+import { compareNewestFirst, formatDateRange } from '@/utils/date';
 import { formatTextWithEmphasis } from '@/utils/formatText';
 
 export function ExperienceSection() {
@@ -15,12 +15,7 @@ export function ExperienceSection() {
 
   const jobs = profile.experiences
     .filter(exp => exp.metadata.showOnWebsite)
-    .sort((a, b) => {
-      const aEnd = a.timeline.endDate ? new Date(a.timeline.endDate).getTime() : Infinity;
-      const bEnd = b.timeline.endDate ? new Date(b.timeline.endDate).getTime() : Infinity;
-      if (bEnd !== aEnd) return bEnd - aEnd;
-      return new Date(b.timeline.startDate).getTime() - new Date(a.timeline.startDate).getTime();
-    });
+    .sort((a, b) => compareNewestFirst(a.timeline, b.timeline));
 
   return (
     <section 

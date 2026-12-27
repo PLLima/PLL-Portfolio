@@ -58,6 +58,24 @@ export const formatDateRange = ({ startDate, endDate, ongoing, lang }: DateRange
   return `${startFormatted} – ${endFormatted}`;
 };
 
+interface Timeline {
+  startDate?: string;
+  endDate?: string | null;
+}
+
+/**
+ * Sorts "YYYY-MM" timelines newest first: ongoing entries (no `endDate`) lead,
+ * then the latest end, and the latest start among entries that end together.
+ */
+export const compareNewestFirst = (a?: Timeline, b?: Timeline): number => {
+  const endOf = (timeline?: Timeline) => timeline?.endDate || '9999-12';
+
+  return (
+    endOf(b).localeCompare(endOf(a)) ||
+    (b?.startDate || '').localeCompare(a?.startDate || '')
+  );
+};
+
 export const formatAchievementYears = (dates: string[]): string => {
   if (!dates || dates.length === 0) return '';
   

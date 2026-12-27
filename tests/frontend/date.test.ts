@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  compareNewestFirst,
   formatAchievementYears,
   formatDateRange,
   formatEducationYear,
@@ -44,6 +45,27 @@ describe('formatDateRange', () => {
       lang: 'de',
     });
     expect(fallback).toBe('May 2023 – Present');
+  });
+});
+
+describe('compareNewestFirst', () => {
+  it('puts ongoing timelines first, then the latest end, then the latest start', () => {
+    const ended = { startDate: '2022-01', endDate: '2022-12' };
+    const endedSameMonth = { startDate: '2022-06', endDate: '2022-12' };
+    const endedLater = { startDate: '2021-01', endDate: '2023-02' };
+    const ongoing = { startDate: '2020-03', endDate: null };
+    const ongoingEmptyEnd = { startDate: '2024-05', endDate: '' };
+
+    expect(
+      [ended, ongoing, endedLater, endedSameMonth, ongoingEmptyEnd].sort(compareNewestFirst)
+    ).toEqual([ongoingEmptyEnd, ongoing, endedLater, endedSameMonth, ended]);
+  });
+
+  it('keeps the given order of equal timelines and accepts missing ones', () => {
+    const timeline = { startDate: '2024-01', endDate: '2024-02' };
+    expect(compareNewestFirst(timeline, { ...timeline })).toBe(0);
+    expect(compareNewestFirst(undefined, undefined)).toBe(0);
+    expect(compareNewestFirst(timeline, {})).toBeGreaterThan(0);
   });
 });
 

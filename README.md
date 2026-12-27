@@ -173,7 +173,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `tests/server/generateBadges.test.ts` | Verifies Shields.io `tests.json` / `coverage.json` payload schemas, pass/fail formatting, and coverage color thresholds |
 | `tests/server/verifyBundle.test.ts` | Verifies minified static chunk import parsing, cycle detection (`vendor-react <-> vendor-i18n`, 3-node cycles, self-loops), and missing asset detection |
 | `tests/frontend/assets.test.ts` | Localized resume URL resolution (including `/v<number>/` Cloudinary paths), `%PDF-` magic-byte verification, `application/pdf` Blob normalization, `cache: 'no-store'` `/data/portfolio.json` refresh retries, `.env` fallbacks, and error alert store |
-| `tests/frontend/date.test.ts` | Localized date ranges (`Present` / `Aujourd'hui` / `Atualmente`), achievement year deduplication, education completion/expected labels |
+| `tests/frontend/date.test.ts` | Localized date ranges (`Present` / `Aujourd'hui` / `Atualmente`), newest-first timeline order, achievement year deduplication, education completion/expected labels |
 | `tests/frontend/formatText.test.tsx` | Pseudo-markdown emphasis (`*bold*`, `**italic**`) rendering and Typewriter token splitting with zero leaked asterisks |
 | `tests/frontend/themeAndFavicon.test.ts` | Live OS `prefers-color-scheme` sync, `pll-theme-override` persistence/clearing, legacy `theme` cleanup, cross-tab `storage` sync, SVG data-URI favicon injection while preserving ICO/PNG fallbacks |
 | `tests/frontend/hooksAndComponents.test.tsx` | `usePortfolioData` `pt-br` key mirroring, `useColumns` breakpoints, `useDocumentLang`, `useKeyboardNavigation` (`Alt+1..6`, `Home`, `End`, `Ctrl+P` PDF print iframe, refresh retry, alert on failure, input guards), `HeroSection` resume download & failure alert, `ResumeDownloadAlert`, `CountryFlag` SVG mapping, `cn` utility |
@@ -188,7 +188,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `server/` | Build-time SSG fetcher (`fetch-db.js`), local Express API (`index.js`), MongoDB query & resume resolver (`portfolioData.js`), and payload sanitizer (`sanitizePortfolio.js`) |
 | `src/config/assets.ts` | Cloudinary static image URLs, fixed `.env` fallback resume URLs, and shared PDF fetch/refresh/fallback helpers (`isValidHttpsUrl`, `resolveResumeUrl`, `fetchResumePdfBlob`, `fetchResumePdfWithFallback`, `loadResumePdf`) |
 | `src/hooks/` | Shared hooks: theme store (`useTheme.ts`), portfolio query (`usePortfolioData.ts`), HTML `lang` sync (`useDocumentLang.ts`), masonry breakpoints (`useColumns.ts`), and keyboard/print interception (`useKeyboardNavigation.ts`) |
-| `src/utils/` | Pseudo-markdown parser (`formatText.tsx`), localized date formatters (`date.ts`), and live SVG favicon updater (`favicon.ts`) |
+| `src/utils/` | Pseudo-markdown parser (`formatText.tsx`), localized date formatters and the newest-first timeline order (`date.ts`), and live SVG favicon updater (`favicon.ts`) |
 | `src/components/` | Page sections and UI primitives, including inline SVG flags (`CountryFlag.tsx`), keyboard shortcut modal (`KeyboardShortcutsHelp.tsx`), and accessible resume error notifications (`ResumeDownloadAlert.tsx`) |
 | `src/i18n/` | `react-i18next` setup and static UI translation files (`locales/en.ts`, `fr.ts`, `pt.ts`) |
 | `src/types/database.ts` | TypeScript interfaces for MongoDB collections (`professionals`, `resumes`, `coverLetters`), derived `publicResumes`, and the strict `PublicPortfolio` allowlist type consumed by `usePortfolioData` |

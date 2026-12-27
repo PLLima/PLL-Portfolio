@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatedSection, AnimatedItem } from '@/components/AnimatedSection';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
-import { formatEducationYear } from '@/utils/date';
+import { compareNewestFirst, formatEducationYear } from '@/utils/date';
 import { formatTextWithEmphasis } from '@/utils/formatText';
 import { useColumns } from '@/hooks/useColumns';
 import { CountryFlag, getCountryFlagCode } from '@/components/CountryFlag';
@@ -18,12 +18,7 @@ export function EducationSection() {
 
   const degrees = profile.education
     .filter(edu => edu.metadata.showOnWebsite)
-    .sort((a, b) => {
-      const aEnd = a.timeline.endDate ? new Date(a.timeline.endDate).getTime() : Infinity;
-      const bEnd = b.timeline.endDate ? new Date(b.timeline.endDate).getTime() : Infinity;
-      if (bEnd !== aEnd) return bEnd - aEnd;
-      return new Date(b.timeline.startDate).getTime() - new Date(a.timeline.startDate).getTime();
-    });
+    .sort((a, b) => compareNewestFirst(a.timeline, b.timeline));
 
   const columns = Array.from({ length: cols }, () => [] as typeof degrees);
   degrees.forEach((degree, index) => {
