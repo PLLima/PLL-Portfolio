@@ -180,7 +180,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `tests/frontend/textContrast.test.ts` | Contrast of at least 4.5:1 for red text on every surface it stands on in both themes, the unchanged brand red in the light theme, and no text left with `text-primary` |
 | `tests/frontend/hooksAndComponents.test.tsx` | `usePortfolioData` `pt-br` key mirroring, `useColumns` breakpoints, `useDocumentLang`, `useKeyboardNavigation` (`Alt+1..6`, `Home`, `End`, `Ctrl+P` PDF print iframe, refresh retry, alert on failure, input guards), `HeroSection` resume download & failure alert, `ResumeDownloadAlert`, `CountryFlag` SVG mapping, `cn` utility |
 | `tests/frontend/experienceSection.test.tsx` | Space between the cards of the experience timeline, none after the last one, cards clear of the line on both sides, and names for screen readers in EN/FR/PT-BR |
-| `tests/frontend/cursor.test.ts` | No plain arrow on elements that react to the pointer |
+| `tests/frontend/cursor.test.ts` | The browser's own cursor everywhere, so that text shows the text cursor, except in the language menu |
 | `tests/frontend/volunteeringBlock.test.tsx` | `VolunteeringBlock` on the experience timeline, with no, one, and several entries, newest-first order, ongoing entries, safe external links, optional and untranslated texts, titles in EN/FR/PT-BR, and heading levels inside `ExperienceSection` |
 | `tests/frontend/i18nLocales.test.ts` | Strict key parity across `en`, `fr`, and `pt`, non-empty strings, placeholder consistency (`{centralesupelec}`, `{ufrgs}`), and French non-breaking space typography before `:` |
 

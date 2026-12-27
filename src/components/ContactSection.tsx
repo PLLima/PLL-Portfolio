@@ -89,7 +89,7 @@ export function ContactSection() {
 
             {/* Location Metadata */}
             <AnimatedItem delay={0.5} className="mt-10">
-              <div className="group/location inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-primary/5 border border-primary/20 text-foreground font-medium text-sm transition-all hover:bg-primary hover:text-primary-foreground hover:border-primary hover:shadow-md cursor-default shadow-sm">
+              <div className="group/location inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-primary/5 border border-primary/20 text-foreground font-medium text-sm transition-all hover:bg-primary hover:text-primary-foreground hover:border-primary hover:shadow-md shadow-sm">
                 <MapPin size={16} className="text-primary group-hover/location:text-primary-foreground transition-colors" aria-hidden="true" />
                 <span>{profile.location[currentLang]}</span>
               </div>

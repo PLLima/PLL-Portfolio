@@ -89,7 +89,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2 badge-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-default"
+                className="inline-flex items-center gap-2 badge-primary hover:bg-primary hover:text-primary-foreground transition-colors"
               >
                 <MapPin size={14} aria-hidden="true" />
                 <span>{profile.location[currentLang]}</span>
@@ -102,7 +102,7 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               whileHover={{ scale: 1.08 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-4 cursor-default inline-block origin-center lg:origin-left"
+              className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-4 inline-block origin-center lg:origin-left"
             >
               {profile.name.split(' ')[0]}{' '}
               <span className="text-gradient">{profile.name.split(' ').slice(1).join(' ')}</span>
