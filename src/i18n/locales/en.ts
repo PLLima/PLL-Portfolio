@@ -77,6 +77,9 @@ export default {
     downloadError: 'The resume could not be downloaded. Please try again later.',
   },
   accessibility: {
+    experienceTimeline: 'Work experience timeline',
+    technologiesUsed: 'Technologies used',
+    focusAreas: 'Focus areas',
     skipToContent: 'Skip to main content',
     backToTop: 'Back to top',
     mainNavigation: 'Main navigation',

@@ -204,7 +204,7 @@ export function HeroSection() {
                     <a
                       href={`mailto:${profile.contact.email || 'contact@pllima.com'}`}
                       className="icon-button"
-                      aria-label="Email"
+                      aria-label={t('contact.email')}
                     >
                       <Mail size={18} aria-hidden="true" />
                     </a>

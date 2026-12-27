@@ -77,6 +77,9 @@ export default {
     downloadError: 'Não foi possível baixar o currículo. Por favor, tente novamente mais tarde.',
   },
   accessibility: {
+    experienceTimeline: 'Linha do tempo da experiência profissional',
+    technologiesUsed: 'Tecnologias utilizadas',
+    focusAreas: 'Áreas de foco',
     skipToContent: 'Pular para o conteúdo principal',
     backToTop: 'Voltar ao topo',
     mainNavigation: 'Navegação principal',

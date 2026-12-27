@@ -78,7 +78,7 @@ export function ProjectsSection() {
                           {formatTextWithEmphasis(project.briefDescription[currentLang])}
                         </div>
 
-                        <ul className="flex flex-wrap gap-2" role="list" aria-label="Technologies used">
+                        <ul className="flex flex-wrap gap-2" role="list" aria-label={t('accessibility.technologiesUsed')}>
                           {project.techStackRefs
                             ?.reduce((acc, skillId) => {
                               const skill = profile.skills.find(s => s._id === skillId || s._id === (skillId as { $oid?: string }).$oid);

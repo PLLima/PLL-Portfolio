@@ -72,3 +72,20 @@ describe('ExperienceSection timeline', () => {
     expect(contentOf(left)).toHaveClass('md:pr-12');
   });
 });
+
+describe('names for screen readers', () => {
+  it.each([
+    ['en', 'Work experience timeline'],
+    ['fr', 'Parcours professionnel'],
+    ['pt', 'Linha do tempo da experiência profissional'],
+  ])('names the timeline in the language of the page (%s)', async (language, name) => {
+    await i18n.changeLanguage(language);
+    expect(renderTimeline(1)).toHaveAttribute('aria-label', name);
+  });
+
+  it('leaves no name fixed in English in a component, except the name of the owner', () => {
+    const sources = import.meta.glob('../../src/components/*.tsx', { query: '?raw', import: 'default', eager: true });
+    const fixed = Object.values(sources).flatMap((source) => String(source).match(/aria-label="[^"]+"/g) ?? []);
+    expect(fixed).toEqual(['aria-label="Pedro Lubaszewski Lima - Home"']);
+  });
+});

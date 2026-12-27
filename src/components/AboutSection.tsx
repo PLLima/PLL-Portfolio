@@ -66,7 +66,7 @@ export function AboutSection() {
           </AnimatedSection>
 
           {/* Focus Areas */}
-          <div className="grid sm:grid-cols-2 gap-4" role="list" aria-label="Focus areas">
+          <div className="grid sm:grid-cols-2 gap-4" role="list" aria-label={t('accessibility.focusAreas')}>
             {focusAreas.map((area, index) => (
               <AnimatedItem key={area._id} delay={0.1 + index * 0.1}>
                 <article className="card-elevated p-6 group h-full transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:border-primary/20" role="listitem">

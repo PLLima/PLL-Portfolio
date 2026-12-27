@@ -77,6 +77,9 @@ export default {
     downloadError: 'Impossible de télécharger le CV. Veuillez réessayer plus tard.',
   },
   accessibility: {
+    experienceTimeline: 'Parcours professionnel',
+    technologiesUsed: 'Technologies utilisées',
+    focusAreas: 'Domaines de prédilection',
     skipToContent: 'Aller au contenu principal',
     backToTop: 'Retour en haut',
     mainNavigation: 'Navigation principale',
