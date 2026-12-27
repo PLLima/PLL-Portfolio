@@ -1,14 +1,61 @@
 // @vitest-environment node
 import { createRequire } from 'module';
 import { describe, expect, it } from 'vitest';
+import type { PublicPortfolio } from '@/types/database';
 
 const require = createRequire(import.meta.url);
 const {
   SUPPORTED_PUBLIC_RESUME_LANGUAGES,
+  PUBLIC_FIELD_ALLOWLIST,
   isValidHttpsUrl,
   sanitizePublicResumes,
   sanitizePublicPortfolio,
 } = require('../../server/sanitizePortfolio.js');
+
+// Compile-time guard: accessing any dropped field on PublicPortfolio must fail typechecking.
+function _verifyDroppedFieldsAreTypeErrors(portfolio: PublicPortfolio) {
+  // @ts-expect-error top-level _id is dropped from PublicPortfolio
+  void portfolio._id;
+  // @ts-expect-error top-level metadata is dropped from PublicPortfolio
+  void portfolio.metadata;
+  // @ts-expect-error volunteering is dropped from PublicPortfolio
+  void portfolio.volunteering;
+  // @ts-expect-error interests is dropped from PublicPortfolio
+  void portfolio.interests;
+  // @ts-expect-error contact.phone is dropped from PublicPortfolio
+  void portfolio.contact.phone;
+  // @ts-expect-error contact.website is dropped from PublicPortfolio
+  void portfolio.contact.website;
+  // @ts-expect-error skills[].subCategory is dropped from PublicPortfolio
+  void portfolio.skills[0]?.subCategory;
+  // @ts-expect-error skills[].proficiencyLevel is dropped from PublicPortfolio
+  void portfolio.skills[0]?.proficiencyLevel;
+  // @ts-expect-error skills[].metadata is dropped from PublicPortfolio
+  void portfolio.skills[0]?.metadata;
+  // @ts-expect-error languages[].frameworkOrStandard is dropped from PublicPortfolio
+  void portfolio.languages[0]?.frameworkOrStandard;
+  // @ts-expect-error experiences[].briefDescription is dropped from PublicPortfolio
+  void portfolio.experiences[0]?.briefDescription;
+  // @ts-expect-error experiences[].techStackRefs is dropped from PublicPortfolio
+  void portfolio.experiences[0]?.techStackRefs;
+  // @ts-expect-error education[].highlights is dropped from PublicPortfolio
+  void portfolio.education[0]?.highlights;
+  // @ts-expect-error education[].detailedDescription is dropped from PublicPortfolio
+  void portfolio.education[0]?.detailedDescription;
+  // @ts-expect-error education[].resumeDescription is dropped from PublicPortfolio
+  void portfolio.education[0]?.resumeDescription;
+  // @ts-expect-error education[].metadata.type is dropped from PublicPortfolio
+  void portfolio.education[0]?.metadata.type;
+  // @ts-expect-error projects[].timeline is dropped from PublicPortfolio
+  void portfolio.projects[0]?.timeline;
+  // @ts-expect-error projects[].detailedDescription is dropped from PublicPortfolio
+  void portfolio.projects[0]?.detailedDescription;
+  // @ts-expect-error achievements[].event is dropped from PublicPortfolio
+  void portfolio.achievements[0]?.event;
+  // @ts-expect-error achievements[].awardOrRole is dropped from PublicPortfolio
+  void portfolio.achievements[0]?.awardOrRole;
+}
+void _verifyDroppedFieldsAreTypeErrors;
 
 describe('isValidHttpsUrl', () => {
   it('accepts valid HTTPS URLs (including Cloudinary /v<number>/ segments) and trims surrounding whitespace', () => {
@@ -60,8 +107,10 @@ describe('sanitizePublicResumes', () => {
 });
 
 describe('sanitizePublicPortfolio', () => {
-  const buildFixture = () => ({
-    _id: '6a997dee4142bcbd49a90bc4',
+  const buildRichFixture = () => ({
+    _id: '112233445566778899aabbcc',
+    __v: 0,
+    unknownTopLevel: 'must-be-dropped',
     name: 'Pedro Lubaszewski Lima',
     contact: {
       email: 'contact@pllima.com',
@@ -69,41 +118,175 @@ describe('sanitizePublicPortfolio', () => {
       website: 'pllima.com',
       linkedin: 'linkedin.com/in/pedro-lubaszewski',
       github: 'github.com/PLLima',
+      unknownContactField: 'private-address',
+    },
+    location: { en: 'Paris Area, France', fr: 'Région parisienne, France', 'pt-br': 'Região de Paris, França' },
+    metadata: {
+      profilePicturePath: 'https://cdn.example.com/photo.jpg',
+      defaultLanguage: 'en',
+      resumeMaxPages: 1,
+      websiteMaxProjects: 6,
+      unknownTopMetadata: true,
+    },
+    i18n_strings: {
+      tagline: { en: 'Tagline', fr: 'Slogan', 'pt-br': 'Slogan' },
+      about: { en: 'About', fr: 'À propos', 'pt-br': 'Sobre' },
+      unknownI18nField: { en: 'secret' },
     },
     focusAreas: [
-      { _id: 'fa-1', metadata: { isActive: true } },
-      { _id: 'fa-2', metadata: { isActive: false } },
-      { _id: 'fa-3', metadata: {} },
+      {
+        _id: 'fa-1',
+        icon: 'brain',
+        title: { en: 'ML' },
+        description: { en: 'AI systems' },
+        metadata: { displayOrder: 1, isActive: true, unknownMeta: 'secret' },
+        unknownEntryField: 'secret',
+      },
+      {
+        _id: 'fa-2',
+        icon: 'code',
+        title: { en: 'Inactive' },
+        description: { en: 'Hidden' },
+        metadata: { displayOrder: 2, isActive: false },
+      },
+      {
+        _id: 'fa-3',
+        icon: 'cpu',
+        title: { en: 'Default active' },
+        description: { en: 'Still active' },
+        metadata: { displayOrder: 3 },
+      },
+    ],
+    skills: [
+      {
+        _id: 'skill-1',
+        name: { en: 'Python' },
+        category: 'hard_skill',
+        subCategory: 'Languages',
+        proficiencyLevel: 5,
+        metadata: { displayOrder: 1, unknownMeta: 'secret' },
+        unknownEntryField: 'secret',
+      },
+    ],
+    languages: [
+      {
+        _id: 'lang-1',
+        language: { en: 'English' },
+        level: { en: 'Fluent' },
+        frameworkOrStandard: 'CEFR',
+        metadata: { displayOrder: 1, unknownMeta: 'secret' },
+        unknownEntryField: 'secret',
+      },
     ],
     experiences: [
-      { _id: 'exp-1', metadata: { showOnWebsite: true } },
-      { _id: 'exp-2', metadata: { showOnWebsite: false } },
-      { _id: 'exp-3', metadata: {} },
+      {
+        _id: 'exp-1',
+        title: { en: 'Engineer' },
+        company: { en: 'Acme' },
+        companyUrl: 'https://acme.example.com',
+        location: { en: 'Paris' },
+        timeline: { startDate: '2025-01', endDate: null, unknownTimeline: 'secret' },
+        briefDescription: { en: 'CV summary' },
+        detailedDescription: { en: ['Built systems'] },
+        techStackRefs: ['skill-1'],
+        metadata: { showOnWebsite: true, unknownMeta: 'secret' },
+        unknownEntryField: 'secret',
+      },
+      {
+        _id: 'exp-2',
+        title: { en: 'Hidden role' },
+        metadata: { showOnWebsite: false },
+      },
+      {
+        _id: 'exp-3',
+        title: { en: 'Unflagged role' },
+        metadata: {},
+      },
     ],
     education: [
-      { _id: 'edu-1', metadata: { showOnWebsite: true } },
-      { _id: 'edu-2', metadata: { showOnWebsite: false } },
+      {
+        _id: 'edu-1',
+        degree: { en: 'M.Eng.' },
+        institution: { en: 'CentraleSupélec' },
+        institutionUrl: 'https://www.centralesupelec.fr/',
+        country: { en: 'France' },
+        timeline: {
+          startDate: '2024-09',
+          endDate: '2026-09',
+          courseworkEndDate: '2026-03',
+          unknownTimeline: 'secret',
+        },
+        briefDescription: { en: 'Engineering curriculum' },
+        highlights: { en: ['Dean list'] },
+        detailedDescription: { en: ['Detailed coursework'] },
+        resumeDescription: { en: 'Resume summary' },
+        metadata: {
+          ongoing: true,
+          showOnWebsite: true,
+          type: 'degree',
+          unknownMeta: 'secret',
+        },
+        unknownEntryField: 'secret',
+      },
+      {
+        _id: 'edu-2',
+        degree: { en: 'Hidden school' },
+        metadata: { ongoing: false, showOnWebsite: false },
+      },
     ],
     projects: [
-      { _id: 'proj-1', metadata: { showOnWebsite: true, priorityScore: 9 } },
-      { _id: 'proj-2', metadata: { showOnWebsite: false, priorityScore: 10 } },
+      {
+        _id: 'proj-1',
+        name: { en: 'Portfolio' },
+        url: 'https://github.com/PLLima/PLL-Portfolio',
+        timeline: { startDate: '2025-01', endDate: '2025-06' },
+        briefDescription: { en: 'Personal site' },
+        detailedDescription: { en: ['Detailed bullet'] },
+        techStackRefs: ['skill-1'],
+        metadata: { priorityScore: 9, showOnWebsite: true, unknownMeta: 'secret' },
+        unknownEntryField: 'secret',
+      },
+      {
+        _id: 'proj-2',
+        name: { en: 'Hidden project' },
+        metadata: { priorityScore: 10, showOnWebsite: false },
+      },
     ],
     volunteering: [
       { _id: 'vol-1', metadata: { showOnWebsite: true } },
-      { _id: 'vol-2', metadata: { showOnWebsite: false } },
     ],
     achievements: [
-      { _id: 'ach-1', metadata: { showOnWebsite: true } },
-      { _id: 'ach-2', metadata: { showOnWebsite: false } },
+      {
+        _id: 'ach-1',
+        link: 'https://example.com/award',
+        dateIssued: ['2024-05'],
+        event: { en: 'Hackathon' },
+        eventType: { en: 'Competition' },
+        awardOrRole: { en: '1st Place' },
+        issuer: { en: 'Org' },
+        metadata: {
+          displayTitle: { en: '1st Place at Hackathon' },
+          linkText: { en: 'Hackathon' },
+          showOnWebsite: true,
+          outcome: 'result',
+          unknownMeta: 'secret',
+        },
+        unknownEntryField: 'secret',
+      },
+      {
+        _id: 'ach-2',
+        link: 'https://example.com/hidden',
+        dateIssued: ['2023-01'],
+        metadata: { showOnWebsite: false },
+      },
     ],
     interests: [
       { _id: 'int-1', metadata: { showOnWebsite: true } },
-      { _id: 'int-2', metadata: { showOnWebsite: false } },
     ],
   });
 
-  it('strips contact.phone and filters hidden or inactive records without mutating the source document', () => {
-    const original = buildFixture();
+  it('publishes strictly allowlisted fields, enforces visibility filters, and does not mutate the input document', () => {
+    const original = buildRichFixture();
     const snapshotBefore = JSON.stringify(original);
 
     const sanitized = sanitizePublicPortfolio(original, {
@@ -114,26 +297,147 @@ describe('sanitizePublicPortfolio', () => {
     });
 
     expect(JSON.stringify(original)).toBe(snapshotBefore);
-    expect(sanitized.contact).not.toHaveProperty('phone');
-    expect(sanitized.contact.email).toBe('contact@pllima.com');
 
-    expect(sanitized.focusAreas.map((item: { _id: string }) => item._id)).toEqual(['fa-1', 'fa-3']);
-    expect(sanitized.experiences.map((item: { _id: string }) => item._id)).toEqual(['exp-1']);
-    expect(sanitized.education.map((item: { _id: string }) => item._id)).toEqual(['edu-1']);
-    expect(sanitized.projects.map((item: { _id: string }) => item._id)).toEqual(['proj-1']);
-    expect(sanitized.volunteering.map((item: { _id: string }) => item._id)).toEqual(['vol-1']);
-    expect(sanitized.achievements.map((item: { _id: string }) => item._id)).toEqual(['ach-1']);
-    expect(sanitized.interests.map((item: { _id: string }) => item._id)).toEqual(['int-1']);
+    // Top-level exact keys
+    expect(Object.keys(sanitized).sort()).toEqual([...PUBLIC_FIELD_ALLOWLIST.topLevel].sort());
+    expect(sanitized).not.toHaveProperty('_id');
+    expect(sanitized).not.toHaveProperty('__v');
+    expect(sanitized).not.toHaveProperty('unknownTopLevel');
+    expect(sanitized).not.toHaveProperty('metadata');
+    expect(sanitized).not.toHaveProperty('volunteering');
+    expect(sanitized).not.toHaveProperty('interests');
 
+    // Contact & i18n_strings exact keys
+    expect(sanitized.contact).toEqual({
+      email: 'contact@pllima.com',
+      linkedin: 'linkedin.com/in/pedro-lubaszewski',
+      github: 'github.com/PLLima',
+    });
+    expect(sanitized.i18n_strings).toEqual({
+      tagline: { en: 'Tagline', fr: 'Slogan', 'pt-br': 'Slogan' },
+      about: { en: 'About', fr: 'À propos', 'pt-br': 'Sobre' },
+    });
+
+    // Focus areas (isActive !== false + allowlist)
+    expect(sanitized.focusAreas).toEqual([
+      {
+        _id: 'fa-1',
+        icon: 'brain',
+        title: { en: 'ML' },
+        description: { en: 'AI systems' },
+        metadata: { displayOrder: 1, isActive: true },
+      },
+      {
+        _id: 'fa-3',
+        icon: 'cpu',
+        title: { en: 'Default active' },
+        description: { en: 'Still active' },
+        metadata: { displayOrder: 3 },
+      },
+    ]);
+
+    // Skills (drops subCategory, proficiencyLevel, metadata, unknown fields)
+    expect(sanitized.skills).toEqual([
+      {
+        _id: 'skill-1',
+        name: { en: 'Python' },
+        category: 'hard_skill',
+      },
+    ]);
+
+    // Languages (drops frameworkOrStandard and unknown fields)
+    expect(sanitized.languages).toEqual([
+      {
+        _id: 'lang-1',
+        language: { en: 'English' },
+        level: { en: 'Fluent' },
+        metadata: { displayOrder: 1 },
+      },
+    ]);
+
+    // Experiences (showOnWebsite === true; drops briefDescription, techStackRefs, unknown fields)
+    expect(sanitized.experiences).toEqual([
+      {
+        _id: 'exp-1',
+        title: { en: 'Engineer' },
+        company: { en: 'Acme' },
+        companyUrl: 'https://acme.example.com',
+        location: { en: 'Paris' },
+        timeline: { startDate: '2025-01', endDate: null },
+        detailedDescription: { en: ['Built systems'] },
+        metadata: { showOnWebsite: true },
+      },
+    ]);
+
+    // Education (showOnWebsite === true; drops highlights, detailedDescription, resumeDescription, metadata.type, unknown fields)
+    expect(sanitized.education).toEqual([
+      {
+        _id: 'edu-1',
+        degree: { en: 'M.Eng.' },
+        institution: { en: 'CentraleSupélec' },
+        institutionUrl: 'https://www.centralesupelec.fr/',
+        country: { en: 'France' },
+        timeline: {
+          startDate: '2024-09',
+          endDate: '2026-09',
+          courseworkEndDate: '2026-03',
+        },
+        briefDescription: { en: 'Engineering curriculum' },
+        metadata: { ongoing: true, showOnWebsite: true },
+      },
+    ]);
+
+    // Projects (showOnWebsite === true; drops timeline, detailedDescription, unknown fields)
+    expect(sanitized.projects).toEqual([
+      {
+        _id: 'proj-1',
+        name: { en: 'Portfolio' },
+        url: 'https://github.com/PLLima/PLL-Portfolio',
+        briefDescription: { en: 'Personal site' },
+        techStackRefs: ['skill-1'],
+        metadata: { priorityScore: 9, showOnWebsite: true },
+      },
+    ]);
+
+    // Achievements (showOnWebsite === true; drops event, eventType, awardOrRole, issuer, metadata.outcome, unknown fields)
+    expect(sanitized.achievements).toEqual([
+      {
+        _id: 'ach-1',
+        link: 'https://example.com/award',
+        dateIssued: ['2024-05'],
+        metadata: {
+          displayTitle: { en: '1st Place at Hackathon' },
+          linkText: { en: 'Hackathon' },
+          showOnWebsite: true,
+        },
+      },
+    ]);
+
+    // Public resumes
     expect(sanitized.publicResumes).toEqual({
       en: 'https://cdn.example.com/en.pdf',
       'pt-br': 'https://cdn.example.com/pt.pdf',
     });
   });
 
+  it('drops arbitrary unknown fields at top level, inside every section entry, and inside contact, metadata, and timeline', () => {
+    const sanitized = sanitizePublicPortfolio(buildRichFixture(), {});
+    const serialized = JSON.stringify(sanitized);
+
+    expect(serialized).not.toContain('unknownTopLevel');
+    expect(serialized).not.toContain('unknownContactField');
+    expect(serialized).not.toContain('unknownTopMetadata');
+    expect(serialized).not.toContain('unknownI18nField');
+    expect(serialized).not.toContain('unknownEntryField');
+    expect(serialized).not.toContain('unknownMeta');
+    expect(serialized).not.toContain('unknownTimeline');
+    expect(serialized).not.toContain('must-be-dropped');
+    expect(serialized).not.toContain('private-address');
+  });
+
   it('sanitizes embedded publicResumes when no second argument is supplied', () => {
     const doc = {
-      ...buildFixture(),
+      ...buildRichFixture(),
       publicResumes: {
         en: 'https://cdn.example.com/embedded-en.pdf',
         fr: 'not-https',
@@ -147,12 +451,26 @@ describe('sanitizePublicPortfolio', () => {
   });
 
   it('omits publicResumes when absent from both doc and override argument', () => {
-    const sanitized = sanitizePublicPortfolio(buildFixture());
+    const sanitized = sanitizePublicPortfolio(buildRichFixture());
     expect(sanitized).not.toHaveProperty('publicResumes');
   });
 
-  it('returns nullish or primitive inputs unchanged', () => {
+  it('handles non-object nested fields gracefully and returns nullish inputs unchanged', () => {
     expect(sanitizePublicPortfolio(null)).toBeNull();
     expect(sanitizePublicPortfolio(undefined)).toBeUndefined();
+
+    const malformed = sanitizePublicPortfolio({
+      name: 'Test',
+      contact: 'not-an-object',
+      skills: [{ _id: 's1', name: { en: 'Go' }, category: 'hard_skill' }, null],
+      experiences: [
+        { _id: 'e1', timeline: 'invalid', metadata: { showOnWebsite: true } },
+      ],
+    });
+    expect(malformed).toEqual({
+      name: 'Test',
+      skills: [{ _id: 's1', name: { en: 'Go' }, category: 'hard_skill' }],
+      experiences: [{ _id: 'e1', metadata: { showOnWebsite: true } }],
+    });
   });
 });

@@ -241,3 +241,114 @@ export interface CoverLetter {
     pdfUrl: string;
   };
 }
+
+// ==========================================
+// 5. PUBLIC PORTFOLIO PAYLOAD (Sanitized Allowlist)
+// ==========================================
+
+export interface PublicContact {
+  email: string;
+  linkedin: string;
+  github: string;
+}
+
+export interface PublicFocusArea {
+  _id: string;
+  icon: string;
+  title: LocalizedString;
+  description: LocalizedString;
+  metadata: {
+    displayOrder: number;
+    isActive: boolean;
+  };
+}
+
+export interface PublicSkill {
+  _id: string;
+  name: LocalizedString;
+  category: Skill['category'];
+}
+
+export interface PublicLanguage {
+  _id: string;
+  language: LocalizedString;
+  level: LocalizedString;
+  metadata: {
+    displayOrder: number;
+  };
+}
+
+export interface PublicExperience {
+  _id: string;
+  title: LocalizedString;
+  company: LocalizedString;
+  companyUrl: string;
+  location: LocalizedString;
+  timeline: {
+    startDate: YearMonth;
+    endDate: YearMonth | null;
+  };
+  detailedDescription: LocalizedArray;
+  metadata: {
+    showOnWebsite: boolean;
+  };
+}
+
+export interface PublicEducation {
+  _id: string;
+  degree: LocalizedString;
+  institution: LocalizedString;
+  institutionUrl: string;
+  country: LocalizedString;
+  timeline: {
+    startDate: YearMonth;
+    endDate: YearMonth | null;
+    courseworkEndDate?: YearMonth | null;
+  };
+  briefDescription: LocalizedString;
+  metadata: {
+    ongoing: boolean;
+    showOnWebsite: boolean;
+  };
+}
+
+export interface PublicProject {
+  _id: string;
+  name: LocalizedString;
+  url: string;
+  briefDescription: LocalizedString;
+  techStackRefs: string[];
+  metadata: {
+    priorityScore: number;
+    showOnWebsite: boolean;
+  };
+}
+
+export interface PublicAchievement {
+  _id: string;
+  link: string;
+  dateIssued: YearMonth[];
+  metadata: {
+    displayTitle: LocalizedString;
+    linkText: LocalizedString;
+    showOnWebsite: boolean;
+  };
+}
+
+export interface PublicPortfolio {
+  name: string;
+  contact: PublicContact;
+  location: LocalizedString;
+  i18n_strings: {
+    tagline: LocalizedString;
+    about: LocalizedString;
+  };
+  focusAreas: PublicFocusArea[];
+  skills: PublicSkill[];
+  languages: PublicLanguage[];
+  experiences: PublicExperience[];
+  education: PublicEducation[];
+  projects: PublicProject[];
+  achievements: PublicAchievement[];
+  publicResumes?: Partial<Record<LanguageCode, string>>;
+}

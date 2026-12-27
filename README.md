@@ -84,7 +84,7 @@ flowchart LR
 - Open Graph and Twitter Card tags, canonical URL (`https://pllima.com`), multilingual `public/sitemap.xml`, and `public/robots.txt` (`Disallow: /*.pdf$` to block crawler indexing of raw PDFs).
 - JSON-LD `Person` schema in `index.html` exposes `contact@pllima.com` and the metropolitan Paris area while excluding personal phone numbers.
 - External Cloudinary resume links include `rel="nofollow noopener noreferrer"`.
-- Build-time and dev API sanitization (`server/sanitizePortfolio.js`) guarantees `contact.phone`, `showOnWebsite !== true` records, and inactive `focusAreas` never appear in public payloads.
+- Build-time and dev API sanitization (`server/sanitizePortfolio.js`) applies a strict field allowlist on top of visibility filters (`showOnWebsite === true`, `focusAreas.metadata.isActive !== false`) so only UI-rendered fields ship publicly; `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `volunteering`, `interests`, CV-only subfields, and any unknown fields are dropped automatically.
 
 > [!IMPORTANT]
 > When changing branding or meta tags, update `index.html` and regenerate the Open Graph social preview image if needed.
@@ -166,10 +166,10 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 
 | Suite | Scope & Invariants Protected |
 | :--- | :--- |
-| `tests/server/sanitizePortfolio.test.ts` | Pure deep-cloning, `contact.phone` removal, `showOnWebsite === true` filtering across all 6 website arrays, active `focusAreas` filtering, HTTPS-only `publicResumes` validation |
+| `tests/server/sanitizePortfolio.test.ts` | Pure deep-cloning, strict UI-only field allowlist across top level, sections, `contact`, `metadata`, and `timeline`, unknown-field stripping, `showOnWebsite === true` and active `focusAreas` filtering, HTTPS-only `publicResumes` validation, and `PublicPortfolio` type boundary |
 | `tests/server/portfolioData.test.ts` | `PROFESSIONAL_ID` validation and `_id` lookup errors, language normalization, `generalist_online_resume` & legacy `targetRole` matching, `ObjectId`/string candidate queries, newest resume tie-breaking, HTTP reachability filtering (drops 401/403/404/410, fails open on 5xx/timeouts), project `priorityScore` sorting, `websiteMaxProjects` validation & slicing (1–50, default 6), and `fetch-db.js` snapshot generation |
 | `tests/server/collectionBoundary.test.ts` | Static AST and runtime Mongoose checks ensuring server code reads only `professionals` and `resumes` and never accesses private collections (`applications`, `jobPostings`, `coverLetters`, `companies`, or arbitrary collections) |
-| `tests/server/publicPayloadIntegrity.test.ts` | Guards committed `public/data/portfolio.json` (privacy, sorting, and `websiteMaxProjects` cap), `public/robots.txt`, `public/site.webmanifest` icons, and `index.html` JSON-LD against privacy leaks or broken assets |
+| `tests/server/publicPayloadIntegrity.test.ts` | Guards committed `public/data/portfolio.json` (strict field allowlist, visibility filters, sorting, and `MAX_WEBSITE_MAX_PROJECTS` upper bound), `public/robots.txt`, `public/site.webmanifest` icons, and `index.html` JSON-LD against privacy leaks or broken assets |
 | `tests/server/generateBadges.test.ts` | Verifies Shields.io `tests.json` / `coverage.json` payload schemas, pass/fail formatting, and coverage color thresholds |
 | `tests/server/verifyBundle.test.ts` | Verifies minified static chunk import parsing, cycle detection (`vendor-react <-> vendor-i18n`, 3-node cycles, self-loops), and missing asset detection |
 | `tests/frontend/assets.test.ts` | Localized resume URL resolution (including `/v<number>/` Cloudinary paths), `%PDF-` magic-byte verification, `application/pdf` Blob normalization, `cache: 'no-store'` `/data/portfolio.json` refresh retries, `.env` fallbacks, and error alert store |
@@ -191,7 +191,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `src/utils/` | Pseudo-markdown parser (`formatText.tsx`), localized date formatters (`date.ts`), and live SVG favicon updater (`favicon.ts`) |
 | `src/components/` | Page sections and UI primitives, including inline SVG flags (`CountryFlag.tsx`), keyboard shortcut modal (`KeyboardShortcutsHelp.tsx`), and accessible resume error notifications (`ResumeDownloadAlert.tsx`) |
 | `src/i18n/` | `react-i18next` setup and static UI translation files (`locales/en.ts`, `fr.ts`, `pt.ts`) |
-| `src/types/database.ts` | TypeScript interfaces for MongoDB collections (`professionals`, `resumes`, `coverLetters`) and derived `publicResumes` |
+| `src/types/database.ts` | TypeScript interfaces for MongoDB collections (`professionals`, `resumes`, `coverLetters`), derived `publicResumes`, and the strict `PublicPortfolio` allowlist type consumed by `usePortfolioData` |
 | `public/` | Static `data/portfolio.json`, SVG/ICO/PNG favicons and Home Screen icons, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `CNAME` |
 | `scripts/` | `ci-summary.mjs` (formats GitHub Actions Job Summaries), `generate-badges.mjs` (writes Shields.io endpoint JSON for the orphan `badges` branch), and `verify-bundle.mjs` (post-build static chunk cycle guard & V8 ESM boot smoke test) |
 | `tests/` | Vitest server (`tests/server/`) and frontend (`tests/frontend/`) test suites + `tests/setup.ts` |
@@ -204,8 +204,8 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 1. `server/portfolioData.js` validates `PROFESSIONAL_ID` (24-character hex MongoDB `ObjectId`, no fallback to profile name), queries `professionals` by `_id`, and queries matching `resumes` documents where `metadata.templateUsed === "generalist_online_resume"` or legacy `metadata.targetRole === "Generalist Online Resume"`.
 2. It selects the newest valid `https://` `finalOutput.pdfUrl` per normalized language (`en`, `fr`, `pt-br`), tie-breaking by `_id` timestamp when `generatedAt` matches.
 3. During SSG builds (`server/fetch-db.js`), `filterReachablePublicResumes` sends HTTP `HEAD` checks and omits unreachable `401`/`403`/`404`/`410` URLs so the frontend falls back safely to `.env` (failing open on transient 5xx/timeouts).
-4. `sanitizePublicPortfolio(doc, publicResumes)` in `server/sanitizePortfolio.js` deep-clones the document, deletes `contact.phone`, filters `experiences`, `education`, `projects`, `volunteering`, `achievements`, and `interests` to `metadata.showOnWebsite === true`, filters `focusAreas` to `metadata.isActive !== false`, and preserves only validated `publicResumes`.
-5. `projects` are sorted by descending `metadata.priorityScore` and capped to the first `N` items via `resolveWebsiteMaxProjects(profile.metadata?.websiteMaxProjects)` (whole number `1–50`, defaulting to `6` when missing or invalid) before serializing to `public/data/portfolio.json` or responding to `GET /api/portfolio`. Other sections are never capped.
+4. `sanitizePublicPortfolio(doc, publicResumes)` in `server/sanitizePortfolio.js` deep-clones the document, filters `experiences`, `education`, `projects`, and `achievements` to `metadata.showOnWebsite === true` and `focusAreas` to `metadata.isActive !== false`, applies a strict allowlist keeping only UI-rendered fields (dropping `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `volunteering`, `interests`, CV-only fields, and any unknown fields), and preserves only validated `publicResumes`.
+5. `projects` are sorted by descending `metadata.priorityScore` and capped to the first `N` items using `resolveWebsiteMaxProjects(profile.metadata?.websiteMaxProjects)` from the raw database profile (whole number `1–50`, defaulting to `6` when missing or invalid) before serializing to `public/data/portfolio.json` or responding to `GET /api/portfolio`. Other sections are never capped.
 
 </details>
 

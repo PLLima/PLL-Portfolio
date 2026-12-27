@@ -560,6 +560,8 @@ describe('resolveWebsiteMaxProjects & project limit in fetchSanitizedPortfolio',
       });
 
       const written = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
+      expect(written).not.toHaveProperty('_id');
+      expect(written).not.toHaveProperty('metadata');
       expect(written.contact).not.toHaveProperty('phone');
       expect(written.projects).toHaveLength(4);
       expect(

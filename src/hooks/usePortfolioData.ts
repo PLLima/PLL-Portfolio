@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import type { Professional } from '@/types/database';
+import type { PublicPortfolio } from '@/types/database';
 
 export const usePortfolioData = () => {
-  return useQuery<Professional, Error>({
+  return useQuery<PublicPortfolio, Error>({
     queryKey: ['portfolioData'],
     queryFn: async () => {
       // In development, fetch from the live Express API.
@@ -37,7 +37,7 @@ export const usePortfolioData = () => {
         return obj;
       };
 
-      return mapPtBrToPt(rawData) as Professional;
+      return mapPtBrToPt(rawData) as PublicPortfolio;
     },
     // The portfolio data is relatively static during a session, 
     // so we can set a high staleTime to prevent unnecessary re-fetching.

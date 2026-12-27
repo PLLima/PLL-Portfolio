@@ -4,24 +4,139 @@
  *
  * Guarantees:
  * - Pure function: returns a deep-cloned JSON-safe object without mutating `doc`.
- * - Removes `contact.phone` so no phone number is ever shipped publicly.
- * - Filters website-scoped arrays to retain only entries with `metadata.showOnWebsite === true`.
+ * - Strict allowlist: publishes only the fields rendered by the website UI, dropping
+ *   `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `volunteering`,
+ *   `interests`, CV-only subfields, and any unknown or future fields at every level.
+ * - Filters `experiences`, `education`, `projects`, and `achievements` to retain only
+ *   entries with `metadata.showOnWebsite === true`.
  * - Filters `focusAreas` to retain only entries with `metadata.isActive !== false`.
- * - Eliminates hidden entries completely so none of their `_id` values or fields leak.
  * - Preserves `publicResumes` with only supported language keys (`en`, `fr`, `pt-br`)
  *   and valid `https://` URLs.
  */
 
-const WEBSITE_FILTERED_ARRAYS = [
-  'experiences',
-  'education',
-  'projects',
-  'volunteering',
-  'achievements',
-  'interests',
-];
+const SUPPORTED_PUBLIC_RESUME_LANGUAGES = Object.freeze(['en', 'fr', 'pt-br']);
 
-const SUPPORTED_PUBLIC_RESUME_LANGUAGES = ['en', 'fr', 'pt-br'];
+const PUBLIC_FIELD_ALLOWLIST = Object.freeze({
+  topLevel: Object.freeze([
+    'name',
+    'contact',
+    'location',
+    'i18n_strings',
+    'focusAreas',
+    'skills',
+    'languages',
+    'experiences',
+    'education',
+    'projects',
+    'achievements',
+    'publicResumes',
+  ]),
+  contact: Object.freeze(['email', 'linkedin', 'github']),
+  i18n_strings: Object.freeze(['tagline', 'about']),
+  sections: Object.freeze({
+    focusAreas: Object.freeze({
+      fields: Object.freeze(['_id', 'icon', 'title', 'description', 'metadata']),
+      nested: Object.freeze({
+        metadata: Object.freeze(['displayOrder', 'isActive']),
+      }),
+      filter: (item) => item?.metadata?.isActive !== false,
+    }),
+    skills: Object.freeze({
+      fields: Object.freeze(['_id', 'name', 'category']),
+      nested: Object.freeze({}),
+    }),
+    languages: Object.freeze({
+      fields: Object.freeze(['_id', 'language', 'level', 'metadata']),
+      nested: Object.freeze({
+        metadata: Object.freeze(['displayOrder']),
+      }),
+    }),
+    experiences: Object.freeze({
+      fields: Object.freeze([
+        '_id',
+        'title',
+        'company',
+        'companyUrl',
+        'location',
+        'timeline',
+        'detailedDescription',
+        'metadata',
+      ]),
+      nested: Object.freeze({
+        timeline: Object.freeze(['startDate', 'endDate']),
+        metadata: Object.freeze(['showOnWebsite']),
+      }),
+      filter: (item) => item?.metadata?.showOnWebsite === true,
+    }),
+    education: Object.freeze({
+      fields: Object.freeze([
+        '_id',
+        'degree',
+        'institution',
+        'institutionUrl',
+        'country',
+        'timeline',
+        'briefDescription',
+        'metadata',
+      ]),
+      nested: Object.freeze({
+        timeline: Object.freeze(['startDate', 'endDate', 'courseworkEndDate']),
+        metadata: Object.freeze(['ongoing', 'showOnWebsite']),
+      }),
+      filter: (item) => item?.metadata?.showOnWebsite === true,
+    }),
+    projects: Object.freeze({
+      fields: Object.freeze([
+        '_id',
+        'name',
+        'url',
+        'briefDescription',
+        'techStackRefs',
+        'metadata',
+      ]),
+      nested: Object.freeze({
+        metadata: Object.freeze(['priorityScore', 'showOnWebsite']),
+      }),
+      filter: (item) => item?.metadata?.showOnWebsite === true,
+    }),
+    achievements: Object.freeze({
+      fields: Object.freeze(['_id', 'link', 'dateIssued', 'metadata']),
+      nested: Object.freeze({
+        metadata: Object.freeze(['displayTitle', 'linkText', 'showOnWebsite']),
+      }),
+      filter: (item) => item?.metadata?.showOnWebsite === true,
+    }),
+  }),
+});
+
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function hasOwn(obj, key) {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+}
+
+function pickAllowedFields(source, allowedKeys, nestedAllowlist = {}) {
+  const result = {};
+
+  for (const key of allowedKeys) {
+    if (!hasOwn(source, key) || source[key] === undefined) {
+      continue;
+    }
+
+    const nestedKeys = nestedAllowlist[key];
+    if (nestedKeys) {
+      if (isPlainObject(source[key])) {
+        result[key] = pickAllowedFields(source[key], nestedKeys);
+      }
+    } else {
+      result[key] = source[key];
+    }
+  }
+
+  return result;
+}
 
 function isValidHttpsUrl(value) {
   if (typeof value !== 'string') {
@@ -42,7 +157,7 @@ function isValidHttpsUrl(value) {
 }
 
 function sanitizePublicResumes(publicResumes) {
-  if (!publicResumes || typeof publicResumes !== 'object' || Array.isArray(publicResumes)) {
+  if (!isPlainObject(publicResumes)) {
     return {};
   }
 
@@ -64,27 +179,43 @@ function sanitizePublicPortfolio(doc, publicResumes) {
 
   // Deep-clone via JSON round-trip to avoid mutating the input document
   // and to normalize BSON types (e.g., ObjectId, Date) identically to wire output.
-  const sanitized = JSON.parse(JSON.stringify(doc));
+  const cloned = JSON.parse(JSON.stringify(doc));
+  const sanitized = {};
 
-  if (sanitized.contact && typeof sanitized.contact === 'object') {
-    delete sanitized.contact.phone;
+  if (hasOwn(cloned, 'name') && cloned.name !== undefined) {
+    sanitized.name = cloned.name;
   }
 
-  for (const field of WEBSITE_FILTERED_ARRAYS) {
-    if (Array.isArray(sanitized[field])) {
-      sanitized[field] = sanitized[field].filter(
-        (item) => item?.metadata?.showOnWebsite === true
-      );
-    }
+  if (isPlainObject(cloned.contact)) {
+    sanitized.contact = pickAllowedFields(cloned.contact, PUBLIC_FIELD_ALLOWLIST.contact);
   }
 
-  if (Array.isArray(sanitized.focusAreas)) {
-    sanitized.focusAreas = sanitized.focusAreas.filter(
-      (item) => item?.metadata?.isActive !== false
+  if (hasOwn(cloned, 'location') && cloned.location !== undefined) {
+    sanitized.location = cloned.location;
+  }
+
+  if (isPlainObject(cloned.i18n_strings)) {
+    sanitized.i18n_strings = pickAllowedFields(
+      cloned.i18n_strings,
+      PUBLIC_FIELD_ALLOWLIST.i18n_strings
     );
   }
 
-  const rawPublicResumes = publicResumes !== undefined ? publicResumes : sanitized.publicResumes;
+  for (const [sectionName, spec] of Object.entries(PUBLIC_FIELD_ALLOWLIST.sections)) {
+    if (!Array.isArray(cloned[sectionName])) {
+      continue;
+    }
+
+    const filtered = spec.filter
+      ? cloned[sectionName].filter(spec.filter)
+      : cloned[sectionName];
+
+    sanitized[sectionName] = filtered
+      .filter(isPlainObject)
+      .map((item) => pickAllowedFields(item, spec.fields, spec.nested));
+  }
+
+  const rawPublicResumes = publicResumes !== undefined ? publicResumes : cloned.publicResumes;
   if (rawPublicResumes !== undefined) {
     sanitized.publicResumes = sanitizePublicResumes(rawPublicResumes);
   }
@@ -94,6 +225,7 @@ function sanitizePublicPortfolio(doc, publicResumes) {
 
 module.exports = {
   SUPPORTED_PUBLIC_RESUME_LANGUAGES,
+  PUBLIC_FIELD_ALLOWLIST,
   isValidHttpsUrl,
   sanitizePublicResumes,
   sanitizePublicPortfolio,
