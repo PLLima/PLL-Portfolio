@@ -1,6 +1,7 @@
 import { Briefcase, MapPin, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AnimatedSection, AnimatedItem } from '@/components/AnimatedSection';
+import { VolunteeringBlock } from '@/components/VolunteeringBlock';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
 import { compareNewestFirst, formatDateRange } from '@/utils/date';
@@ -111,6 +112,8 @@ export function ExperienceSection() {
             ))}
           </div>
         </div>
+
+        <VolunteeringBlock entries={profile.volunteering} />
       </div>
     </section>
   );

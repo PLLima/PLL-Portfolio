@@ -18,8 +18,6 @@ function _verifyDroppedFieldsAreTypeErrors(portfolio: PublicPortfolio) {
   void portfolio._id;
   // @ts-expect-error top-level metadata is dropped from PublicPortfolio
   void portfolio.metadata;
-  // @ts-expect-error volunteering is dropped from PublicPortfolio
-  void portfolio.volunteering;
   // @ts-expect-error interests is dropped from PublicPortfolio
   void portfolio.interests;
   // @ts-expect-error contact.phone is dropped from PublicPortfolio
@@ -50,6 +48,8 @@ function _verifyDroppedFieldsAreTypeErrors(portfolio: PublicPortfolio) {
   void portfolio.projects[0]?.timeline;
   // @ts-expect-error projects[].detailedDescription is dropped from PublicPortfolio
   void portfolio.projects[0]?.detailedDescription;
+  // @ts-expect-error volunteering[].detailedDescription is dropped from PublicPortfolio
+  void portfolio.volunteering?.[0]?.detailedDescription;
   // @ts-expect-error achievements[].event is dropped from PublicPortfolio
   void portfolio.achievements[0]?.event;
   // @ts-expect-error achievements[].awardOrRole is dropped from PublicPortfolio
@@ -253,7 +253,43 @@ describe('sanitizePublicPortfolio', () => {
       },
     ],
     volunteering: [
-      { _id: 'vol-1', metadata: { showOnWebsite: true } },
+      {
+        _id: 'vol-1',
+        roleTitle: { en: 'Workshop helper' },
+        organization: { en: 'Invented Repair Café' },
+        organizationUrl: 'https://repair.example.org',
+        location: { en: 'Sampletown' },
+        timeline: { startDate: '2024-02', endDate: '2024-06', unknownTimeline: 'secret' },
+        briefDescription: { en: 'Repaired lamps' },
+        detailedDescription: { en: ['CV bullet'] },
+        metadata: { showOnWebsite: true, unknownMeta: 'secret' },
+        unknownEntryField: 'secret',
+      },
+      {
+        _id: 'vol-2',
+        roleTitle: { en: 'Hidden helper' },
+        metadata: { showOnWebsite: false },
+      },
+      {
+        _id: 'vol-3',
+        roleTitle: { en: 'Unflagged helper' },
+        metadata: {},
+      },
+      {
+        _id: 'vol-4',
+        roleTitle: { en: 'Helper flagged with a text' },
+        metadata: { showOnWebsite: 'true' },
+      },
+      {
+        _id: 'vol-5',
+        roleTitle: { en: 'Kitchen helper' },
+        organization: { en: 'Invented Soup Kitchen' },
+        organizationUrl: '',
+        location: { en: 'Sampletown' },
+        timeline: { startDate: '2026-01', endDate: null },
+        briefDescription: { en: '' },
+        metadata: { showOnWebsite: true },
+      },
     ],
     achievements: [
       {
@@ -304,7 +340,6 @@ describe('sanitizePublicPortfolio', () => {
     expect(sanitized).not.toHaveProperty('__v');
     expect(sanitized).not.toHaveProperty('unknownTopLevel');
     expect(sanitized).not.toHaveProperty('metadata');
-    expect(sanitized).not.toHaveProperty('volunteering');
     expect(sanitized).not.toHaveProperty('interests');
 
     // Contact & i18n_strings exact keys
@@ -399,6 +434,30 @@ describe('sanitizePublicPortfolio', () => {
       },
     ]);
 
+    // Volunteering (showOnWebsite === true, in the stored order; drops detailedDescription, unknown fields)
+    expect(sanitized.volunteering).toEqual([
+      {
+        _id: 'vol-1',
+        roleTitle: { en: 'Workshop helper' },
+        organization: { en: 'Invented Repair Café' },
+        organizationUrl: 'https://repair.example.org',
+        location: { en: 'Sampletown' },
+        timeline: { startDate: '2024-02', endDate: '2024-06' },
+        briefDescription: { en: 'Repaired lamps' },
+        metadata: { showOnWebsite: true },
+      },
+      {
+        _id: 'vol-5',
+        roleTitle: { en: 'Kitchen helper' },
+        organization: { en: 'Invented Soup Kitchen' },
+        organizationUrl: '',
+        location: { en: 'Sampletown' },
+        timeline: { startDate: '2026-01', endDate: null },
+        briefDescription: { en: '' },
+        metadata: { showOnWebsite: true },
+      },
+    ]);
+
     // Achievements (showOnWebsite === true; drops event, eventType, awardOrRole, issuer, metadata.outcome, unknown fields)
     expect(sanitized.achievements).toEqual([
       {
@@ -433,6 +492,19 @@ describe('sanitizePublicPortfolio', () => {
     expect(serialized).not.toContain('unknownTimeline');
     expect(serialized).not.toContain('must-be-dropped');
     expect(serialized).not.toContain('private-address');
+  });
+
+  it('publishes an empty volunteering list when no entry is switched on, and none when the profile has no list', () => {
+    const hidden = { _id: 'vol-1', roleTitle: { en: 'Hidden' }, metadata: { showOnWebsite: false } };
+
+    expect(sanitizePublicPortfolio({ name: 'Test', volunteering: [hidden] })).toEqual({
+      name: 'Test',
+      volunteering: [],
+    });
+    expect(sanitizePublicPortfolio({ name: 'Test' })).not.toHaveProperty('volunteering');
+    expect(sanitizePublicPortfolio({ name: 'Test', volunteering: 'invalid' })).not.toHaveProperty(
+      'volunteering'
+    );
   });
 
   it('sanitizes embedded publicResumes when no second argument is supplied', () => {

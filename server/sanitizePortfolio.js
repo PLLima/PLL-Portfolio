@@ -5,10 +5,10 @@
  * Guarantees:
  * - Pure function: returns a deep-cloned JSON-safe object without mutating `doc`.
  * - Strict allowlist: publishes only the fields rendered by the website UI, dropping
- *   `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `volunteering`,
- *   `interests`, CV-only subfields, and any unknown or future fields at every level.
- * - Filters `experiences`, `education`, `projects`, and `achievements` to retain only
- *   entries with `metadata.showOnWebsite === true`.
+ *   `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `interests`,
+ *   CV-only subfields, and any unknown or future fields at every level.
+ * - Filters `experiences`, `education`, `projects`, `volunteering`, and `achievements`
+ *   to retain only entries with `metadata.showOnWebsite === true`.
  * - Filters `focusAreas` to retain only entries with `metadata.isActive !== false`.
  * - Preserves `publicResumes` with only supported language keys (`en`, `fr`, `pt-br`)
  *   and valid `https://` URLs.
@@ -28,6 +28,7 @@ const PUBLIC_FIELD_ALLOWLIST = Object.freeze({
     'experiences',
     'education',
     'projects',
+    'volunteering',
     'achievements',
     'publicResumes',
   ]),
@@ -96,6 +97,23 @@ const PUBLIC_FIELD_ALLOWLIST = Object.freeze({
       ]),
       nested: Object.freeze({
         metadata: Object.freeze(['priorityScore', 'showOnWebsite']),
+      }),
+      filter: (item) => item?.metadata?.showOnWebsite === true,
+    }),
+    volunteering: Object.freeze({
+      fields: Object.freeze([
+        '_id',
+        'roleTitle',
+        'organization',
+        'organizationUrl',
+        'location',
+        'timeline',
+        'briefDescription',
+        'metadata',
+      ]),
+      nested: Object.freeze({
+        timeline: Object.freeze(['startDate', 'endDate']),
+        metadata: Object.freeze(['showOnWebsite']),
       }),
       filter: (item) => item?.metadata?.showOnWebsite === true,
     }),

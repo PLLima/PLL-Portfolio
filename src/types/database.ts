@@ -324,6 +324,22 @@ export interface PublicProject {
   };
 }
 
+export interface PublicVolunteering {
+  _id: string;
+  roleTitle: LocalizedString;
+  organization: LocalizedString;
+  organizationUrl: string;
+  location: LocalizedString;
+  timeline: {
+    startDate: YearMonth;
+    endDate: YearMonth | null;
+  };
+  briefDescription: LocalizedString;
+  metadata: {
+    showOnWebsite: boolean;
+  };
+}
+
 export interface PublicAchievement {
   _id: string;
   link: string;
@@ -349,6 +365,7 @@ export interface PublicPortfolio {
   experiences: PublicExperience[];
   education: PublicEducation[];
   projects: PublicProject[];
+  volunteering?: PublicVolunteering[]; // Absent from snapshots written before the block existed
   achievements: PublicAchievement[];
   publicResumes?: Partial<Record<LanguageCode, string>>;
 }

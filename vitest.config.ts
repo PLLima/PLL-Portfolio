@@ -31,6 +31,7 @@ export default defineConfig({
         'src/hooks/useTheme.ts',
         'src/components/CountryFlag.tsx',
         'src/components/ResumeDownloadAlert.tsx',
+        'src/components/VolunteeringBlock.tsx',
         'src/lib/utils.ts',
       ],
       thresholds: {

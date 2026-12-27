@@ -27,7 +27,7 @@ Built with React 18, TypeScript, and Vite using a **build-time Static Site Gener
 
 ## Architecture at a Glance
 
-Static UI labels live in `react-i18next` locale files (`EN`, `PT-BR`, `FR`), static image and fallback resume URLs live in `.env` (consumed through `src/config/assets.ts`), and all dynamic career records (`About`, `Experience`, `Education`, `Projects`, `Skills`, `Achievements`, `Interests`, `FocusAreas`) alongside active `generalist_online_resume` PDF URLs are maintained in MongoDB (`portfolio` database).
+Static UI labels live in `react-i18next` locale files (`EN`, `PT-BR`, `FR`), static image and fallback resume URLs live in `.env` (consumed through `src/config/assets.ts`), and all dynamic career records (`About`, `Experience`, `Education`, `Projects`, `Volunteering`, `Skills`, `Achievements`, `Interests`, `FocusAreas`) alongside active `generalist_online_resume` PDF URLs are maintained in MongoDB (`portfolio` database).
 
 ```mermaid
 flowchart LR
@@ -44,6 +44,7 @@ flowchart LR
 - **Production (SSG):** GitHub Actions runs `node server/fetch-db.js`, verifies HTTP reachability of resolved CV URLs, strips private/hidden fields, sorts visible projects by descending `priorityScore` and caps them to `professionals.metadata.websiteMaxProjects` (whole number 1–50, default 6), compiles `public/data/portfolio.json`, and deploys the static Vite bundle to GitHub Pages.
 - **Development (Live DB):** Running `node server/index.js` alongside `npm run dev` proxies `/api/portfolio` directly to MongoDB through Express so database edits appear without rebuilding.
 - **Website vs. CV granularity:** `Projects` and `Education` display `briefDescription` on the website, while `Experiences` display `detailedDescription` bullet points (including extra roles such as Physics Tutor omitted from the concise PDF CV). Complete records remain in MongoDB for automated CV generation.
+- **Volunteering block:** The experience section ends with a small **Volunteering** block (`VolunteeringBlock.tsx`) that lists the `volunteering` entries with `metadata.showOnWebsite === true`, the latest first. It shows, and the public data contains, only `roleTitle`, `organization`, `organizationUrl`, `location`, `timeline` (`startDate`, `endDate`; no `endDate` means ongoing), and `briefDescription`, next to `_id` and `metadata.showOnWebsite`. A text without a translation appears in another language with its `lang`. Without a visible entry, neither the title nor its space is there. `Interests` are never published.
 
 ---
 
@@ -84,7 +85,7 @@ flowchart LR
 - Open Graph and Twitter Card tags, canonical URL (`https://pllima.com`), multilingual `public/sitemap.xml`, and `public/robots.txt` (`Disallow: /*.pdf$` to block crawler indexing of raw PDFs).
 - JSON-LD `Person` schema in `index.html` exposes `contact@pllima.com` and the metropolitan Paris area while excluding personal phone numbers.
 - External Cloudinary resume links include `rel="nofollow noopener noreferrer"`.
-- Build-time and dev API sanitization (`server/sanitizePortfolio.js`) applies a strict field allowlist on top of visibility filters (`showOnWebsite === true`, `focusAreas.metadata.isActive !== false`) so only UI-rendered fields ship publicly; `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `volunteering`, `interests`, CV-only subfields, and any unknown fields are dropped automatically.
+- Build-time and dev API sanitization (`server/sanitizePortfolio.js`) applies a strict field allowlist on top of visibility filters (`showOnWebsite === true`, `focusAreas.metadata.isActive !== false`) so only UI-rendered fields ship publicly; the profile's `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `interests`, CV-only subfields, and any unknown fields are dropped automatically.
 
 > [!IMPORTANT]
 > When changing branding or meta tags, update `index.html` and regenerate the Open Graph social preview image if needed.
@@ -177,6 +178,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `tests/frontend/formatText.test.tsx` | Pseudo-markdown emphasis (`*bold*`, `**italic**`) rendering and Typewriter token splitting with zero leaked asterisks |
 | `tests/frontend/themeAndFavicon.test.ts` | Live OS `prefers-color-scheme` sync, `pll-theme-override` persistence/clearing, legacy `theme` cleanup, cross-tab `storage` sync, SVG data-URI favicon injection while preserving ICO/PNG fallbacks |
 | `tests/frontend/hooksAndComponents.test.tsx` | `usePortfolioData` `pt-br` key mirroring, `useColumns` breakpoints, `useDocumentLang`, `useKeyboardNavigation` (`Alt+1..6`, `Home`, `End`, `Ctrl+P` PDF print iframe, refresh retry, alert on failure, input guards), `HeroSection` resume download & failure alert, `ResumeDownloadAlert`, `CountryFlag` SVG mapping, `cn` utility |
+| `tests/frontend/volunteeringBlock.test.tsx` | `VolunteeringBlock` with no, one, and several entries, newest-first order, ongoing entries, safe external links, optional and untranslated texts, titles in EN/FR/PT-BR, and heading levels inside `ExperienceSection` |
 | `tests/frontend/i18nLocales.test.ts` | Strict key parity across `en`, `fr`, and `pt`, non-empty strings, placeholder consistency (`{centralesupelec}`, `{ufrgs}`), and French non-breaking space typography before `:` |
 
 ---
@@ -188,7 +190,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `server/` | Build-time SSG fetcher (`fetch-db.js`), local Express API (`index.js`), MongoDB query & resume resolver (`portfolioData.js`), and payload sanitizer (`sanitizePortfolio.js`) |
 | `src/config/assets.ts` | Cloudinary static image URLs, fixed `.env` fallback resume URLs, and shared PDF fetch/refresh/fallback helpers (`isValidHttpsUrl`, `resolveResumeUrl`, `fetchResumePdfBlob`, `fetchResumePdfWithFallback`, `loadResumePdf`) |
 | `src/hooks/` | Shared hooks: theme store (`useTheme.ts`), portfolio query (`usePortfolioData.ts`), HTML `lang` sync (`useDocumentLang.ts`), masonry breakpoints (`useColumns.ts`), and keyboard/print interception (`useKeyboardNavigation.ts`) |
-| `src/utils/` | Pseudo-markdown parser (`formatText.tsx`), localized date formatters and the newest-first timeline order (`date.ts`), and live SVG favicon updater (`favicon.ts`) |
+| `src/utils/` | Pseudo-markdown parser (`formatText.tsx`), localized date formatters and the newest-first timeline order (`date.ts`), translation fallback with its `lang` (`localizedText.ts`), and live SVG favicon updater (`favicon.ts`) |
 | `src/components/` | Page sections and UI primitives, including inline SVG flags (`CountryFlag.tsx`), keyboard shortcut modal (`KeyboardShortcutsHelp.tsx`), and accessible resume error notifications (`ResumeDownloadAlert.tsx`) |
 | `src/i18n/` | `react-i18next` setup and static UI translation files (`locales/en.ts`, `fr.ts`, `pt.ts`) |
 | `src/types/database.ts` | TypeScript interfaces for MongoDB collections (`professionals`, `resumes`, `coverLetters`), derived `publicResumes`, and the strict `PublicPortfolio` allowlist type consumed by `usePortfolioData` |
@@ -204,7 +206,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 1. `server/portfolioData.js` validates `PROFESSIONAL_ID` (24-character hex MongoDB `ObjectId`, no fallback to profile name), queries `professionals` by `_id`, and queries matching `resumes` documents where `metadata.templateUsed === "generalist_online_resume"` or legacy `metadata.targetRole === "Generalist Online Resume"`.
 2. It selects the newest valid `https://` `finalOutput.pdfUrl` per normalized language (`en`, `fr`, `pt-br`), tie-breaking by `_id` timestamp when `generatedAt` matches.
 3. During SSG builds (`server/fetch-db.js`), `filterReachablePublicResumes` sends HTTP `HEAD` checks and omits unreachable `401`/`403`/`404`/`410` URLs so the frontend falls back safely to `.env` (failing open on transient 5xx/timeouts).
-4. `sanitizePublicPortfolio(doc, publicResumes)` in `server/sanitizePortfolio.js` deep-clones the document, filters `experiences`, `education`, `projects`, and `achievements` to `metadata.showOnWebsite === true` and `focusAreas` to `metadata.isActive !== false`, applies a strict allowlist keeping only UI-rendered fields (dropping `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `volunteering`, `interests`, CV-only fields, and any unknown fields), and preserves only validated `publicResumes`.
+4. `sanitizePublicPortfolio(doc, publicResumes)` in `server/sanitizePortfolio.js` deep-clones the document, filters `experiences`, `education`, `projects`, `volunteering`, and `achievements` to `metadata.showOnWebsite === true` and `focusAreas` to `metadata.isActive !== false`, applies a strict allowlist keeping only UI-rendered fields (dropping the profile's `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `interests`, CV-only fields, and any unknown fields), and preserves only validated `publicResumes`.
 5. `projects` are sorted by descending `metadata.priorityScore` and capped to the first `N` items using `resolveWebsiteMaxProjects(profile.metadata?.websiteMaxProjects)` from the raw database profile (whole number `1–50`, defaulting to `6` when missing or invalid) before serializing to `public/data/portfolio.json` or responding to `GET /api/portfolio`. Other sections are never capped.
 
 </details>

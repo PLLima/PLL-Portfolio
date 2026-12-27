@@ -30,6 +30,7 @@ export default {
     title: 'Expérience',
     titleHighlight: 'professionnelle',
     subtitle: 'Un parcours professionnel axé sur l\'ingénierie logicielle et l\'apprentissage automatique',
+    volunteering: 'Bénévolat',
   },
   education: {
     title: 'Formation &',

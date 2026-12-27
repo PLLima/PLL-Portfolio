@@ -25,6 +25,7 @@ const EXPECTED_TOP_LEVEL_KEYS = new Set([
   'experiences',
   'education',
   'projects',
+  'volunteering',
   'achievements',
   'publicResumes',
 ]);
@@ -91,6 +92,22 @@ const EXPECTED_SECTION_SHAPES: Record<
     ]),
     nested: {
       metadata: new Set(['priorityScore', 'showOnWebsite']),
+    },
+  },
+  volunteering: {
+    fields: new Set([
+      '_id',
+      'roleTitle',
+      'organization',
+      'organizationUrl',
+      'location',
+      'timeline',
+      'briefDescription',
+      'metadata',
+    ]),
+    nested: {
+      timeline: new Set(['startDate', 'endDate']),
+      metadata: new Set(['showOnWebsite']),
     },
   },
   achievements: {
@@ -192,7 +209,6 @@ describe('Committed public static payload & SEO privacy invariants', () => {
 
     expect(payload).not.toHaveProperty('_id');
     expect(payload).not.toHaveProperty('metadata');
-    expect(payload).not.toHaveProperty('volunteering');
     expect(payload).not.toHaveProperty('interests');
     expect(payload.contact).toBeDefined();
     expect(payload.contact).not.toHaveProperty('phone');
@@ -202,6 +218,7 @@ describe('Committed public static payload & SEO privacy invariants', () => {
       'experiences',
       'education',
       'projects',
+      'volunteering',
       'achievements',
     ] as const;
 
@@ -243,11 +260,19 @@ describe('Committed public static payload & SEO privacy invariants', () => {
       name: 'Pedro',
       contact: { email: 'a@b.com', phone: '+33', extraContact: true },
       i18n_strings: { tagline: { en: 't' }, about: { en: 'a' }, secretBio: { en: 's' } },
-      volunteering: [],
+      interests: [],
       skills: [{ _id: '1', name: { en: 'C++' }, category: 'hard_skill', proficiencyLevel: 5 }],
       experiences: [
         {
           _id: '1',
+          timeline: { startDate: '2025-01', endDate: null, leakedDate: '2025-02' },
+          metadata: { showOnWebsite: true, internalFlag: true },
+        },
+      ],
+      volunteering: [
+        {
+          _id: '1',
+          detailedDescription: { en: ['CV bullet'] },
           timeline: { startDate: '2025-01', endDate: null, leakedDate: '2025-02' },
           metadata: { showOnWebsite: true, internalFlag: true },
         },
@@ -257,7 +282,7 @@ describe('Committed public static payload & SEO privacy invariants', () => {
 
     expect(findUnexpectedPayloadFields(badPayload)).toEqual([
       '_id',
-      'volunteering',
+      'interests',
       'contact.phone',
       'contact.extraContact',
       'i18n_strings.secretBio',
@@ -265,6 +290,9 @@ describe('Committed public static payload & SEO privacy invariants', () => {
       'skills[0].proficiencyLevel',
       'experiences[0].timeline.leakedDate',
       'experiences[0].metadata.internalFlag',
+      'volunteering[0].detailedDescription',
+      'volunteering[0].timeline.leakedDate',
+      'volunteering[0].metadata.internalFlag',
     ]);
   });
 

@@ -30,6 +30,7 @@ export default {
     title: 'Professional',
     titleHighlight: 'Experience',
     subtitle: 'A professional track record focused on software engineering and machine learning',
+    volunteering: 'Volunteering',
   },
   education: {
     title: 'Education &',

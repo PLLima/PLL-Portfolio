@@ -30,6 +30,7 @@ export default {
     title: 'Experiência',
     titleHighlight: 'Profissional',
     subtitle: 'Um histórico profissional com foco em engenharia de software e aprendizado de máquina',
+    volunteering: 'Voluntariado',
   },
   education: {
     title: 'Formação &',
