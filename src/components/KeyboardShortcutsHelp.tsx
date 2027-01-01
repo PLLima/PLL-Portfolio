@@ -2,6 +2,7 @@ import { useState, useEffect, createContext, useContext, ReactNode } from 'react
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Keyboard, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { DURATION_FAST, EASE_REVEAL } from '@/lib/motion';
 
 // Context to share the open state
@@ -117,8 +118,8 @@ export function KeyboardShortcutsModal() {
             <div className="bg-card border border-border rounded-xl shadow-2xl p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Keyboard size={20} className="text-primary" />
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
+                    <AnimatedIcon icon={Keyboard} size={20} drawOnMount className="text-primary" />
                   </div>
                   <h2 id="keyboard-shortcuts-title" className="font-display text-xl font-semibold text-foreground">
                     {t('keyboard.title')}
@@ -126,10 +127,10 @@ export function KeyboardShortcutsModal() {
                 </div>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="icon-button w-8 h-8"
+                  className="icon-button icon-scope w-8 h-8"
                   aria-label={t('keyboard.close')}
                 >
-                  <X size={16} />
+                  <AnimatedIcon icon={X} size={16} />
                 </button>
               </div>
 
@@ -176,10 +177,10 @@ export function KeyboardShortcutsTrigger() {
   return (
     <button
       onClick={toggle}
-      className="pill inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary/50 hover:bg-primary text-muted-foreground hover:text-primary-foreground text-sm"
+      className="icon-scope pill inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary/50 hover:bg-primary text-muted-foreground hover:text-primary-foreground text-sm"
       aria-label={t('keyboard.title')}
     >
-      <Keyboard size={14} aria-hidden="true" />
+      <AnimatedIcon icon={Keyboard} size={14} />
       <kbd className="text-xs font-mono">?</kbd>
     </button>
   );

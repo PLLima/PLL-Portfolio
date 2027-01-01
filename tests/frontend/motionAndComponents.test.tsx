@@ -26,6 +26,8 @@ import { PageLoader } from '@/components/PageLoader';
 import { BackToTop } from '@/components/BackToTop';
 import { Header } from '@/components/Header';
 import { scrollToSection, scrollToTop } from '@/utils/scroll';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
+import { Globe } from 'lucide-react';
 import DynamicIcon, { stampSvgStrokeLengths } from '@/components/DynamicIcon';
 import { AboutSection } from '@/components/AboutSection';
 import { SkillsSection } from '@/components/SkillsSection';
@@ -213,6 +215,7 @@ const samplePortfolio: PublicPortfolio = {
 };
 
 let mockReducedMotion = false;
+let mockTouchDevice = false;
 const reducedMotionListeners = new Set<() => void>();
 
 function installMatchMediaMock() {
@@ -221,7 +224,11 @@ function installMatchMediaMock() {
     configurable: true,
     value: vi.fn((query: string) => ({
       get matches() {
-        return query.includes('prefers-reduced-motion') ? mockReducedMotion : false;
+        if (query.includes('prefers-reduced-motion')) return mockReducedMotion;
+        if (query.includes('hover: none') || query.includes('pointer: coarse')) {
+          return mockTouchDevice;
+        }
+        return false;
       },
       media: query,
       onchange: null,
@@ -295,6 +302,7 @@ class MockIntersectionObserver implements IntersectionObserver {
 
 beforeEach(async () => {
   lastObserverCallback = null;
+  mockTouchDevice = false;
   setReducedMotionPreference(false);
   vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -423,6 +431,74 @@ describe('DynamicIcon & SVG stroke measurement', () => {
     expect(p1.getAttribute('data-stroke-ready')).toBe('true');
     expect(p2.getAttribute('data-stroke-ready')).toBeNull();
     expect(p3.getAttribute('data-stroke-ready')).toBeNull();
+  });
+
+  it('draws AnimatedIcon on mount, on touch scroll-in and tap, and stays static under reduced motion', () => {
+    vi.useFakeTimers();
+    const rafCallbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+
+    // drawOnMount triggers active draw on next frame and resets after completion
+    const mounted = render(<AnimatedIcon icon={Globe} size={18} drawOnMount />);
+    const iconSpan = mounted.container.querySelector('.animated-icon')!;
+    act(() => {
+      rafCallbacks.shift()?.(0);
+    });
+    expect(iconSpan).toHaveAttribute('data-icon-draw', 'active');
+    act(() => {
+      vi.advanceTimersByTime(900);
+    });
+    expect(iconSpan).not.toHaveAttribute('data-icon-draw');
+    mounted.unmount();
+
+    // Touch device: scroll into view draws once with stagger; touch tap replays; mouse pointerdown ignored
+    mockTouchDevice = true;
+    const touched = render(
+      <button type="button" className="icon-scope">
+        <AnimatedIcon icon={Globe} size={18} staggerIndex={3} />
+      </button>
+    );
+    const touchSpan = touched.container.querySelector('.animated-icon')!;
+    const scopeBtn = touched.container.querySelector('button')!;
+
+    act(() => {
+      lastObserverCallback?.(
+        [{ target: touchSpan, isIntersecting: true, intersectionRatio: 0.5 } as unknown as IntersectionObserverEntry],
+        {} as IntersectionObserver
+      );
+      rafCallbacks.shift()?.(0);
+    });
+    expect(touchSpan).toHaveAttribute('data-icon-draw', 'active');
+
+    // Non-touch pointerdown does not restart; touch pointerdown cancels pending timer and restarts
+    const mouseEvent = new Event('pointerdown', { bubbles: true });
+    Object.defineProperty(mouseEvent, 'pointerType', { value: 'mouse' });
+    scopeBtn.dispatchEvent(mouseEvent);
+
+    const touchEvent = new Event('pointerdown', { bubbles: true });
+    Object.defineProperty(touchEvent, 'pointerType', { value: 'touch' });
+    scopeBtn.dispatchEvent(touchEvent);
+
+    // Triggering a second touch before rAF fires exercises cancelAnimationFrame cleanup
+    scopeBtn.dispatchEvent(touchEvent);
+    act(() => {
+      rafCallbacks.pop()?.(0);
+      vi.advanceTimersByTime(1100);
+    });
+    expect(touchSpan).not.toHaveAttribute('data-icon-draw');
+    touched.unmount();
+
+    // Reduced motion keeps icon static
+    setReducedMotionPreference(true);
+    const reduced = render(<AnimatedIcon icon={Globe} size={18} drawOnMount />);
+    expect(reduced.container.querySelector('.animated-icon')).not.toHaveAttribute('data-icon-draw');
+    reduced.unmount();
+    mockTouchDevice = false;
+    vi.useRealTimers();
   });
 });
 

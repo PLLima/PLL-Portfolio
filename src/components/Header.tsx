@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { cn } from '@/lib/utils';
 import { DURATION_FAST, EASE_REVEAL, EASE_UI, SPRING_INDICATOR, clampStagger } from '@/lib/motion';
 import { scrollToSection, scrollToTop, subscribeProgrammaticNavigation } from '@/utils/scroll';
@@ -252,7 +253,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              className="icon-button relative overflow-hidden"
+              className="icon-button icon-scope relative overflow-hidden"
               aria-label={t('accessibility.toggleMenu')}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"
@@ -267,7 +268,7 @@ export function Header() {
                     transition={{ duration: DURATION_FAST, ease: EASE_UI }}
                     aria-hidden="true"
                   >
-                    <X size={20} aria-hidden="true" />
+                    <AnimatedIcon icon={X} size={20} drawOnMount />
                   </motion.span>
                 ) : (
                   <motion.span
@@ -278,7 +279,7 @@ export function Header() {
                     transition={{ duration: DURATION_FAST, ease: EASE_UI }}
                     aria-hidden="true"
                   >
-                    <Menu size={20} aria-hidden="true" />
+                    <AnimatedIcon icon={Menu} size={20} drawOnMount />
                   </motion.span>
                 )}
               </AnimatePresence>

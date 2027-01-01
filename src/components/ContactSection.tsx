@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Mail, MapPin, Linkedin, Github, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AnimatedSection, AnimatedItem, MaskedReveal, HairlineRule } from '@/components/AnimatedSection';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
 import { resolveContactLinks } from '@/utils/contact';
@@ -85,12 +86,17 @@ export function ContactSection() {
               <AnimatedItem delay={0.16} className="w-full max-w-md mx-auto">
                 <a
                   href={`mailto:${email}`}
-                  className="group btn-sweep inline-flex items-center justify-center gap-3 w-full px-8 py-5 rounded-full bg-primary text-primary-foreground font-semibold text-lg"
+                  className="group icon-scope btn-sweep inline-flex items-center justify-center gap-3 w-full px-8 py-5 rounded-full bg-primary text-primary-foreground font-semibold text-lg"
                   style={{ boxShadow: 'var(--shadow-glow)' }}
                 >
-                  <Mail size={22} className="flex-shrink-0" aria-hidden="true" />
+                  <AnimatedIcon icon={Mail} size={22} staggerIndex={0} className="flex-shrink-0" />
                   <span>{t('contact.sendEmail')}</span>
-                  <ArrowRight size={18} className="leading-arrow-glide" aria-hidden="true" />
+                  <AnimatedIcon
+                    icon={ArrowRight}
+                    size={18}
+                    staggerIndex={1}
+                    wrapperClassName="leading-arrow-glide"
+                  />
                 </a>
               </AnimatedItem>
             )}
@@ -123,13 +129,14 @@ export function ContactSection() {
                             href={item.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group btn-sweep flex items-center justify-center gap-3 p-4 rounded-xl bg-secondary border border-border/60 hover:bg-primary hover:border-primary shadow-sm"
+                            className="group icon-scope btn-sweep flex items-center justify-center gap-3 p-4 rounded-xl bg-secondary border border-border/60 hover:bg-primary hover:border-primary shadow-sm"
                             aria-label={`${item.label} - ${t('accessibility.externalLink')}`}
                           >
-                            <IconComponent
+                            <AnimatedIcon
+                              icon={IconComponent}
                               size={20}
+                              staggerIndex={index + 2}
                               className="text-secondary-foreground group-hover:text-primary-foreground transition-colors"
-                              aria-hidden="true"
                             />
                             <span className="font-medium text-secondary-foreground group-hover:text-primary-foreground transition-colors">
                               {item.label}
@@ -150,8 +157,8 @@ export function ContactSection() {
 
             {/* Location & Live Local Time Metadata (BDSN / Uncommon touch, zero external API calls) */}
             <AnimatedItem delay={0.3} className="mt-10">
-              <div className="group/location pill inline-flex flex-wrap items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-primary/5 border border-primary/20 text-foreground font-medium text-sm hover:bg-primary hover:text-primary-foreground hover:border-primary shadow-sm">
-                <MapPin size={16} className="pill-sub text-primary group-hover/location:text-primary-foreground" aria-hidden="true" />
+              <div className="group/location icon-scope pill inline-flex flex-wrap items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-primary/5 border border-primary/20 text-foreground font-medium text-sm hover:bg-primary hover:text-primary-foreground hover:border-primary shadow-sm">
+                <AnimatedIcon icon={MapPin} size={16} staggerIndex={4} className="pill-sub text-primary group-hover/location:text-primary-foreground" />
                 <span>{profile.location[currentLang]}</span>
                 {localTime && (
                   <>

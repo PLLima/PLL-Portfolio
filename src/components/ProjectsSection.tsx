@@ -3,6 +3,7 @@ import { Github, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, MaskedReveal } from '@/components/AnimatedSection';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import type { LanguageCode, PublicSkill } from '@/types/database';
@@ -303,10 +304,10 @@ export function ProjectsSection() {
               href={githubHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group btn-sweep inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-medium border border-border/80 hover:bg-primary hover:text-primary-foreground hover:border-primary"
+              className="group icon-scope btn-sweep inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-medium border border-border/80 hover:bg-primary hover:text-primary-foreground hover:border-primary"
               aria-label={`${t('projects.viewMore')} - ${t('accessibility.externalLink')}`}
             >
-              <Github size={18} aria-hidden="true" />
+              <AnimatedIcon icon={Github} size={18} />
               <span>{t('projects.viewMore')}</span>
               <ArrowUpRight size={16} className="leading-arrow-glide" aria-hidden="true" />
             </a>

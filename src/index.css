@@ -352,7 +352,7 @@
     }
   }
 
-  /* Universal scalable Lucide SVG stroke-draw for dynamic Focus Areas */
+  /* Universal scalable Lucide SVG stroke-draw (AnimatedIcon + DynamicIcon) */
   .focus-icon-tile {
     @apply relative w-12 h-12 rounded-xl bg-accent border border-primary/15 flex items-center justify-center;
     transition: background-color var(--tile-transition), border-color var(--tile-transition), transform var(--tile-transition);
@@ -363,15 +363,21 @@
     @apply bg-primary border-primary;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .focus-icon-tile svg [data-stroke-ready='true'] {
-      stroke-dasharray: var(--path-len);
-      stroke-dashoffset: 0;
-    }
+  .animated-icon svg [data-stroke-ready='true'] {
+    stroke-dasharray: var(--path-len);
+    stroke-dashoffset: 0;
+  }
 
-    .group:hover .focus-icon-tile svg [data-stroke-ready='true'] {
+  @media (hover: hover) and (pointer: fine) {
+    .icon-scope:hover .animated-icon svg [data-stroke-ready='true'],
+    .icon-scope:focus-visible .animated-icon svg [data-stroke-ready='true'],
+    .icon-scope:focus-within .focus-icon-tile .animated-icon svg [data-stroke-ready='true'] {
       animation: lucide-stroke-retrace 640ms var(--ease-reveal) calc(var(--path-idx, 0) * 45ms) both;
     }
+  }
+
+  .animated-icon[data-icon-draw='active'] svg [data-stroke-ready='true'] {
+    animation: lucide-stroke-retrace 640ms var(--ease-reveal) calc(var(--icon-delay, 0ms) + var(--path-idx, 0) * 45ms) both;
   }
 
   @keyframes lucide-stroke-retrace {

@@ -30,6 +30,7 @@ export default defineConfig({
         'src/hooks/useTheme.ts',
         'src/lib/**/*.{ts,tsx}',
         'src/components/AboutSection.tsx',
+        'src/components/AnimatedIcon.tsx',
         'src/components/AnimatedSection.tsx',
         'src/components/BackToTop.tsx',
         'src/components/ContactSection.tsx',

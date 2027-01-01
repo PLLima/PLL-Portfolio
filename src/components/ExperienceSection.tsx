@@ -3,6 +3,7 @@ import { Briefcase, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, useScroll, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, MaskedReveal } from '@/components/AnimatedSection';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { TimelineItem } from '@/components/TimelineItem';
 import { VolunteeringBlock } from '@/components/VolunteeringBlock';
@@ -82,7 +83,7 @@ function ExperienceSectionContent({ profile }: { profile: PublicPortfolio }) {
                 >
                   <div className="flex items-start justify-between gap-4 mb-3">
                     <div className="flex items-center gap-2">
-                      <Briefcase size={16} className="text-primary-text" aria-hidden="true" />
+                      <AnimatedIcon icon={Briefcase} size={16} staggerIndex={index * 2} className="text-primary-text" />
                       <time className="text-sm font-medium text-primary-text">
                         {formatDateRange({
                           startDate: exp.timeline.startDate,
@@ -92,7 +93,7 @@ function ExperienceSectionContent({ profile }: { profile: PublicPortfolio }) {
                       </time>
                     </div>
                     <div className="flex items-center gap-1 text-xs text-muted-foreground text-right">
-                      <MapPin size={12} className="flex-shrink-0" aria-hidden="true" />
+                      <AnimatedIcon icon={MapPin} size={12} staggerIndex={index * 2 + 1} className="flex-shrink-0" />
                       <span>{exp.location[currentLang]}</span>
                     </div>
                   </div>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { DURATION_FAST, EASE_UI } from '@/lib/motion';
 
 const RING_RADIUS = 20;
@@ -36,7 +37,7 @@ export function BackToTop() {
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
           transition={{ duration: DURATION_FAST, ease: EASE_UI }}
           onClick={scrollToTop}
-          className="group fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-card text-foreground border border-border shadow-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors duration-200"
+          className="group icon-scope fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-card text-foreground border border-border shadow-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors duration-200"
           style={{ boxShadow: 'var(--shadow-elevated)' }}
           aria-label={t('accessibility.backToTop')}
         >
@@ -66,10 +67,10 @@ export function BackToTop() {
               style={{ pathLength: prefersReducedMotion ? 1 : scrollYProgress }}
             />
           </svg>
-          <ArrowUp
+          <AnimatedIcon
+            icon={ArrowUp}
             size={18}
-            className="relative z-10 transition-transform duration-200 group-hover:-translate-y-0.5"
-            aria-hidden="true"
+            wrapperClassName="relative z-10 transition-transform duration-200 group-hover:-translate-y-0.5"
           />
         </motion.button>
       )}

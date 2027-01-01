@@ -63,7 +63,7 @@ export function TimelineItem({ position, delay, cardClassName = 'p-6', children 
 
         {/* Content */}
         <div className={cn('flex-1 ml-8 md:ml-0', isRight ? 'md:pl-12' : 'md:pr-12')}>
-          <div className={cn('group card-elevated card-hairline', cardClassName)}>
+          <div className={cn('group icon-scope card-elevated card-hairline', cardClassName)}>
             {children}
           </div>
         </div>

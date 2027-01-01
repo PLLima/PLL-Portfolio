@@ -137,7 +137,7 @@ Most requests repeat across sections. Four shared pieces cover them and stop the
 
 ### C1. Animate every Lucide icon
 
-- [ ] **Asked:** give every icon the drawing animation of the Focus Areas, on phones and tablets too.
+- [x] **Asked:** give every icon the drawing animation of the Focus Areas, on phones and tablets too.
 
 **Cause (from code).** The animation exists only for `.focus-icon-tile` ([index.css:336-367](../src/index.css#L336-L367)), and a `(hover: hover) and (pointer: fine)` query turns it off on touch screens.
 

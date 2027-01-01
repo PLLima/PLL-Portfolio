@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { CountryFlag, type FlagCode } from '@/components/CountryFlag';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { DURATION_FAST, EASE_UI } from '@/lib/motion';
 
 const languages: { code: string; name: string; flag: FlagCode }[] = [
@@ -29,7 +30,7 @@ export function LanguageSelector() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="icon-button"
+        className="icon-button icon-scope"
         aria-label={`${t('accessibility.changeLanguage')} - ${t('accessibility.currentLanguage')}: ${currentLang.name}`}
       >
         <motion.div
@@ -38,7 +39,7 @@ export function LanguageSelector() {
           animate={{ rotate: 0, opacity: 1 }}
           transition={{ duration: DURATION_FAST, ease: EASE_UI }}
         >
-          <Globe size={18} aria-hidden="true" />
+          <AnimatedIcon icon={Globe} size={18} />
         </motion.div>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-[140px]">

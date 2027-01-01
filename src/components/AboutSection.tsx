@@ -82,7 +82,7 @@ export function AboutSection() {
                 delay={clampStagger(index, 0.08, 0.32)}
               >
                 <article
-                  className="card-elevated card-hairline p-6 group h-full flex flex-col"
+                  className="card-elevated card-hairline icon-scope p-6 group h-full flex flex-col"
                   role="listitem"
                 >
                   <div className="flex items-start justify-between gap-3 mb-5">
@@ -90,6 +90,7 @@ export function AboutSection() {
                       <DynamicIcon
                         name={area.icon}
                         animateStroke
+                        staggerIndex={index}
                         size={22}
                         className="text-accent-foreground group-hover:text-primary-foreground group-focus-within:text-primary-foreground transition-colors duration-200"
                       />

@@ -2,6 +2,7 @@ import { Wrench, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, AnimatedItem, MaskedReveal, HairlineRule } from '@/components/AnimatedSection';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
@@ -55,14 +56,14 @@ export function SkillsSection() {
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Hard Skills */}
           <AnimatedItem delay={0.08}>
-            <article className="group h-full card-elevated card-hairline p-6 sm:p-8 flex flex-col">
+            <article className="group icon-scope h-full card-elevated card-hairline p-6 sm:p-8 flex flex-col">
               <div className="flex items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-4">
                   <div
                     className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-200"
                     aria-hidden="true"
                   >
-                    <Wrench size={20} className="text-primary group-hover:text-primary-foreground transition-colors" />
+                    <AnimatedIcon icon={Wrench} size={20} staggerIndex={0} className="text-primary group-hover:text-primary-foreground transition-colors" />
                   </div>
                   <h3 className="font-display text-xl font-semibold text-foreground group-hover:text-primary-text transition-colors">
                     {t('skills.technical')}
@@ -95,14 +96,14 @@ export function SkillsSection() {
 
           {/* Soft Skills */}
           <AnimatedItem delay={0.16}>
-            <article className="group h-full card-elevated card-hairline p-6 sm:p-8 flex flex-col">
+            <article className="group icon-scope h-full card-elevated card-hairline p-6 sm:p-8 flex flex-col">
               <div className="flex items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-4">
                   <div
                     className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-200"
                     aria-hidden="true"
                   >
-                    <Users size={20} className="text-primary group-hover:text-primary-foreground transition-colors" />
+                    <AnimatedIcon icon={Users} size={20} staggerIndex={1} className="text-primary group-hover:text-primary-foreground transition-colors" />
                   </div>
                   <h3 className="font-display text-xl font-semibold text-foreground group-hover:text-primary-text transition-colors">
                     {t('skills.soft')}

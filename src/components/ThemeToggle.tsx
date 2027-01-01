@@ -2,6 +2,7 @@ import { Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useTheme } from '@/hooks/useTheme';
 import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { DURATION_FAST, EASE_UI } from '@/lib/motion';
 
 export function ThemeToggle() {
@@ -13,7 +14,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="icon-button relative overflow-hidden"
+      className="icon-button icon-scope relative overflow-hidden"
       aria-label={t('accessibility.toggleTheme')}
       aria-pressed={theme === 'dark'}
     >
@@ -26,7 +27,7 @@ export function ThemeToggle() {
             exit={prefersReducedMotion ? undefined : { y: 16, opacity: 0, rotate: 60 }}
             transition={{ duration: DURATION_FAST, ease: EASE_UI }}
           >
-            <Moon size={18} aria-hidden="true" />
+            <AnimatedIcon icon={Moon} size={18} drawOnMount />
           </motion.div>
         ) : (
           <motion.div
@@ -36,7 +37,7 @@ export function ThemeToggle() {
             exit={prefersReducedMotion ? undefined : { y: 16, opacity: 0, rotate: 60 }}
             transition={{ duration: DURATION_FAST, ease: EASE_UI }}
           >
-            <Sun size={18} aria-hidden="true" />
+            <AnimatedIcon icon={Sun} size={18} drawOnMount />
           </motion.div>
         )}
       </AnimatePresence>

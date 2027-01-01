@@ -5,6 +5,7 @@ import { useRef } from 'react';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode, PublicPortfolio } from '@/types/database';
 import { CountryFlag } from '@/components/CountryFlag';
+import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { MaskedReveal, HairlineRule } from '@/components/AnimatedSection';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatTextWithEmphasis } from '@/utils/formatText';
@@ -106,9 +107,9 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: DURATION_UI + 0.1, ease: EASE_REVEAL }}
-                className="inline-flex items-center gap-2 badge-primary hover:bg-primary hover:text-primary-foreground"
+                className="icon-scope inline-flex items-center gap-2 badge-primary hover:bg-primary hover:text-primary-foreground"
               >
-                <MapPin size={14} aria-hidden="true" />
+                <AnimatedIcon icon={MapPin} size={14} staggerIndex={0} />
                 <span>{profile.location[currentLang]}</span>
               </motion.div>
             </div>
@@ -156,15 +157,16 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
                   e.preventDefault();
                   scrollToSection('contact');
                 }}
-                className="group btn-sweep inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium"
+                className="group icon-scope btn-sweep inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium"
                 style={{ boxShadow: 'var(--shadow-glow)' }}
               >
-                <Mail size={18} aria-hidden="true" />
+                <AnimatedIcon icon={Mail} size={18} staggerIndex={1} />
                 <span>{t('hero.getInTouch')}</span>
-                <ArrowRight
+                <AnimatedIcon
+                  icon={ArrowRight}
                   size={16}
-                  className="leading-arrow-glide"
-                  aria-hidden="true"
+                  staggerIndex={2}
+                  wrapperClassName="leading-arrow-glide"
                 />
               </a>
               <a
@@ -172,13 +174,14 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
                 target="_blank"
                 rel="nofollow noopener noreferrer"
                 onClick={handleDownload}
-                className="group btn-sweep inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-medium border border-border/80 hover:border-primary/30"
+                className="group icon-scope btn-sweep inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-medium border border-border/80 hover:border-primary/30"
                 aria-label={t('accessibility.downloadResume')}
               >
-                <Download
+                <AnimatedIcon
+                  icon={Download}
                   size={18}
-                  className="transition-transform duration-200 group-hover:translate-y-0.5"
-                  aria-hidden="true"
+                  staggerIndex={3}
+                  wrapperClassName="transition-transform duration-200 group-hover:translate-y-0.5"
                 />
                 <span>{t('hero.downloadCV')}</span>
               </a>
@@ -202,10 +205,10 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
                           href={linkedinHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="icon-button"
+                          className="icon-button icon-scope"
                           aria-label={`LinkedIn - ${t('accessibility.externalLink')}`}
                         >
-                          <Linkedin size={18} aria-hidden="true" />
+                          <AnimatedIcon icon={Linkedin} size={18} staggerIndex={4} />
                         </a>
                       </TooltipTrigger>
                       <TooltipContent>
@@ -221,10 +224,10 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
                           href={githubHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="icon-button"
+                          className="icon-button icon-scope"
                           aria-label={`GitHub - ${t('accessibility.externalLink')}`}
                         >
-                          <Github size={18} aria-hidden="true" />
+                          <AnimatedIcon icon={Github} size={18} staggerIndex={5} />
                         </a>
                       </TooltipTrigger>
                       <TooltipContent>
@@ -238,10 +241,10 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
                       <TooltipTrigger asChild>
                         <a
                           href={`mailto:${email}`}
-                          className="icon-button"
+                          className="icon-button icon-scope"
                           aria-label={t('contact.email')}
                         >
-                          <Mail size={18} aria-hidden="true" />
+                          <AnimatedIcon icon={Mail} size={18} staggerIndex={6} />
                         </a>
                       </TooltipTrigger>
                       <TooltipContent>
