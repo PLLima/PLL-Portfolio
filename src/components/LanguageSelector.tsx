@@ -47,7 +47,7 @@ export function LanguageSelector() {
           <DropdownMenuItem
             key={lang.code}
             onClick={() => handleLanguageChange(lang.code)}
-            className={`flex items-center gap-2 cursor-pointer ${
+            className={`btn-press flex items-center gap-2 cursor-pointer transition-colors duration-150 ${
               currentLang.code === lang.code ? 'bg-accent' : ''
             }`}
             aria-current={currentLang.code === lang.code ? 'true' : undefined}

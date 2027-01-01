@@ -308,7 +308,7 @@ On one-column phones nothing changes. In Projects, check that the filter animati
 
 ### B1. Animate the keyboard button, and check the others
 
-- [ ] **Asked:** animate the keyboard button and audit the rest.
+- [x] **Asked:** animate the keyboard button and audit the rest.
 
 | Button | Today | Add |
 | :--- | :--- | :--- |

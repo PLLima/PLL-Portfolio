@@ -201,10 +201,10 @@ export function Header() {
               e.preventDefault();
               scrollToTop();
             }}
-            className="font-display text-xl md:text-2xl font-semibold text-foreground hover:text-primary-text transition-colors rounded-md"
+            className="logo-link btn-press inline-flex items-baseline font-display text-xl md:text-2xl font-semibold text-foreground hover:text-primary-text rounded-md"
             aria-label="Pedro Lubaszewski Lima - Home"
           >
-            PLL<span className="text-primary" aria-hidden="true">.</span>
+            PLL<span className="logo-dot inline-block text-primary" aria-hidden="true">.</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -317,7 +317,7 @@ export function Header() {
                         href={item.href}
                         onClick={(e) => handleNavClick(e, item.href)}
                         className={cn(
-                          'flex items-center justify-between px-4 py-2.5 text-sm font-medium rounded-lg transition-colors',
+                          'btn-press flex items-center justify-between px-4 py-2.5 text-sm font-medium rounded-lg',
                           isActive
                             ? 'text-primary-text bg-accent'
                             : 'text-muted-foreground hover:text-foreground hover:bg-secondary'

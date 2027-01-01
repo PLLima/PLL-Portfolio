@@ -176,12 +176,15 @@ export function KeyboardShortcutsTrigger() {
 
   return (
     <button
+      type="button"
       onClick={toggle}
-      className="icon-scope pill inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary/50 hover:bg-primary text-muted-foreground hover:text-primary-foreground text-sm"
+      className="group icon-scope pill btn-lift inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary/50 hover:bg-primary text-muted-foreground hover:text-primary-foreground text-sm"
       aria-label={t('keyboard.title')}
     >
       <AnimatedIcon icon={Keyboard} size={14} />
-      <kbd className="text-xs font-mono">?</kbd>
+      <kbd className="text-xs font-mono transition-transform duration-150 group-hover:translate-y-[1px] group-active:translate-y-[1px]">
+        ?
+      </kbd>
     </button>
   );
 }

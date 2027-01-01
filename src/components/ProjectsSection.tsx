@@ -170,7 +170,7 @@ export function ProjectsSection() {
                     onClick={() => setActiveSkillId(option.id)}
                     aria-pressed={isSelected}
                     className={cn(
-                      'relative px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200',
+                      'btn-lift relative px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium',
                       isSelected
                         ? 'text-primary-foreground'
                         : 'text-muted-foreground hover:text-foreground bg-card/80 border border-border'

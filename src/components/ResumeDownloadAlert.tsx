@@ -51,10 +51,10 @@ export function ResumeDownloadAlert() {
       <button
         type="button"
         onClick={clearResumeError}
-        className="icon-scope ml-auto -mr-1 -mt-1 inline-flex items-center justify-center rounded-md p-1 text-muted-foreground hover:text-foreground transition-colors"
+        className="icon-button icon-scope ml-auto -mr-1 -mt-1 w-7 h-7 shrink-0"
         aria-label={t('keyboard.close')}
       >
-        <AnimatedIcon icon={X} size={16} />
+        <AnimatedIcon icon={X} size={15} />
       </button>
     </div>
   );

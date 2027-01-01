@@ -320,7 +320,45 @@
   }
 
   .btn-sweep:active {
-    transform: translateY(0);
+    transform: scale(0.97);
+  }
+
+  /* Shared button lift on mouse hover and scale press feedback on mouse & touch */
+  .btn-lift {
+    transition: transform 200ms var(--ease-ui), background-color 120ms var(--ease-ui), border-color 120ms var(--ease-ui), color 0s 70ms, box-shadow 220ms var(--ease-ui);
+  }
+
+  .btn-press {
+    transition: transform 150ms var(--ease-ui), background-color 150ms var(--ease-ui), color 150ms var(--ease-ui), border-color 150ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-lift:hover {
+      transform: translateY(-1.5px);
+    }
+
+    .logo-link:hover .logo-dot,
+    .logo-link:focus-visible .logo-dot {
+      animation: logo-dot-pulse 420ms var(--ease-micro) both;
+    }
+  }
+
+  .btn-lift:active,
+  .btn-press:active,
+  .icon-button:active {
+    transform: scale(0.97);
+  }
+
+  @keyframes logo-dot-pulse {
+    0% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(1.38);
+    }
+    100% {
+      transform: scale(1);
+    }
   }
 
   /* Subtle corner dot cue on linked project cards (fades and shrinks on hover) */
@@ -486,7 +524,12 @@
 
     .card-elevated:hover,
     .btn-sweep:hover,
+    .btn-sweep:active,
+    .btn-lift:hover,
+    .btn-lift:active,
+    .btn-press:active,
     .icon-button:hover,
+    .icon-button:active,
     .group:hover .slot-rollover-track,
     .slot-rollover:hover .slot-rollover-track,
     .group:hover .leading-arrow-glide,
