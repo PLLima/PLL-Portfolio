@@ -1,4 +1,4 @@
-import { ExternalLink, HeartHandshake, MapPin } from 'lucide-react';
+import { ArrowUpRight, HeartHandshake, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AnimatedSection } from '@/components/AnimatedSection';
 import { TimelineItem } from '@/components/TimelineItem';
@@ -88,7 +88,7 @@ export function VolunteeringBlock({ entries = [], cardsBefore = 0 }: Volunteerin
                       className="hover:text-primary-text transition-colors"
                     >
                       <span lang={organization.lang}>{organization.text}</span>
-                      <ExternalLink size={12} className="inline-block ml-1 align-middle shrink-0" aria-hidden="true" />
+                      <ArrowUpRight size={13} className="inline-block ml-1 align-middle shrink-0" aria-hidden="true" />
                       <span className="sr-only"> ({t('accessibility.externalLink')})</span>
                     </a>
                   ) : (
