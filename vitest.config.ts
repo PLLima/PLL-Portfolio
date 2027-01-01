@@ -55,6 +55,7 @@ export default defineConfig({
         'src/components/ThemeToggle.tsx',
         'src/components/TimelineItem.tsx',
         'src/components/VolunteeringBlock.tsx',
+        'src/pages/NotFound.tsx',
       ],
       thresholds: {
         statements: 95,

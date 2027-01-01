@@ -81,6 +81,10 @@ export default {
   resume: {
     downloadError: 'Não foi possível baixar o currículo. Por favor, tente novamente mais tarde.',
   },
+  notFound: {
+    message: 'Página não encontrada',
+    returnHome: 'Voltar ao início',
+  },
   accessibility: {
     experienceTimeline: 'Linha do tempo da experiência profissional',
     technologiesUsed: 'Tecnologias utilizadas',
@@ -101,7 +105,6 @@ export default {
     currentLanguage: 'Idioma atual',
     externalLink: 'Abre em uma nova aba',
     downloadResume: 'Baixar currículo em PDF',
-    scrollProgress: 'Progresso da rolagem da página',
     keyboardShortcuts: 'Atalhos de teclado: Alt+1-6 para seções, Home para topo, End para contato',
   },
 };

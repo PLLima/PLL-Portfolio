@@ -39,6 +39,8 @@ import { ProjectsSection } from '@/components/ProjectsSection';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { ContactSection, formatParisTime } from '@/components/ContactSection';
 import { CountryBridge } from '@/components/CountryBridge';
+import { MemoryRouter } from 'react-router-dom';
+import NotFound from '@/pages/NotFound';
 import { Footer } from '@/components/Footer';
 import { SkipToContent } from '@/components/SkipToContent';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -1153,5 +1155,44 @@ describe('Portfolio sections: About, Skills, Education, Projects & Contact', () 
     expect(formatParisTime('de', new Date('2026-01-15T12:00:00Z'))).toContain('13:00');
 
     vi.useRealTimers();
+  });
+
+  it('renders localized NotFound page in English, French, and Portuguese', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const { rerender, unmount } = render(
+      <MemoryRouter initialEntries={['/missing-page']}>
+        <NotFound />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: '404' })).toBeInTheDocument();
+    expect(screen.getByText('Page not found')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Return to Home' })).toHaveAttribute('href', '/');
+    expect(errorSpy).toHaveBeenCalled();
+
+    await act(async () => {
+      await i18n.changeLanguage('fr');
+    });
+    rerender(
+      <MemoryRouter initialEntries={['/missing-page']}>
+        <NotFound />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('Page introuvable')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: "Retour à l'accueil" })).toHaveAttribute('href', '/');
+
+    await act(async () => {
+      await i18n.changeLanguage('pt');
+    });
+    rerender(
+      <MemoryRouter initialEntries={['/missing-page']}>
+        <NotFound />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('Página não encontrada')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Voltar ao início' })).toHaveAttribute('href', '/');
+
+    unmount();
+    errorSpy.mockRestore();
   });
 });

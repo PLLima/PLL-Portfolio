@@ -81,6 +81,10 @@ export default {
   resume: {
     downloadError: 'Impossible de télécharger le CV. Veuillez réessayer plus tard.',
   },
+  notFound: {
+    message: 'Page introuvable',
+    returnHome: 'Retour à l\'accueil',
+  },
   accessibility: {
     experienceTimeline: 'Parcours professionnel',
     technologiesUsed: 'Technologies utilisées',
@@ -101,7 +105,6 @@ export default {
     currentLanguage: 'Langue actuelle',
     externalLink: 'Ouvre dans un nouvel onglet',
     downloadResume: 'Télécharger le CV en PDF',
-    scrollProgress: 'Progression du défilement',
     keyboardShortcuts: 'Raccourcis clavier\u00A0: Alt+1-6 pour sections, Home pour haut, End pour contact',
   },
 };
