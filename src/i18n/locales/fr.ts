@@ -60,6 +60,7 @@ export default {
     subtitle: 'Ouvert aux opportunités professionnelles et aux collaborations techniques. N\'hésitez pas à me contacter.',
     email: 'E-mail',
     location: 'Localisation',
+    localTime: 'Heure locale',
     findOnline: 'Retrouvez-moi en ligne',
     sendEmail: 'M\'envoyer un e-mail',
   },

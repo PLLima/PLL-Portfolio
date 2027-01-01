@@ -60,6 +60,7 @@ export default {
     subtitle: 'Available for professional opportunities and technical collaborations. Please reach out.',
     email: 'Email',
     location: 'Location',
+    localTime: 'Local time',
     findOnline: 'Find me online',
     sendEmail: 'Send me an email',
   },
