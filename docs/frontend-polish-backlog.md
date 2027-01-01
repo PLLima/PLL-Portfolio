@@ -95,7 +95,7 @@ Settled with Pedro on 2027-01-01.
 
 ### H4. Remove the `+` marks from the hero and the Contact card
 
-- [ ] **Asked:** keep the line under the header, remove the `+` at both ends, and remove the two in the corners of the Contact card.
+- [x] **Asked:** keep the line under the header, remove the `+` at both ends, and remove the two in the corners of the Contact card.
 
 **Fix.** Delete the two `<span>` elements at [HeroSection.tsx:94-99](../src/components/HeroSection.tsx#L94-L99), keeping the `HairlineRule` above them, and the two at [ContactSection.tsx:83-95](../src/components/ContactSection.tsx#L83-L95) with their comment.
 

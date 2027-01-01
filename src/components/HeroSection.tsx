@@ -89,18 +89,12 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
         aria-hidden="true"
       />
 
-      {/* Architectural hairline framing with subtle + corner marks (Dropbox / Lusion style) */}
+      {/* Architectural hairline under the header */}
       <div
         className="pointer-events-none hidden lg:block absolute inset-x-8 top-24 bottom-12 max-w-6xl mx-auto"
         aria-hidden="true"
       >
         <HairlineRule immediate delay={0.15} className="opacity-45" />
-        <span className="absolute -top-2.5 -left-1.5 font-mono text-xs text-muted-foreground/50 select-none">
-          +
-        </span>
-        <span className="absolute -top-2.5 -right-1.5 font-mono text-xs text-muted-foreground/50 select-none">
-          +
-        </span>
       </div>
 
       <div className="section-container relative z-10 pt-24 pb-16">

@@ -80,20 +80,6 @@ export function ContactSection() {
 
         <AnimatedSection delay={0.12} className="max-w-2xl mx-auto">
           <div className="group/card card-elevated card-hairline p-8 sm:p-12 flex flex-col items-center text-center">
-            {/* Architectural corner marks (Lusion / Dropbox Brand) */}
-            <span
-              className="pointer-events-none absolute top-3 left-3.5 font-mono text-[11px] text-muted-foreground/45 select-none"
-              aria-hidden="true"
-            >
-              +
-            </span>
-            <span
-              className="pointer-events-none absolute top-3 right-3.5 font-mono text-[11px] text-muted-foreground/45 select-none"
-              aria-hidden="true"
-            >
-              +
-            </span>
-
             {/* Primary CTA */}
             {email && (
               <AnimatedItem delay={0.16} className="w-full max-w-md mx-auto">
