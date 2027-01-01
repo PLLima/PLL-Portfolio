@@ -157,8 +157,35 @@ function getServerSnapshot(): Theme {
   return 'light';
 }
 
+const THEME_TRANSITION_CLASS = 'theme-transitioning';
+const THEME_TRANSITION_MS = 260;
+let themeTransitionTimer: ReturnType<typeof setTimeout> | null = null;
+
+function triggerThemeTransition(): void {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  const reducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
+
+  const root = document.documentElement;
+  root.classList.add(THEME_TRANSITION_CLASS);
+
+  if (themeTransitionTimer !== null) {
+    clearTimeout(themeTransitionTimer);
+  }
+
+  themeTransitionTimer = setTimeout(() => {
+    root.classList.remove(THEME_TRANSITION_CLASS);
+    themeTransitionTimer = null;
+  }, THEME_TRANSITION_MS);
+}
+
 export function setTheme(nextTheme: Theme): void {
   initTheme();
+  if (nextTheme !== currentTheme) {
+    triggerThemeTransition();
+  }
   if (nextTheme === systemTheme) {
     manualOverride = null;
     writeStoredOverride(null);

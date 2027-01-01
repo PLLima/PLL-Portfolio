@@ -5,12 +5,6 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    transition-property: background-color, border-color;
-    transition-duration: 300ms;
-    transition-timing-function: ease-in-out;
-  }
-  
   :root {
     --background: 0 0% 98%;
     --foreground: 220 15% 15%;
@@ -120,6 +114,14 @@
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 220 16% 22%;
     --sidebar-ring: 354 62% 50%;
+  }
+
+  /* Scoped theme transition active only briefly during manual light/dark toggles */
+  html.theme-transitioning,
+  html.theme-transitioning * {
+    transition-property: background-color, border-color, color;
+    transition-duration: 240ms;
+    transition-timing-function: var(--ease-ui);
   }
 }
 

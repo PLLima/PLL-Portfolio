@@ -194,4 +194,81 @@ describe('useTheme store', () => {
 
     expect(result.current.theme).toBe('dark');
   });
+
+  it('toggles theme-transitioning class cleanly, skips it under reduced motion, and supports legacy addListener + focus/visibility sync', async () => {
+    vi.useFakeTimers();
+    let darkMatches = false;
+    let reducedMotion = false;
+    const addListener = vi.fn();
+
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      configurable: true,
+      value: vi.fn((query: string) => ({
+        matches: query.includes('reduced-motion') ? reducedMotion : darkMatches,
+        media: query,
+        addListener,
+      })),
+    });
+
+    const { useTheme } = await import('@/hooks/useTheme');
+    const { result } = renderHook(() => useTheme());
+    expect(addListener).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      result.current.toggleTheme();
+    });
+    expect(document.documentElement.classList.contains('theme-transitioning')).toBe(true);
+
+    // Calling again resets the active timer cleanly
+    act(() => {
+      result.current.toggleTheme();
+    });
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(document.documentElement.classList.contains('theme-transitioning')).toBe(false);
+
+    // Reduced motion skips adding the transition class
+    reducedMotion = true;
+    act(() => {
+      result.current.toggleTheme();
+    });
+    expect(document.documentElement.classList.contains('theme-transitioning')).toBe(false);
+
+    // Focus / visibilitychange picks up OS theme changes when tab is visible
+    darkMatches = true;
+    Object.defineProperty(document, 'visibilityState', {
+      configurable: true,
+      value: 'hidden',
+    });
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    Object.defineProperty(document, 'visibilityState', {
+      configurable: true,
+      value: 'visible',
+    });
+    act(() => {
+      window.dispatchEvent(new Event('focus'));
+    });
+    expect(result.current.theme).toBe('dark');
+
+    // Restricted localStorage environments do not crash theme operations
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    act(() => {
+      result.current.setTheme('light');
+      result.current.setTheme('dark');
+    });
+
+    vi.useRealTimers();
+  });
 });
