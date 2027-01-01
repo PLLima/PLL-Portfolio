@@ -81,7 +81,7 @@ Settled with Pedro on 2027-01-01.
 
 ### H3. Name: zoom on hover, surname on its own line
 
-- [ ] **Asked:** bring back the zoom, and put "Lubaszewski Lima" entirely on the second line.
+- [x] **Asked:** bring back the zoom, and put "Lubaszewski Lima" entirely on the second line.
 
 **Cause (from code).** The overhaul removed `whileHover={{ scale: 1.08 }}` from the name ([HeroSection.tsx:118-131](../src/components/HeroSection.tsx#L118-L131)). Adding it back to the `<h1>` would not be enough: the reveal animation wraps it in `overflow-hidden`, so the enlarged name would be cut off.
 

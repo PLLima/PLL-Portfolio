@@ -1068,6 +1068,14 @@ describe('Portfolio sections: About, Skills, Education, Projects & Contact', () 
     expect(emptyHero.container).toBeEmptyDOMElement();
     emptyHero.unmount();
 
+    const normalHero = renderWithPortfolio(<HeroSection />);
+    const heading = screen.getByRole('heading', { level: 1, name: 'Pedro Lubaszewski Lima' });
+    const surnameSpan = heading.querySelector('span');
+    expect(surnameSpan).toHaveTextContent('Lubaszewski Lima');
+    expect(surnameSpan?.className).toContain('whitespace-nowrap');
+    expect(surnameSpan?.className).toContain('block');
+    normalHero.unmount();
+
     const emptyExp = renderWithPortfolio(<ExperienceSection />, null);
     expect(emptyExp.container).toBeEmptyDOMElement();
     emptyExp.unmount();

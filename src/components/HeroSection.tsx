@@ -11,7 +11,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { formatTextWithEmphasis } from '@/utils/formatText';
 import { resolveContactLinks } from '@/utils/contact';
 import { scrollToSection } from '@/utils/scroll';
-import { DURATION_DRAW, DURATION_REVEAL, DURATION_UI, EASE_REVEAL } from '@/lib/motion';
+import { DURATION_DRAW, DURATION_REVEAL, DURATION_UI, EASE_REVEAL, EASE_UI } from '@/lib/motion';
 import {
   PROFILE_PHOTO_WIDTHS,
   assets,
@@ -114,20 +114,28 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
               </motion.div>
             </div>
 
-            <MaskedReveal immediate delay={0.08} className="mb-4">
-              <h1
-                id="hero-heading"
-                className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight leading-[1.08]"
-              >
-                {firstName}
-                {restName ? (
-                  <>
-                    {' '}
-                    <span className="text-gradient">{restName}</span>
-                  </>
-                ) : null}
-              </h1>
-            </MaskedReveal>
+            <motion.div
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
+              transition={{ duration: DURATION_UI, ease: EASE_UI }}
+              className="w-fit mx-auto lg:mx-0 origin-center lg:origin-left mb-4"
+            >
+              <MaskedReveal immediate delay={0.08}>
+                <h1
+                  id="hero-heading"
+                  className="font-display text-4xl sm:text-5xl xl:text-6xl font-bold text-foreground tracking-tight leading-[1.08]"
+                >
+                  {firstName}
+                  {restName ? (
+                    <>
+                      {' '}
+                      <span className="text-gradient block w-fit whitespace-nowrap mx-auto lg:mx-0">
+                        {restName}
+                      </span>
+                    </>
+                  ) : null}
+                </h1>
+              </MaskedReveal>
+            </motion.div>
 
             <MaskedReveal immediate delay={0.18} className="mb-4">
               <p
