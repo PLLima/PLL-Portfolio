@@ -49,7 +49,7 @@ export function EducationSection() {
 
         {/* International Double Degree Banner with drawn SVG bridge arc */}
         <AnimatedSection delay={0.1} className="max-w-3xl mx-auto mb-12">
-          <article className="group card-elevated card-hairline p-6 sm:p-8 border-l-4 border-l-primary">
+          <article className="group card-elevated card-hairline p-6 sm:p-8 border-l-4 border-l-primary hover:border-l-primary">
             <div className="flex flex-col sm:flex-row sm:items-start gap-4">
               <div
                 className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary transition-colors duration-200"

@@ -54,7 +54,7 @@ export function SkillsSection() {
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Hard Skills */}
           <AnimatedItem delay={0.08}>
-            <article className="group h-full card-elevated card-hairline p-6 sm:p-8 border-t-4 border-t-primary flex flex-col">
+            <article className="group h-full card-elevated card-hairline p-6 sm:p-8 flex flex-col">
               <div className="flex items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-4">
                   <div
@@ -135,7 +135,7 @@ export function SkillsSection() {
 
         {/* Achievements Editorial Ledger (Uncommon hairlines + Unseen gliding arrow) */}
         <AnimatedSection delay={0.2} className="mt-12 max-w-4xl mx-auto">
-          <article className="group/card card-elevated card-hairline p-6 sm:p-8 border-l-4 border-l-primary">
+          <article className="group/card card-elevated card-hairline p-6 sm:p-8 border-l-4 border-l-primary hover:border-l-primary">
             <h3 className="font-display text-xl font-semibold text-foreground mb-5 group-hover/card:text-primary-text transition-colors">
               {t('skills.achievements')}
             </h3>

@@ -258,7 +258,7 @@ Use a 1.5 px rounded stroke in `hsl(var(--primary))`. The curve draws first and 
 
 ### S1. Technical Skills: ugly red line on hover
 
-- [ ] **Asked:** make its hover look like the Soft Skills card.
+- [x] **Asked:** make its hover look like the Soft Skills card.
 
 **Cause (measured).** The card has a permanent 4 px red top border ([SkillsSection.tsx:57](../src/components/SkillsSection.tsx#L57)). On hover, `.card-elevated:hover` fades every border to 28% opacity, so that bar turns pink while the animated 2 px line draws under it.
 
