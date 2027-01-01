@@ -27,6 +27,9 @@ test-results
 
 # AI Context
 .ai_context.md
+AGENTS.md
+GEMINI.md
+.agents/
 def-database-structure.md
 def-cloudinary-structure.md
 
