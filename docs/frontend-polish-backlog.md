@@ -381,5 +381,5 @@ These were not requested. Most sit in code the work above already touches.
   - `textContrast.test.ts` reads the source line by line. Keep `text-primary` on the same line as `size={` or `aria-hidden`.
   - `i18nLocales.test.ts` requires every new label in English, French and Portuguese.
 - Check light and dark themes, all three languages, reduced motion, and widths of 320, 390, 768, 1024 and 1440 px.
-- Update the motion descriptions in `README.md`, `.ai_context.md` and `project-resume.txt`, which still mention the dot-to-arrow cue, the `.theme-transitioning` class and the project-only glow.
-- Delete this file once every box is ticked.
+- Update the motion descriptions in [Architecture](architecture.md#motion), `.ai_context.md` and `project-resume.txt`. The last two still mention the project-only glow, and `.ai_context.md` the dot-to-arrow cue.
+- Delete this file, and the links to it, once every box is ticked.
