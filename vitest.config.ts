@@ -37,6 +37,7 @@ export default defineConfig({
         'src/components/DynamicIcon.tsx',
         'src/components/EducationSection.tsx',
         'src/components/ExperienceSection.tsx',
+        'src/components/ExternalTextLink.tsx',
         'src/components/Footer.tsx',
         'src/components/Header.tsx',
         'src/components/HeroSection.tsx',

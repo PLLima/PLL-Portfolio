@@ -31,6 +31,7 @@ import { AboutSection } from '@/components/AboutSection';
 import { SkillsSection } from '@/components/SkillsSection';
 import { EducationSection } from '@/components/EducationSection';
 import { ExperienceSection } from '@/components/ExperienceSection';
+import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { HeroSection } from '@/components/HeroSection';
 import { ProjectsSection } from '@/components/ProjectsSection';
 import { ContactSection, formatParisTime } from '@/components/ContactSection';
@@ -733,12 +734,21 @@ describe('Portfolio sections: About, Skills, Education, Projects & Contact', () 
     expect(container).toBeEmptyDOMElement();
 
     renderWithPortfolio(<EducationSection />);
-    expect(screen.getAllByRole('link', { name: /CentraleSupélec/ })[0]).toHaveAttribute(
-      'href',
-      'https://www.centralesupelec.fr/'
-    );
+    const csLink = screen.getAllByRole('link', { name: /CentraleSupélec \(Opens in a new tab\)/ })[0];
+    expect(csLink).toHaveAttribute('href', 'https://www.centralesupelec.fr/');
+    const ufrgsLink = screen.getByRole('link', { name: /UFRGS \(Opens in a new tab\)/ });
+    expect(ufrgsLink).toHaveAttribute('href', 'https://www.ufrgs.br/');
     expect(screen.getByText('B.Sc. Computer Engineering')).toBeInTheDocument();
     expect(screen.queryByText('Hidden Degree')).not.toBeInTheDocument();
+
+    const { unmount } = render(
+      <ExternalTextLink href="https://example.org" label="SingleWord" textLang="fr" />
+    );
+    expect(screen.getByRole('link', { name: 'SingleWord (Opens in a new tab)' })).toHaveAttribute(
+      'href',
+      'https://example.org'
+    );
+    unmount();
   });
 
   it('renders ProjectsSection with derived tech filters, spotlight pointerMove, and optional GitHub CTA', () => {

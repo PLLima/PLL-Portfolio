@@ -3,6 +3,7 @@ import { Github, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, MaskedReveal } from '@/components/AnimatedSection';
+import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import type { LanguageCode, PublicSkill } from '@/types/database';
 import { formatTextWithEmphasis } from '@/utils/formatText';
@@ -261,20 +262,11 @@ export function ProjectsSection() {
 
                     <h3 className="font-display text-xl font-semibold text-foreground mb-2.5 group-hover:text-primary-text transition-colors">
                       {projectHref ? (
-                        <a
+                        <ExternalTextLink
                           href={projectHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline decoration-primary/75 underline-offset-4 hover:underline"
-                        >
-                          {project.name[currentLang]}
-                          <ArrowUpRight
-                            size={14}
-                            className="inline-block ml-1.5 align-middle shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span className="sr-only">({t('accessibility.externalLink')})</span>
-                        </a>
+                          label={project.name[currentLang]}
+                          arrowSize={14}
+                        />
                       ) : (
                         <span>{project.name[currentLang]}</span>
                       )}

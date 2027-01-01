@@ -1,7 +1,8 @@
-import { GraduationCap, Globe, ArrowUpRight } from 'lucide-react';
+import { GraduationCap, Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, AnimatedItem, MaskedReveal } from '@/components/AnimatedSection';
+import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
 import { compareNewestFirst, formatEducationYear, resolveEducationDisplayDate } from '@/utils/date';
@@ -86,30 +87,24 @@ export function EducationSection() {
                     .map((part, index) => {
                       if (part === '{centralesupelec}') {
                         return (
-                          <a
+                          <ExternalTextLink
                             key={index}
                             href="https://www.centralesupelec.fr/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="link-underline text-primary-text font-medium inline-flex items-center gap-1"
-                          >
-                            <span>CentraleSupélec</span>
-                            <ArrowUpRight size={12} aria-hidden="true" />
-                          </a>
+                            label="CentraleSupélec"
+                            arrowSize={12}
+                            className="text-primary-text font-medium"
+                          />
                         );
                       }
                       if (part === '{ufrgs}') {
                         return (
-                          <a
+                          <ExternalTextLink
                             key={index}
                             href="https://www.ufrgs.br/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="link-underline text-primary-text font-medium inline-flex items-center gap-1"
-                          >
-                            <span>UFRGS</span>
-                            <ArrowUpRight size={12} aria-hidden="true" />
-                          </a>
+                            label="UFRGS"
+                            arrowSize={12}
+                            className="text-primary-text font-medium"
+                          />
                         );
                       }
                       return <span key={index}>{part}</span>;
@@ -149,16 +144,11 @@ export function EducationSection() {
                       {edu.degree[currentLang]}
                     </h3>
                     {edu.institutionUrl ? (
-                      <a
+                      <ExternalTextLink
                         href={edu.institutionUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-muted-foreground hover:text-primary-text transition-colors inline"
-                      >
-                        {edu.institution[currentLang]}
-                        <ArrowUpRight size={13} className="inline-block ml-1 align-middle shrink-0" aria-hidden="true" />
-                        <span className="sr-only">({t('accessibility.externalLink')})</span>
-                      </a>
+                        label={edu.institution[currentLang]}
+                        className="text-sm text-muted-foreground hover:text-primary-text transition-colors"
+                      />
                     ) : (
                       <p className="text-sm text-muted-foreground">
                         {edu.institution[currentLang]}

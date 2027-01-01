@@ -1,7 +1,8 @@
-import { Wrench, Users, ArrowUpRight } from 'lucide-react';
+import { Wrench, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, AnimatedItem, MaskedReveal, HairlineRule } from '@/components/AnimatedSection';
+import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
 import { formatAchievementYears } from '@/utils/date';
@@ -154,39 +155,21 @@ export function SkillsSection() {
                         {parts.length > 1 ? (
                           <>
                             {parts[0]}
-                            <a
+                            <ExternalTextLink
                               href={achievement.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="link-underline text-primary-text font-medium inline-flex items-center gap-1"
-                            >
-                              <span>{linkText}</span>
-                              <ArrowUpRight
-                                size={13}
-                                className="leading-arrow-glide inline shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span className="sr-only">({t('accessibility.externalLink')})</span>
-                            </a>
+                              label={linkText}
+                              className="text-primary-text font-medium"
+                            />
                             {parts[1]}
                           </>
                         ) : (
                           <>
                             {title} (
-                            <a
+                            <ExternalTextLink
                               href={achievement.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="link-underline text-primary-text font-medium inline-flex items-center gap-1"
-                            >
-                              <span>{linkText}</span>
-                              <ArrowUpRight
-                                size={13}
-                                className="leading-arrow-glide inline shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span className="sr-only">({t('accessibility.externalLink')})</span>
-                            </a>
+                              label={linkText}
+                              className="text-primary-text font-medium"
+                            />
                             )
                           </>
                         )}

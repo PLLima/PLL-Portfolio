@@ -1,8 +1,9 @@
 import { useRef } from 'react';
-import { Briefcase, MapPin, ArrowUpRight } from 'lucide-react';
+import { Briefcase, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, useScroll, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, MaskedReveal } from '@/components/AnimatedSection';
+import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { TimelineItem } from '@/components/TimelineItem';
 import { VolunteeringBlock } from '@/components/VolunteeringBlock';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
@@ -100,16 +101,14 @@ function ExperienceSectionContent({ profile }: { profile: PublicPortfolio }) {
                     {exp.title[currentLang]}
                   </h3>
                   {exp.companyUrl ? (
-                    <a
-                      href={exp.companyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-underline text-muted-foreground font-medium mb-4 hover:text-primary-text transition-colors inline-flex items-center gap-1"
-                    >
-                      <span>{exp.company[currentLang]}</span>
-                      <ArrowUpRight size={14} className="leading-arrow-glide" aria-hidden="true" />
-                      <span className="sr-only">({t('accessibility.externalLink')})</span>
-                    </a>
+                    <p className="mb-4">
+                      <ExternalTextLink
+                        href={exp.companyUrl}
+                        label={exp.company[currentLang]}
+                        arrowSize={14}
+                        className="text-muted-foreground font-medium hover:text-primary-text transition-colors"
+                      />
+                    </p>
                   ) : (
                     <p className="text-muted-foreground font-medium mb-4">
                       {exp.company[currentLang]}

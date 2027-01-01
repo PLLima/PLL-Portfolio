@@ -1,6 +1,7 @@
-import { ArrowUpRight, HeartHandshake, MapPin } from 'lucide-react';
+import { HeartHandshake, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AnimatedSection } from '@/components/AnimatedSection';
+import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { TimelineItem } from '@/components/TimelineItem';
 import type { PublicVolunteering } from '@/types/database';
 import { compareNewestFirst, formatDateRange } from '@/utils/date';
@@ -81,16 +82,12 @@ export function VolunteeringBlock({ entries = [], cardsBefore = 0 }: Volunteerin
               {organization && (
                 <p className="text-sm font-medium text-muted-foreground">
                   {entry.organizationUrl ? (
-                    <a
+                    <ExternalTextLink
                       href={entry.organizationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      label={organization.text}
+                      textLang={organization.lang}
                       className="hover:text-primary-text transition-colors"
-                    >
-                      <span lang={organization.lang}>{organization.text}</span>
-                      <ArrowUpRight size={13} className="inline-block ml-1 align-middle shrink-0" aria-hidden="true" />
-                      <span className="sr-only"> ({t('accessibility.externalLink')})</span>
-                    </a>
+                    />
                   ) : (
                     <span lang={organization.lang}>{organization.text}</span>
                   )}

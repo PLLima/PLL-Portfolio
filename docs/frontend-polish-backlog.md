@@ -174,7 +174,7 @@ The small ↗ arrows on links belong to C2. The Brazil → France curve belongs 
 
 ### C2. One link style with underline and arrow
 
-- [ ] **Asked:** put the arrow closer to the text so it never covers the next character, animate the arrows that are still, underline almost every link, and keep the underline's thickness constant.
+- [x] **Asked:** put the arrow closer to the text so it never covers the next character, animate the arrows that are still, underline almost every link, and keep the underline's thickness constant.
 
 **Causes**
 
@@ -365,7 +365,7 @@ Measured on an emulated 390×844 phone with the processor slowed 4×. The emulat
 
 These were not requested. Most sit in code the work above already touches.
 
-- The two Double Degree links lack the "opens in a new tab" label that the other external text links have. C2 fixes this.
+- [x] The two Double Degree links lack the "opens in a new tab" label that the other external text links have. C2 fixes this.
 - [x] `Alt+1…6`, `Home` and `End` always scroll smoothly, even under reduced motion ([useKeyboardNavigation.ts:26,113](../src/hooks/useKeyboardNavigation.ts#L26)). The shared helper in N1 should handle this.
 - The 404 page is not translated.
 - The translation key `accessibility.scrollProgress` exists in all three languages but nothing uses it. Use it for the progress ring of [BackToTop.tsx](../src/components/BackToTop.tsx) or delete it.

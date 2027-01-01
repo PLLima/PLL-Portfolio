@@ -242,21 +242,40 @@
     transition: color 0s 70ms;
   }
 
-  /* Sliding underline draw (safe for inline-block and inline-flex links without overflow bleed) */
-  .link-underline {
-    @apply relative inline-block align-bottom pb-0.5;
+  /* Constant 1 px wrapping underline for inline text links (background-size exception D1) */
+  .text-link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    padding-bottom: 1px;
+    transition: background-size 280ms var(--ease-reveal);
   }
 
-  .link-underline::after {
-    content: '';
-    @apply pointer-events-none absolute w-full h-[1.5px] bottom-0 left-0 bg-primary origin-left;
-    transform: scaleX(0);
-    transition: transform 320ms var(--ease-reveal);
+  .ext-link-arrow {
+    margin-left: 2px;
+    margin-right: 2px;
+    transition: transform 240ms var(--ease-reveal);
   }
 
-  .link-underline:hover::after,
-  .link-underline:focus-visible::after {
-    transform: scaleX(1);
+  @media (hover: hover) and (pointer: fine) {
+    .ext-link:hover .text-link-underline,
+    .text-link-underline:hover {
+      background-size: 100% 1px;
+    }
+
+    .ext-link:hover .ext-link-arrow {
+      transform: translate(1.5px, -1.5px);
+    }
+  }
+
+  .ext-link:focus-visible .text-link-underline,
+  .text-link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .ext-link:focus-visible .ext-link-arrow {
+    transform: translate(1.5px, -1.5px);
   }
 
   /* Accessible masked vertical slot-rollover text */
@@ -464,7 +483,9 @@
     .icon-button:hover,
     .group:hover .slot-rollover-track,
     .slot-rollover:hover .slot-rollover-track,
-    .group:hover .leading-arrow-glide {
+    .group:hover .leading-arrow-glide,
+    .ext-link:hover .ext-link-arrow,
+    .ext-link:focus-visible .ext-link-arrow {
       transform: none !important;
     }
 
