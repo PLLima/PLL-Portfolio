@@ -47,6 +47,10 @@ function isTouchDevice(): boolean {
 export interface UseIconStrokeDrawOptions {
   /** Trigger one draw animation when the icon mounts (e.g., icon swap, dialog, alert). */
   drawOnMount?: boolean;
+  /** Trigger one draw animation when scrolling into view on all pointer types (not just touch). */
+  drawOnInView?: boolean;
+  /** Optional explicit delay (ms) for scroll-in draw animations. */
+  initialDelayMs?: number;
   /** Optional index used to stagger touch scroll-in animations so ~8 run together. */
   staggerIndex?: number;
   /** Re-scan DOM mutations (needed for lazily loaded DynamicIcon). */
@@ -59,7 +63,14 @@ export function useIconStrokeDraw(
   wrapperRef: React.RefObject<HTMLSpanElement | null>,
   options: UseIconStrokeDrawOptions = {}
 ): void {
-  const { drawOnMount = false, staggerIndex = 0, observeMutations = false, depKey } = options;
+  const {
+    drawOnMount = false,
+    drawOnInView = false,
+    initialDelayMs,
+    staggerIndex = 0,
+    observeMutations = false,
+    depKey,
+  } = options;
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -136,24 +147,24 @@ export function useIconStrokeDraw(
       }
     };
 
-    if (isTouchDevice()) {
-      if (!drawOnMount && typeof IntersectionObserver !== 'undefined') {
-        const delayMs = (Math.max(0, staggerIndex) % TOUCH_STAGGER_BATCH) * TOUCH_STAGGER_STEP_MS;
-        intersectionObserver = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((entry) => entry.isIntersecting)) {
-              triggerDraw(delayMs);
-              intersectionObserver?.disconnect();
-              intersectionObserver = null;
-            }
-          },
-          { threshold: 0.2 }
-        );
-        intersectionObserver.observe(node);
-      }
-
-      scopeEl?.addEventListener('pointerdown', handleTouchTap, { passive: true });
+    const shouldObserveInView = !drawOnMount && (drawOnInView || isTouchDevice());
+    if (shouldObserveInView && typeof IntersectionObserver !== 'undefined') {
+      const delayMs =
+        initialDelayMs ?? (Math.max(0, staggerIndex) % TOUCH_STAGGER_BATCH) * TOUCH_STAGGER_STEP_MS;
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            triggerDraw(delayMs);
+            intersectionObserver?.disconnect();
+            intersectionObserver = null;
+          }
+        },
+        { threshold: 0.2 }
+      );
+      intersectionObserver.observe(node);
     }
+
+    scopeEl?.addEventListener('pointerdown', handleTouchTap, { passive: true });
 
     return () => {
       mutationObserver?.disconnect();
@@ -164,7 +175,16 @@ export function useIconStrokeDraw(
         clearTimeout(resetTimer);
       }
     };
-  }, [wrapperRef, drawOnMount, staggerIndex, observeMutations, depKey, prefersReducedMotion]);
+  }, [
+    wrapperRef,
+    drawOnMount,
+    drawOnInView,
+    initialDelayMs,
+    staggerIndex,
+    observeMutations,
+    depKey,
+    prefersReducedMotion,
+  ]);
 }
 
 export interface AnimatedIconProps extends Omit<LucideProps, 'ref'> {

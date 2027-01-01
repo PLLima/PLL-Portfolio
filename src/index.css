@@ -441,6 +441,57 @@
     }
   }
 
+  /* Shared Brazil -> France curved arrow bridge (curve draws first, then arrowhead) */
+  .country-bridge-svg svg [data-stroke-ready='true'] {
+    stroke-dasharray: var(--path-len);
+    stroke-dashoffset: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .icon-scope:hover .country-bridge-curve[data-stroke-ready='true'],
+    .icon-scope:focus-visible .country-bridge-curve[data-stroke-ready='true'] {
+      animation: country-bridge-curve-draw 460ms var(--ease-reveal) both;
+    }
+
+    .icon-scope:hover .country-bridge-head[data-stroke-ready='true'],
+    .icon-scope:focus-visible .country-bridge-head[data-stroke-ready='true'] {
+      animation: country-bridge-head-draw 240ms var(--ease-reveal) 320ms both;
+    }
+  }
+
+  .country-bridge-svg[data-icon-draw='active'] .country-bridge-curve[data-stroke-ready='true'] {
+    animation: country-bridge-curve-draw 460ms var(--ease-reveal) var(--icon-delay, 0ms) both;
+  }
+
+  .country-bridge-svg[data-icon-draw='active'] .country-bridge-head[data-stroke-ready='true'] {
+    animation: country-bridge-head-draw 240ms var(--ease-reveal) calc(var(--icon-delay, 0ms) + 320ms) both;
+  }
+
+  @keyframes country-bridge-curve-draw {
+    0% {
+      stroke-dashoffset: var(--path-len);
+      opacity: 0.35;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes country-bridge-head-draw {
+    0% {
+      stroke-dashoffset: var(--path-len);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
   .icon-button {
     @apply inline-flex items-center justify-center w-10 h-10 rounded-full;
     @apply bg-secondary text-secondary-foreground;

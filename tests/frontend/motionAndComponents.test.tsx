@@ -38,6 +38,7 @@ import { HeroSection } from '@/components/HeroSection';
 import { ProjectsSection } from '@/components/ProjectsSection';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { ContactSection, formatParisTime } from '@/components/ContactSection';
+import { CountryBridge } from '@/components/CountryBridge';
 import { Footer } from '@/components/Footer';
 import { SkipToContent } from '@/components/SkipToContent';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -604,6 +605,56 @@ describe('DynamicIcon & SVG stroke measurement', () => {
     reducedCard.dispatchEvent(mouseMove);
     expect(reducedGlow.style.transform).toBe('');
     reduced.unmount();
+  });
+
+  it('draws CountryBridge curve and arrowhead on scroll-in and touch tap, staying static under reduced motion', () => {
+    vi.useFakeTimers();
+    const rafCallbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+
+    const { container, unmount } = render(
+      <div className="icon-scope">
+        <CountryBridge initialDelayMs={100} />
+      </div>
+    );
+    const bridgeSvgWrap = container.querySelector('.country-bridge-svg')!;
+    expect(container.querySelector('.country-bridge-curve')).toHaveAttribute('d', 'M 2 11 Q 13 0 25 9.5');
+    expect(container.querySelector('.country-bridge-head')).toHaveAttribute(
+      'd',
+      'M 19.6 9.9 L 25 9.5 L 24.3 4.1'
+    );
+
+    act(() => {
+      lastObserverCallback?.(
+        [{ target: bridgeSvgWrap, isIntersecting: true, intersectionRatio: 0.5 } as unknown as IntersectionObserverEntry],
+        {} as IntersectionObserver
+      );
+      rafCallbacks.shift()?.(0);
+    });
+    expect(bridgeSvgWrap).toHaveAttribute('data-icon-draw', 'active');
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(bridgeSvgWrap).not.toHaveAttribute('data-icon-draw');
+
+    const touchEv = new Event('pointerdown', { bubbles: true });
+    Object.defineProperty(touchEv, 'pointerType', { value: 'touch' });
+    container.querySelector('.icon-scope')!.dispatchEvent(touchEv);
+    act(() => {
+      rafCallbacks.shift()?.(0);
+    });
+    expect(bridgeSvgWrap).toHaveAttribute('data-icon-draw', 'active');
+    unmount();
+
+    setReducedMotionPreference(true);
+    const reduced = render(<CountryBridge />);
+    expect(reduced.container.querySelector('.country-bridge-svg')).not.toHaveAttribute('data-icon-draw');
+    reduced.unmount();
+    vi.useRealTimers();
   });
 });
 

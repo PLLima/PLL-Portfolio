@@ -235,7 +235,7 @@ The glow stays off on touch screens and under reduced motion.
 
 ### C4. One Brazil → France bridge
 
-- [ ] **Asked:** use the same graphic in the hero and the Double Degree card, with a smaller curve and an arrow.
+- [x] **Asked:** use the same graphic in the hero and the Double Degree card, with a smaller curve and an arrow.
 
 **Cause (from code).** They are two separate drawings: a text `→` in the hero, and a 48 px curve without a tip in [EducationSection.tsx:65-81](../src/components/EducationSection.tsx#L65-L81).
 

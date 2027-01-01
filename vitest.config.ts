@@ -34,6 +34,7 @@ export default defineConfig({
         'src/components/AnimatedSection.tsx',
         'src/components/BackToTop.tsx',
         'src/components/ContactSection.tsx',
+        'src/components/CountryBridge.tsx',
         'src/components/CountryFlag.tsx',
         'src/components/DynamicIcon.tsx',
         'src/components/EducationSection.tsx',

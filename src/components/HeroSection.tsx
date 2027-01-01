@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform, useReducedMotion, useInView } from 'fr
 import { useRef } from 'react';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode, PublicPortfolio } from '@/types/database';
-import { CountryFlag } from '@/components/CountryFlag';
+import { CountryBridge } from '@/components/CountryBridge';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { MaskedReveal, HairlineRule } from '@/components/AnimatedSection';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -314,15 +314,11 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: DURATION_UI + 0.15, delay: 0.5, ease: EASE_REVEAL }}
-                  className="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border shadow-lg"
+                  className="pointer-events-auto icon-scope flex items-center px-4 py-2 rounded-full bg-card border border-border shadow-lg"
                   role="img"
                   aria-label={profile.location[currentLang]}
                 >
-                  <CountryFlag code="br" className="w-5 h-[15px]" />
-                  <span className="text-sm font-medium text-muted-foreground" aria-hidden="true">
-                    →
-                  </span>
-                  <CountryFlag code="fr" className="w-5 h-[15px]" />
+                  <CountryBridge initialDelayMs={550} />
                 </motion.div>
               </div>
             </div>

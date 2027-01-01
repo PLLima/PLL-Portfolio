@@ -1,8 +1,8 @@
 import { GraduationCap, Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, AnimatedItem, MaskedReveal } from '@/components/AnimatedSection';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
+import { CountryBridge } from '@/components/CountryBridge';
 import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
@@ -10,13 +10,12 @@ import { LanguageCode } from '@/types/database';
 import { compareNewestFirst, formatEducationYear, resolveEducationDisplayDate } from '@/utils/date';
 import { formatTextWithEmphasis } from '@/utils/formatText';
 import { CountryFlag, getCountryFlagCode } from '@/components/CountryFlag';
-import { DURATION_DRAW, EASE_REVEAL, VIEWPORT_ONCE, clampStagger } from '@/lib/motion';
+import { clampStagger } from '@/lib/motion';
 
 export function EducationSection() {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language as LanguageCode;
   const { data: profile } = usePortfolioData();
-  const prefersReducedMotion = useReducedMotion();
 
   if (!profile) return null;
 
@@ -65,23 +64,7 @@ export function EducationSection() {
                   <h3 className="font-display text-xl font-semibold text-foreground group-hover:text-primary-text transition-colors">
                     {t('education.doubleDegree')}
                   </h3>
-                  <div className="inline-flex items-center gap-2" aria-hidden="true">
-                    <CountryFlag code="br" className="w-5 h-[15px]" />
-                    <svg className="w-12 h-4 overflow-visible" viewBox="0 0 48 16">
-                      <motion.path
-                        d="M 2 12 Q 24 -2 46 12"
-                        fill="none"
-                        stroke="hsl(var(--primary))"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.4 }}
-                        whileInView={{ pathLength: 1, opacity: 1 }}
-                        viewport={VIEWPORT_ONCE}
-                        transition={{ duration: DURATION_DRAW, ease: EASE_REVEAL }}
-                      />
-                    </svg>
-                    <CountryFlag code="fr" className="w-5 h-[15px]" />
-                  </div>
+                  <CountryBridge initialDelayMs={150} />
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
                   {t('education.doubleDegreeDesc', { returnObjects: false })
