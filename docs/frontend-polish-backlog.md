@@ -282,7 +282,7 @@ Put this in one `.pill` class shared by all three lists. The contact location ba
 
 ### S3. Align descriptions across a row of cards
 
-- [ ] **Asked:** in Education and Projects, centre the descriptions relative to each other within each row.
+- [x] **Asked:** in Education and Projects, centre the descriptions relative to each other within each row.
 
 **Cause (measured).** Each card lays itself out alone, so a longer title pushes its description down. In the first Education row, the middles of the three descriptions sit at 291, 305 and 239 px.
 

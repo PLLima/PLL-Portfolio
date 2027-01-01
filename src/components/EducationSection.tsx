@@ -1,6 +1,7 @@
 import { GraduationCap, Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { AnimatedSection, AnimatedItem, MaskedReveal } from '@/components/AnimatedSection';
+import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatedSection, MaskedReveal } from '@/components/AnimatedSection';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { CountryBridge } from '@/components/CountryBridge';
 import { ExternalTextLink } from '@/components/ExternalTextLink';
@@ -10,12 +11,13 @@ import { LanguageCode } from '@/types/database';
 import { compareNewestFirst, formatEducationYear, resolveEducationDisplayDate } from '@/utils/date';
 import { formatTextWithEmphasis } from '@/utils/formatText';
 import { CountryFlag, getCountryFlagCode } from '@/components/CountryFlag';
-import { clampStagger } from '@/lib/motion';
+import { DURATION_UI, EASE_REVEAL, VIEWPORT_ONCE, clampStagger } from '@/lib/motion';
 
 export function EducationSection() {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language as LanguageCode;
   const { data: profile } = usePortfolioData();
+  const prefersReducedMotion = useReducedMotion();
 
   if (!profile) return null;
 
@@ -100,9 +102,9 @@ export function EducationSection() {
           </SurfaceCard>
         </AnimatedSection>
 
-        {/* Responsive CSS Grid (no JS column resize remount flicker) */}
+        {/* Responsive CSS Grid with subgrid rows so card descriptions center along each row */}
         <ul
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto items-start"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-0 -mb-6 max-w-5xl mx-auto"
           role="list"
           aria-label={t('accessibility.educationSection')}
         >
@@ -111,9 +113,20 @@ export function EducationSection() {
             const dateToDisplay = resolveEducationDisplayDate(edu.timeline, isOngoing);
 
             return (
-              <li key={edu._id} className="w-full h-full">
-                <AnimatedItem delay={clampStagger(index, 0.08, 0.32)} className="h-full">
-                  <SurfaceCard className="icon-scope p-6 group h-full flex flex-col">
+              <motion.li
+                key={edu._id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{
+                  duration: DURATION_UI + 0.14,
+                  delay: prefersReducedMotion ? 0 : clampStagger(index, 0.08, 0.32),
+                  ease: EASE_REVEAL,
+                }}
+                className="w-full mb-6 md:row-span-2 md:grid md:grid-rows-subgrid"
+              >
+                <SurfaceCard className="icon-scope p-6 group h-full flex flex-col md:row-span-2 md:grid md:grid-rows-subgrid">
+                  <div>
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-200" aria-hidden="true">
                         <AnimatedIcon icon={GraduationCap} size={20} staggerIndex={index + 1} />
@@ -143,15 +156,15 @@ export function EducationSection() {
                     <time className="text-xs text-primary-text font-medium mt-3 block">
                       {formatEducationYear(dateToDisplay, isOngoing, currentLang, statusTexts)}
                     </time>
+                  </div>
 
-                    {edu.briefDescription?.[currentLang] && (
-                      <div className="mt-4 text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
-                        {formatTextWithEmphasis(edu.briefDescription[currentLang])}
-                      </div>
-                    )}
-                  </SurfaceCard>
-                </AnimatedItem>
-              </li>
+                  {edu.briefDescription?.[currentLang] && (
+                    <div className="mt-4 text-sm text-muted-foreground whitespace-pre-line leading-relaxed self-center">
+                      {formatTextWithEmphasis(edu.briefDescription[currentLang])}
+                    </div>
+                  )}
+                </SurfaceCard>
+              </motion.li>
             );
           })}
         </ul>

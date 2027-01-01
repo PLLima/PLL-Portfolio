@@ -972,6 +972,9 @@ describe('Portfolio sections: About, Skills, Education, Projects & Contact', () 
     expect(ufrgsLink).toHaveAttribute('href', 'https://www.ufrgs.br/');
     expect(screen.getByText('B.Sc. Computer Engineering')).toBeInTheDocument();
     expect(screen.queryByText('Hidden Degree')).not.toBeInTheDocument();
+    const degreeArticle = screen.getByText('M.Eng. Computer Science').closest('article')!;
+    expect(degreeArticle.className).toContain('md:grid-rows-subgrid');
+    expect(degreeArticle.closest('li')?.className).toContain('md:grid-rows-subgrid');
 
     const { unmount } = render(
       <ExternalTextLink href="https://example.org" label="SingleWord" textLang="fr" />
@@ -1002,6 +1005,8 @@ describe('Portfolio sections: About, Skills, Education, Projects & Contact', () 
 
     // Pointer move updates spotlight variables on mouse only
     const firstCard = screen.getByText('ML Forecasting Engine').closest('article')!;
+    expect(firstCard.className).toContain('md:grid-rows-subgrid');
+    expect(firstCard.closest('li')?.className).toContain('md:grid-rows-subgrid');
     fireEvent.pointerMove(firstCard, { clientX: 50, clientY: 60, pointerType: 'mouse' });
     fireEvent.pointerMove(firstCard, { clientX: 10, clientY: 10, pointerType: 'touch' });
 

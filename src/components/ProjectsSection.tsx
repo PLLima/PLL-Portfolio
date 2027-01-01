@@ -190,10 +190,10 @@ export function ProjectsSection() {
           </AnimatedSection>
         )}
 
-        {/* Responsive Architectural Project Grid */}
+        {/* Responsive Architectural Project Grid with subgrid rows for aligned card descriptions */}
         <motion.ul
           layout={!prefersReducedMotion}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-0 -mb-6"
           role="list"
           aria-label={t('accessibility.projectsSection')}
         >
@@ -216,15 +216,18 @@ export function ProjectsSection() {
                     ease: EASE_REVEAL,
                     layout: { duration: DURATION_FAST + 0.1, ease: EASE_UI },
                   }}
-                  className={cn('w-full h-full', isFeatured && shouldSpanFeatured && 'lg:col-span-2')}
+                  className={cn(
+                    'w-full mb-6 md:row-span-4 md:grid md:grid-rows-subgrid',
+                    isFeatured && shouldSpanFeatured && 'lg:col-span-2'
+                  )}
                 >
                   <SurfaceCard
                     className={cn(
-                      'group p-6 h-full flex flex-col',
+                      'group p-6 h-full flex flex-col md:row-span-4 md:grid md:grid-rows-subgrid',
                       isFeatured && 'border-primary/25'
                     )}
                   >
-                    <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="flex items-center justify-between gap-3 mb-5 self-start">
                       <div className="flex items-center gap-2.5">
                         <span
                           className="font-mono text-xs font-medium tracking-wider text-muted-foreground group-hover:text-primary-text transition-colors"
@@ -252,7 +255,7 @@ export function ProjectsSection() {
                       )}
                     </div>
 
-                    <h3 className="font-display text-xl font-semibold text-foreground mb-2.5 group-hover:text-primary-text transition-colors">
+                    <h3 className="font-display text-xl font-semibold text-foreground mb-2.5 self-start group-hover:text-primary-text transition-colors">
                       {projectHref ? (
                         <ExternalTextLink
                           href={projectHref}
@@ -264,11 +267,11 @@ export function ProjectsSection() {
                       )}
                     </h3>
 
-                    <div className="text-muted-foreground text-sm mb-5 leading-relaxed flex-grow whitespace-pre-line">
+                    <div className="text-muted-foreground text-sm mb-5 leading-relaxed whitespace-pre-line flex-grow md:flex-grow-0 self-center">
                       {formatTextWithEmphasis(project.briefDescription[currentLang])}
                     </div>
 
-                    <ul className="flex flex-wrap gap-2" role="list" aria-label={t('accessibility.technologiesUsed')}>
+                    <ul className="flex flex-wrap gap-2 self-start" role="list" aria-label={t('accessibility.technologiesUsed')}>
                       {skills.map((skill) => (
                         <li
                           key={skill._id}
