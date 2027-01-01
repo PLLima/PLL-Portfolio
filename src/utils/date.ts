@@ -89,6 +89,50 @@ export const formatAchievementYears = (dates: string[]): string => {
   return `${years.join(', ')} & ${lastYear}`;
 };
 
+export interface EducationTimeline {
+  startDate?: string;
+  courseworkEndDate?: string | null;
+  endDate?: string | null;
+}
+
+/**
+ * Picks the most relevant milestone date (`YYYY-MM`) to display for an education entry,
+ * defensively treating omitted, `null`, or whitespace-only `endDate`/`courseworkEndDate` as unset.
+ */
+export const resolveEducationDisplayDate = (
+  timeline?: EducationTimeline | null,
+  isOngoing = false,
+  now = Date.now()
+): string | null => {
+  const cleanDate = (value?: string | null): string | null => {
+    if (typeof value !== 'string') return null;
+    const trimmed = value.trim();
+    return trimmed.length > 0 ? trimmed : null;
+  };
+
+  const endDate = cleanDate(timeline?.endDate);
+  if (!isOngoing) {
+    return endDate;
+  }
+
+  const milestones = [cleanDate(timeline?.courseworkEndDate), endDate].filter(
+    (value): value is string => value !== null
+  );
+
+  if (milestones.length === 0) {
+    return null;
+  }
+
+  const approaching = milestones.filter((date) => new Date(date).getTime() > now);
+  if (approaching.length > 0) {
+    approaching.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
+    return approaching[0];
+  }
+
+  milestones.sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
+  return milestones[0];
+};
+
 export interface EducationStatusTexts {
   completed: string;
   expected: string;

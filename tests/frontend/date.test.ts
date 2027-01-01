@@ -4,6 +4,7 @@ import {
   formatAchievementYears,
   formatDateRange,
   formatEducationYear,
+  resolveEducationDisplayDate,
 } from '@/utils/date';
 
 describe('formatDateRange', () => {
@@ -97,5 +98,52 @@ describe('formatEducationYear', () => {
     expect(formatEducationYear(null, false, 'en', statusTexts)).toMatch(
       /^Expected: [A-Z][a-z]{2} \d{4}$/
     );
+  });
+});
+
+describe('resolveEducationDisplayDate', () => {
+  const now = new Date('2026-01-15T00:00:00Z').getTime();
+
+  it('returns trimmed endDate or null for completed entries', () => {
+    expect(resolveEducationDisplayDate({ startDate: '2020-09', endDate: '2024-06' }, false, now)).toBe('2024-06');
+    expect(resolveEducationDisplayDate({ startDate: '2020-09', endDate: null }, false, now)).toBeNull();
+    expect(resolveEducationDisplayDate({ startDate: '2020-09', endDate: '   ' }, false, now)).toBeNull();
+    expect(resolveEducationDisplayDate(undefined, false, now)).toBeNull();
+  });
+
+  it('handles omitted, null, and blank courseworkEndDate and null endDate for ongoing entries', () => {
+    expect(resolveEducationDisplayDate({ startDate: '2024-09', endDate: null }, true, now)).toBeNull();
+    expect(
+      resolveEducationDisplayDate({ startDate: '2024-09', courseworkEndDate: null, endDate: null }, true, now)
+    ).toBeNull();
+    expect(
+      resolveEducationDisplayDate({ startDate: '2024-09', courseworkEndDate: '  ', endDate: '2027-07' }, true, now)
+    ).toBe('2027-07');
+  });
+
+  it('selects the nearest approaching milestone or latest past milestone for ongoing entries', () => {
+    expect(
+      resolveEducationDisplayDate(
+        { startDate: '2024-09', courseworkEndDate: '2026-03', endDate: '2027-09' },
+        true,
+        now
+      )
+    ).toBe('2026-03');
+
+    expect(
+      resolveEducationDisplayDate(
+        { startDate: '2023-09', courseworkEndDate: '2025-06', endDate: '2026-09' },
+        true,
+        now
+      )
+    ).toBe('2026-09');
+
+    expect(
+      resolveEducationDisplayDate(
+        { startDate: '2022-09', courseworkEndDate: '2025-03', endDate: '2025-11' },
+        true,
+        now
+      )
+    ).toBe('2025-11');
   });
 });
