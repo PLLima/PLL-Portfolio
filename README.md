@@ -83,7 +83,7 @@ flowchart LR
 
 ### SEO, Privacy & Social Sharing
 - Open Graph and Twitter Card tags, canonical URL (`https://pllima.com`), multilingual `public/sitemap.xml`, and `public/robots.txt` (`Disallow: /*.pdf$` to block crawler indexing of raw PDFs).
-- JSON-LD `Person` schema in `index.html` exposes `contact@pllima.com` and the metropolitan Paris area while excluding personal phone numbers.
+- JSON-LD `Person` schema in `index.html` exposes `contact@pllima.com` and the metropolitan Paris area while excluding personal phone numbers; `src/utils/jsonLd.ts` keeps `email` and `sameAs` synchronized at runtime with populated optional contact fields so omitted `linkedin`/`github` values never emit dead links.
 - External Cloudinary resume links include `rel="nofollow noopener noreferrer"`.
 - Build-time and dev API sanitization (`server/sanitizePortfolio.js`) applies a strict field allowlist on top of visibility filters (`showOnWebsite === true`, `focusAreas.metadata.isActive !== false`) so only UI-rendered fields ship publicly; the profile's `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `interests`, CV-only subfields, and any unknown fields are dropped automatically, unset/blank optional `contact.linkedin` and `contact.github` keys and unset `education[].timeline.courseworkEndDate` keys are omitted cleanly, and `timeline.endDate` is normalized to `YearMonth | null`.
 
@@ -177,6 +177,7 @@ Every CI run also publishes a formatted **CI Quality & Test Report** directly in
 | `tests/frontend/date.test.ts` | Localized date ranges (`Present` / `Aujourd'hui` / `Atualmente`), newest-first timeline order, achievement year deduplication, education completion/expected labels |
 | `tests/frontend/formatText.test.tsx` | Pseudo-markdown emphasis (`*bold*`, `**italic**`) rendering and Typewriter token splitting with zero leaked asterisks |
 | `tests/frontend/themeAndFavicon.test.ts` | Live OS `prefers-color-scheme` sync, `pll-theme-override` persistence/clearing, legacy `theme` cleanup, cross-tab `storage` sync, SVG data-URI favicon injection while preserving ICO/PNG fallbacks |
+| `tests/frontend/contactAndJsonLd.test.ts` | Optional contact normalization (`missing`/`null`/whitespace), safe external `https://` URL building (rejecting empty/unsafe schemes), and runtime JSON-LD `sameAs`/`email` synchronization |
 | `tests/frontend/textContrast.test.ts` | Contrast of at least 4.5:1 for red text on every surface it stands on in both themes, the unchanged brand red in the light theme, and no text left with `text-primary` |
 | `tests/frontend/hooksAndComponents.test.tsx` | `usePortfolioData` `pt-br` key mirroring, `useColumns` breakpoints, `useDocumentLang`, `useKeyboardNavigation` (`Alt+1..6`, `Home`, `End`, `Ctrl+P` PDF print iframe, refresh retry, alert on failure, input guards), `HeroSection` resume download & failure alert, `ResumeDownloadAlert`, `CountryFlag` SVG mapping, `cn` utility |
 | `tests/frontend/experienceSection.test.tsx` | Space between the cards of the experience timeline, none after the last one, cards clear of the line on both sides, and names for screen readers in EN/FR/PT-BR |

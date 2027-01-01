@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Header } from '@/components/Header';
 import { HeroSection } from '@/components/HeroSection';
 import { AboutSection } from '@/components/AboutSection';
@@ -16,6 +17,7 @@ import { useDocumentLang } from '@/hooks/useDocumentLang';
 import { useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
 import { useTranslation } from 'react-i18next';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
+import { syncPersonJsonLd } from '@/utils/jsonLd';
 
 const Index = () => {
   const { t } = useTranslation();
@@ -25,7 +27,13 @@ const Index = () => {
   // Enable keyboard shortcuts for navigation
   useKeyboardNavigation();
 
-  const { isLoading, error } = usePortfolioData();
+  const { data: profile, isLoading, error } = usePortfolioData();
+
+  useEffect(() => {
+    if (profile) {
+      syncPersonJsonLd(profile);
+    }
+  }, [profile]);
 
   if (error) {
     return (
