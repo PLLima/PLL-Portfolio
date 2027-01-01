@@ -217,6 +217,23 @@
     transform: scaleX(1);
   }
 
+  /* Accessible masked vertical slot-rollover text */
+  .slot-rollover {
+    @apply relative inline-flex items-start overflow-hidden align-middle leading-tight;
+  }
+
+  .slot-rollover-track {
+    @apply inline-flex flex-col;
+    transition: transform 260ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .slot-rollover-track,
+    .slot-rollover:hover .slot-rollover-track {
+      transform: translateY(-50%);
+    }
+  }
+
   .icon-button {
     @apply inline-flex items-center justify-center w-10 h-10 rounded-full;
     @apply bg-secondary text-secondary-foreground;
@@ -308,7 +325,9 @@
     }
 
     .card-elevated:hover,
-    .icon-button:hover {
+    .icon-button:hover,
+    .group:hover .slot-rollover-track,
+    .slot-rollover:hover .slot-rollover-track {
       transform: none !important;
     }
 

@@ -1,57 +1,106 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { cn } from '@/lib/utils';
+import { DURATION_FAST, EASE_REVEAL, EASE_UI, SPRING_INDICATOR, clampStagger } from '@/lib/motion';
+
+const SECTION_IDS = ['about', 'skills', 'experience', 'education', 'projects', 'contact'] as const;
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const { t } = useTranslation();
-  
+  const prefersReducedMotion = useReducedMotion();
+
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
+  const springScaleX = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 32,
+    restDelta: 0.001,
   });
 
   const navItems = [
-    { label: t('nav.about'), href: '#about' },
-    { label: t('nav.skills'), href: '#skills' },
-    { label: t('nav.experience'), href: '#experience' },
-    { label: t('nav.education'), href: '#education' },
-    { label: t('nav.projects'), href: '#projects' },
-    { label: t('nav.contact'), href: '#contact' },
+    { id: 'about', label: t('nav.about'), href: '#about' },
+    { id: 'skills', label: t('nav.skills'), href: '#skills' },
+    { id: 'experience', label: t('nav.experience'), href: '#experience' },
+    { id: 'education', label: t('nav.education'), href: '#education' },
+    { id: 'projects', label: t('nav.projects'), href: '#projects' },
+    { id: 'contact', label: t('nav.contact'), href: '#contact' },
   ];
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-
-      // Active section detection
-      const sections = ['about', 'skills', 'experience', 'education', 'projects', 'contact'];
-      const scrollPosition = window.scrollY + 100;
-
-      for (const section of sections.reverse()) {
-        const element = document.getElementById(section);
-        if (element && element.offsetTop <= scrollPosition) {
-          setActiveSection(section);
-          break;
-        }
-      }
-
-      // Reset if at top
-      if (window.scrollY < 100) {
+      const y = window.scrollY;
+      setIsScrolled(y > 20);
+      if (y < 100) {
         setActiveSection('');
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+
+    if (elements.length === 0) {
+      return;
+    }
+
+    const visibleRatios = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleRatios.set(entry.target.id, entry.intersectionRatio);
+          } else {
+            visibleRatios.delete(entry.target.id);
+          }
+        }
+
+        if (window.scrollY < 100) {
+          setActiveSection('');
+          return;
+        }
+
+        let bestId = '';
+        let bestRatio = -1;
+        for (const id of SECTION_IDS) {
+          const ratio = visibleRatios.get(id);
+          if (ratio !== undefined && ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        }
+
+        if (bestId) {
+          setActiveSection(bestId);
+        }
+      },
+      {
+        rootMargin: '-20% 0px -55% 0px',
+        threshold: [0, 0.15, 0.35, 0.6],
+      }
+    );
+
+    for (const el of elements) {
+      observer.observe(el);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -59,14 +108,13 @@ export function Header() {
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      // Set focus for accessibility
+      element.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       element.focus({ preventScroll: true });
+      setActiveSection(targetId);
     }
     setIsMobileMenuOpen(false);
   };
 
-  // Handle escape key to close mobile menu
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isMobileMenuOpen) {
@@ -80,26 +128,41 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+        'fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300',
         isScrolled
-          ? 'bg-background/80 backdrop-blur-lg border-b border-border shadow-sm'
+          ? 'bg-background/85 backdrop-blur-lg shadow-sm'
           : 'bg-transparent'
       )}
       role="banner"
     >
-      {/* Scroll Progress Indicator */}
-      <motion.div
-        className="absolute bottom-0 left-0 right-0 h-[2px] bg-primary origin-left"
-        style={{ scaleX }}
+      {/* Architectural header bottom hairline (EPIC style) */}
+      <div
+        className={cn(
+          'pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-border origin-center transition-transform duration-500',
+          isScrolled ? 'scale-x-100' : 'scale-x-0'
+        )}
         aria-hidden="true"
       />
-      <nav className="section-container" aria-label={t('accessibility.mainNavigation')}>
-        <div className="flex items-center justify-between h-16 md:h-20">
+
+      {/* Scroll Progress Indicator */}
+      <motion.div
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-primary origin-left"
+        style={{ scaleX: prefersReducedMotion ? scrollYProgress : springScaleX }}
+        aria-hidden="true"
+      />
+
+      <nav className="section-container relative" aria-label={t('accessibility.mainNavigation')}>
+        <div
+          className={cn(
+            'flex items-center justify-between transition-[height] duration-300',
+            isScrolled ? 'h-16' : 'h-16 md:h-20'
+          )}
+        >
           <a
             href="#"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
             }}
             className="font-display text-xl md:text-2xl font-semibold text-foreground hover:text-primary-text transition-colors rounded-md"
             aria-label="Pedro Lubaszewski Lima - Home"
@@ -109,22 +172,39 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-6 xl:gap-8" role="navigation">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className={cn(
-                  'link-underline text-sm font-medium transition-colors rounded-sm whitespace-nowrap',
-                  activeSection === item.href.replace('#', '')
-                    ? 'text-primary-text'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
-                aria-current={activeSection === item.href.replace('#', '') ? 'true' : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={cn(
+                    'group relative py-1 text-sm font-medium transition-colors rounded-sm whitespace-nowrap',
+                    isActive
+                      ? 'text-primary-text'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                  aria-current={isActive ? 'true' : undefined}
+                >
+                  <span className="sr-only">{item.label}</span>
+                  <span className="slot-rollover h-[1.25em]" aria-hidden="true">
+                    <span className="slot-rollover-track">
+                      <span className="block leading-[1.25em]">{item.label}</span>
+                      <span className="block leading-[1.25em] text-foreground">{item.label}</span>
+                    </span>
+                  </span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="header-active-indicator"
+                      transition={prefersReducedMotion ? { duration: 0 } : SPRING_INDICATOR}
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-primary"
+                      aria-hidden="true"
+                    />
+                  )}
+                </a>
+              );
+            })}
             <LanguageSelector />
             <ThemeToggle />
           </div>
@@ -134,45 +214,91 @@ export function Header() {
             <LanguageSelector />
             <ThemeToggle />
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="icon-button"
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              className="icon-button relative overflow-hidden"
               aria-label={t('accessibility.toggleMenu')}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"
             >
-              {isMobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+              <AnimatePresence mode="wait" initial={false}>
+                {isMobileMenuOpen ? (
+                  <motion.span
+                    key="close"
+                    initial={prefersReducedMotion ? false : { rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={prefersReducedMotion ? undefined : { rotate: 90, opacity: 0 }}
+                    transition={{ duration: DURATION_FAST, ease: EASE_UI }}
+                    aria-hidden="true"
+                  >
+                    <X size={20} aria-hidden="true" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="menu"
+                    initial={prefersReducedMotion ? false : { rotate: 90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={prefersReducedMotion ? undefined : { rotate: -90, opacity: 0 }}
+                    transition={{ duration: DURATION_FAST, ease: EASE_UI }}
+                    aria-hidden="true"
+                  >
+                    <Menu size={20} aria-hidden="true" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <nav
-            id="mobile-navigation"
-            className="lg:hidden py-4 border-t border-border animate-fade-in"
-            aria-label={t('accessibility.mainNavigation')}
-          >
-            <ul className="flex flex-col gap-2" role="list">
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={cn(
-                      'block px-4 py-3 text-sm font-medium rounded-lg transition-colors',
-                      activeSection === item.href.replace('#', '')
-                        ? 'text-primary-text bg-accent'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
-                    )}
-                    aria-current={activeSection === item.href.replace('#', '') ? 'true' : undefined}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
+        {/* Mobile Floating Popover Menu Card (Eszter Bial style) */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.nav
+              id="mobile-navigation"
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: DURATION_FAST, ease: EASE_REVEAL }}
+              className="lg:hidden absolute right-4 sm:right-6 top-full mt-2 w-64 rounded-xl bg-card/95 backdrop-blur-lg border border-border p-3 shadow-xl origin-top-right"
+              aria-label={t('accessibility.mainNavigation')}
+            >
+              <ul className="flex flex-col gap-1" role="list">
+                {navItems.map((item, index) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <motion.li
+                      key={item.href}
+                      initial={prefersReducedMotion ? false : { opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: DURATION_FAST,
+                        delay: prefersReducedMotion ? 0 : clampStagger(index, 0.035, 0.2),
+                        ease: EASE_REVEAL,
+                      }}
+                    >
+                      <a
+                        href={item.href}
+                        onClick={(e) => handleNavClick(e, item.href)}
+                        className={cn(
+                          'flex items-center justify-between px-4 py-2.5 text-sm font-medium rounded-lg transition-colors',
+                          isActive
+                            ? 'text-primary-text bg-accent'
+                            : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
+                        )}
+                        aria-current={isActive ? 'true' : undefined}
+                      >
+                        <span>{item.label}</span>
+                        <span className="font-mono text-[11px] opacity-60" aria-hidden="true">
+                          0{index + 1}
+                        </span>
+                      </a>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </nav>
     </header>
   );

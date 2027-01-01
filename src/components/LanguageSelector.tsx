@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Globe } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { CountryFlag, type FlagCode } from '@/components/CountryFlag';
+import { DURATION_FAST, EASE_UI } from '@/lib/motion';
 
 const languages: { code: string; name: string; flag: FlagCode }[] = [
   { code: 'en', name: 'English', flag: 'us' },
@@ -17,6 +18,7 @@ const languages: { code: string; name: string; flag: FlagCode }[] = [
 
 export function LanguageSelector() {
   const { i18n, t } = useTranslation();
+  const prefersReducedMotion = useReducedMotion();
 
   const currentLang = languages.find((l) => i18n.language.startsWith(l.code)) || languages[0];
 
@@ -26,48 +28,35 @@ export function LanguageSelector() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger 
-        className="icon-button" 
+      <DropdownMenuTrigger
+        className="icon-button"
         aria-label={`${t('accessibility.changeLanguage')} - ${t('accessibility.currentLanguage')}: ${currentLang.name}`}
       >
         <motion.div
           key={currentLang.code}
-          initial={{ rotate: -180, opacity: 0 }}
+          initial={prefersReducedMotion ? false : { rotate: -90, opacity: 0 }}
           animate={{ rotate: 0, opacity: 1 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: DURATION_FAST, ease: EASE_UI }}
         >
           <Globe size={18} aria-hidden="true" />
         </motion.div>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-[140px]">
-        <AnimatePresence mode="wait">
-          {languages.map((lang, index) => (
-            <motion.div
-              key={lang.code}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.2, delay: index * 0.05 }}
-            >
-              <DropdownMenuItem
-                onClick={() => handleLanguageChange(lang.code)}
-                className={`flex items-center gap-2 cursor-pointer ${
-                  currentLang.code === lang.code ? 'bg-accent' : ''
-                }`}
-                aria-current={currentLang.code === lang.code ? 'true' : undefined}
-              >
-                <motion.span 
-                  aria-hidden="true"
-                  className="inline-flex items-center"
-                  whileHover={{ scale: 1.2 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <CountryFlag code={lang.flag} className="w-5 h-[15px]" />
-                </motion.span>
-                <span>{lang.name}</span>
-              </DropdownMenuItem>
-            </motion.div>
-          ))}
-        </AnimatePresence>
+        {languages.map((lang) => (
+          <DropdownMenuItem
+            key={lang.code}
+            onClick={() => handleLanguageChange(lang.code)}
+            className={`flex items-center gap-2 cursor-pointer ${
+              currentLang.code === lang.code ? 'bg-accent' : ''
+            }`}
+            aria-current={currentLang.code === lang.code ? 'true' : undefined}
+          >
+            <span aria-hidden="true" className="inline-flex items-center">
+              <CountryFlag code={lang.flag} className="w-5 h-[15px]" />
+            </span>
+            <span>{lang.name}</span>
+          </DropdownMenuItem>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );

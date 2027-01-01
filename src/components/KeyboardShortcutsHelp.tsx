@@ -1,7 +1,8 @@
 import { useState, useEffect, createContext, useContext, ReactNode } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Keyboard, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { DURATION_FAST, EASE_REVEAL } from '@/lib/motion';
 
 // Context to share the open state
 interface KeyboardShortcutsContextType {
@@ -71,6 +72,7 @@ export function KeyboardShortcutsProvider({ children }: { children: ReactNode })
 export function KeyboardShortcutsModal() {
   const { isOpen, setIsOpen } = useKeyboardShortcuts();
   const { t } = useTranslation();
+  const prefersReducedMotion = useReducedMotion();
 
   const getActionLabel = (action: string) => {
     const labels: Record<string, string> = {
@@ -102,16 +104,16 @@ export function KeyboardShortcutsModal() {
           />
 
           {/* Modal */}
-            <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.2 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: DURATION_FAST, ease: EASE_REVEAL }}
             className="fixed inset-x-0 bottom-8 z-[101] w-full max-w-md mx-auto px-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="keyboard-shortcuts-title"
-            >
+          >
             <div className="bg-card border border-border rounded-xl shadow-2xl p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
