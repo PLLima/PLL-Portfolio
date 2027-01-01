@@ -277,6 +277,39 @@
     }
   }
 
+  /* Universal scalable Lucide SVG stroke-draw for dynamic Focus Areas */
+  .focus-icon-tile {
+    @apply relative w-12 h-12 rounded-xl bg-accent border border-primary/15 flex items-center justify-center;
+    transition: background-color var(--tile-transition), border-color var(--tile-transition), transform var(--tile-transition);
+  }
+
+  .group:hover .focus-icon-tile,
+  .group:focus-within .focus-icon-tile {
+    @apply bg-primary border-primary;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .focus-icon-tile svg [data-stroke-ready='true'] {
+      stroke-dasharray: var(--path-len);
+      stroke-dashoffset: 0;
+    }
+
+    .group:hover .focus-icon-tile svg [data-stroke-ready='true'] {
+      animation: lucide-stroke-retrace 640ms var(--ease-reveal) calc(var(--path-idx, 0) * 45ms) both;
+    }
+  }
+
+  @keyframes lucide-stroke-retrace {
+    0% {
+      stroke-dashoffset: var(--path-len);
+      opacity: 0.45;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
   .icon-button {
     @apply inline-flex items-center justify-center w-10 h-10 rounded-full;
     @apply bg-secondary text-secondary-foreground;
