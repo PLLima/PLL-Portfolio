@@ -11,7 +11,10 @@ import { formatTextWithEmphasis } from '@/utils/formatText';
 import { resolveContactLinks } from '@/utils/contact';
 import { DURATION_DRAW, DURATION_REVEAL, DURATION_UI, EASE_REVEAL } from '@/lib/motion';
 import {
+  PROFILE_PHOTO_WIDTHS,
   assets,
+  buildCloudinaryImageSrcSet,
+  buildCloudinaryImageUrl,
   getResumeBaseFilename,
   loadResumePdf,
   resolveResumeUrl,
@@ -289,12 +292,18 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
               </svg>
 
               <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-background shadow-2xl transition-shadow duration-500 group-hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.3)]">
-                <motion.img
-                  src={assets.images.profilePhoto}
-                  alt={`Portrait of ${profile.name}, a computer engineer wearing a professional suit`}
+                <motion.div
                   style={prefersReducedMotion ? undefined : { y: imageParallaxY }}
-                  className="w-full h-[112%] -mt-[6%] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
+                  className="w-full h-[112%] -mt-[6%]"
+                >
+                  <img
+                    src={buildCloudinaryImageUrl(assets.images.profilePhoto, 864)}
+                    srcSet={buildCloudinaryImageSrcSet(assets.images.profilePhoto, PROFILE_PHOTO_WIDTHS)}
+                    sizes="(min-width: 1024px) 432px, (min-width: 640px) 360px, 288px"
+                    alt={`Portrait of ${profile.name}, a computer engineer wearing a professional suit`}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </motion.div>
               </div>
 
               {/* International badge */}

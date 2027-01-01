@@ -50,7 +50,7 @@ Settled with Pedro on 2027-01-01.
 
 ### H1. Photo looks noisy
 
-- [ ] **Asked:** the portrait should render cleanly again.
+- [x] **Asked:** the portrait should render cleanly again.
 
 **Cause (measured).** Two things combine in [HeroSection.tsx:292-297](../src/components/HeroSection.tsx#L292-L297):
 
@@ -352,7 +352,7 @@ Measured on an emulated 390×844 phone with the processor slowed 4×. The emulat
 
 ### P2. Everything else
 
-- [ ] **Photo:** H1 is also a speed fix. With the processor slowed 4×, decoding took 467 ms for the original and 7 ms for the 864 px version (measured).
+- [x] **Photo:** H1 is also a speed fix. With the processor slowed 4×, decoding took 467 ms for the original and 7 ms for the 864 px version (measured).
 - [ ] **Scrolling:** no frame over 50 ms was measured in a full scroll, so the lag felt while scrolling was not reproduced. Apply H1 and P1, then test on a real phone before changing more.
 - [ ] **If scrolling still lags,** try these in order:
   1. Animate the skill lists as a group instead of 52 separate pills.

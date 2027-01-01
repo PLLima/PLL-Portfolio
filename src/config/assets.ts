@@ -3,6 +3,57 @@ import type { LanguageCode } from '@/types/database';
 export type SupportedResumeLanguage = 'en' | 'fr' | 'pt-br';
 export type PublicResumesMap = Partial<Record<LanguageCode, string>>;
 
+export const PROFILE_PHOTO_WIDTHS = [480, 864, 1296] as const;
+
+const CLOUDINARY_IMAGE_UPLOAD_SEGMENT = '/image/upload/';
+
+/**
+ * Inserts Cloudinary responsive sizing parameters (`c_limit,w_<width>,q_auto,f_auto`)
+ * after `/image/upload/` on Cloudinary image URLs, returning non-Cloudinary URLs unchanged.
+ */
+export function buildCloudinaryImageUrl(url: string, width: number): string {
+  if (
+    typeof url !== 'string' ||
+    !Number.isInteger(width) ||
+    width <= 0 ||
+    !url.includes(CLOUDINARY_IMAGE_UPLOAD_SEGMENT)
+  ) {
+    return url;
+  }
+
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname !== 'res.cloudinary.com') {
+      return url;
+    }
+  } catch {
+    return url;
+  }
+
+  const markerIndex = url.indexOf(CLOUDINARY_IMAGE_UPLOAD_SEGMENT);
+  const insertAt = markerIndex + CLOUDINARY_IMAGE_UPLOAD_SEGMENT.length;
+  return `${url.slice(0, insertAt)}c_limit,w_${width},q_auto,f_auto/${url.slice(insertAt)}`;
+}
+
+/**
+ * Builds a responsive `srcSet` string for Cloudinary image URLs; returns `undefined`
+ * for non-Cloudinary URLs so callers fall back cleanly to `src`.
+ */
+export function buildCloudinaryImageSrcSet(
+  url: string,
+  widths: readonly number[] = PROFILE_PHOTO_WIDTHS
+): string | undefined {
+  const entries = widths
+    .filter((w) => Number.isInteger(w) && w > 0)
+    .map((w) => {
+      const sized = buildCloudinaryImageUrl(url, w);
+      return sized !== url ? `${sized} ${w}w` : null;
+    })
+    .filter((entry): entry is string => entry !== null);
+
+  return entries.length > 0 ? entries.join(', ') : undefined;
+}
+
 export const assets = {
   images: {
     profilePhoto: import.meta.env.VITE_PROFILE_PHOTO_URL || '/images/profile-photo.jpg',

@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  PROFILE_PHOTO_WIDTHS,
+  buildCloudinaryImageSrcSet,
+  buildCloudinaryImageUrl,
   clearResumeError,
   fetchResumePdfBlob,
   fetchResumePdfWithFallback,
@@ -306,5 +309,38 @@ describe('fetchResumePdfBlob, fetchResumePdfWithFallback & loadResumePdf', () =>
 
     vi.advanceTimersByTime(8000);
     expect(getResumeErrorSnapshot()).toBeNull();
+  });
+});
+
+describe('buildCloudinaryImageUrl & buildCloudinaryImageSrcSet', () => {
+  const cloudinaryUrl =
+    'https://res.cloudinary.com/xyq78jfk/image/upload/profile-photo-default.jpg';
+
+  it('inserts responsive sizing transformations after /image/upload/ on Cloudinary URLs', () => {
+    expect(buildCloudinaryImageUrl(cloudinaryUrl, 864)).toBe(
+      'https://res.cloudinary.com/xyq78jfk/image/upload/c_limit,w_864,q_auto,f_auto/profile-photo-default.jpg'
+    );
+    expect(buildCloudinaryImageSrcSet(cloudinaryUrl, PROFILE_PHOTO_WIDTHS)).toBe(
+      [
+        'https://res.cloudinary.com/xyq78jfk/image/upload/c_limit,w_480,q_auto,f_auto/profile-photo-default.jpg 480w',
+        'https://res.cloudinary.com/xyq78jfk/image/upload/c_limit,w_864,q_auto,f_auto/profile-photo-default.jpg 864w',
+        'https://res.cloudinary.com/xyq78jfk/image/upload/c_limit,w_1296,q_auto,f_auto/profile-photo-default.jpg 1296w',
+      ].join(', ')
+    );
+  });
+
+  it('leaves non-Cloudinary URLs, malformed URLs, and invalid widths unchanged', () => {
+    expect(buildCloudinaryImageUrl('/images/profile-photo.jpg', 864)).toBe(
+      '/images/profile-photo.jpg'
+    );
+    expect(buildCloudinaryImageUrl('https://example.com/image/upload/pic.jpg', 864)).toBe(
+      'https://example.com/image/upload/pic.jpg'
+    );
+    expect(buildCloudinaryImageUrl('not a url /image/upload/pic.jpg', 864)).toBe(
+      'not a url /image/upload/pic.jpg'
+    );
+    expect(buildCloudinaryImageUrl(cloudinaryUrl, 0)).toBe(cloudinaryUrl);
+    expect(buildCloudinaryImageUrl(cloudinaryUrl, -100)).toBe(cloudinaryUrl);
+    expect(buildCloudinaryImageSrcSet('/images/profile-photo.jpg')).toBeUndefined();
   });
 });
