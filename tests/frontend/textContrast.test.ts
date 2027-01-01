@@ -141,4 +141,23 @@ describe('red text (text-primary-text)', () => {
       'dark primary-text on hovered project tag over glow'
     ).toBeGreaterThanOrEqual(4.5);
   });
+
+  it('keeps resting project technology tags at or above 4.5:1 in both themes', () => {
+    const projectsSource = fs.readFileSync(
+      path.join(SRC_DIR, 'components', 'ProjectsSection.tsx'),
+      'utf8'
+    );
+    expect(projectsSource).not.toContain('bg-muted text-muted-foreground');
+    expect(projectsSource).not.toContain('text-muted-foreground/70');
+
+    for (const theme of [':root', '.dark'] as const) {
+      const muted = readColor(theme, 'muted');
+      const card = readColor(theme, 'card');
+      const secondaryFg = readColor(theme, 'secondary-foreground');
+      const mutedFg = readColor(theme, 'muted-foreground');
+
+      expect(contrast(secondaryFg, muted), `${theme} hard_skill resting tag`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(mutedFg, card), `${theme} soft_skill resting tag`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 });

@@ -277,8 +277,8 @@ export function ProjectsSection() {
                           key={skill._id}
                           className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors duration-200 ${
                             skill.category === 'hard_skill'
-                              ? 'bg-muted text-muted-foreground group-hover:bg-primary/15 group-hover:text-primary-text'
-                              : 'bg-muted/40 text-muted-foreground/70 group-hover:bg-muted group-hover:text-muted-foreground'
+                              ? 'bg-muted text-secondary-foreground group-hover:bg-primary/15 group-hover:text-primary-text'
+                              : 'border border-border text-muted-foreground group-hover:bg-muted group-hover:text-secondary-foreground'
                           }`}
                         >
                           {skill.name[currentLang]}
