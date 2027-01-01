@@ -49,6 +49,10 @@ export default {
     titleHighlight: 'phares',
     subtitle: 'Une sélection de projets principaux démontrant mes compétences techniques et mes capacités de résolution de problèmes.',
     viewMore: 'Voir plus sur GitHub',
+    filterAll: 'Tous',
+    filterLabel: 'Filtrer les projets par technologie',
+    showingCount: '{count} sur {total}',
+    featured: 'À la une',
   },
   contact: {
     title: 'Me',

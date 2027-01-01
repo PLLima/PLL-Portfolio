@@ -6,7 +6,6 @@ import { CountryFlag, getCountryFlagCode } from '@/components/CountryFlag';
 import { HeroSection } from '@/components/HeroSection';
 import { ResumeDownloadAlert } from '@/components/ResumeDownloadAlert';
 import { clearResumeError, showResumeError } from '@/config/assets';
-import { useColumns } from '@/hooks/useColumns';
 import { useDocumentLang } from '@/hooks/useDocumentLang';
 import { useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
@@ -94,26 +93,6 @@ describe('CountryFlag & getCountryFlagCode', () => {
       'aria-label',
       'International'
     );
-  });
-});
-
-describe('useColumns', () => {
-  it('computes 1, 2, or 3 columns based on viewport width and reacts to resize events', () => {
-    Object.defineProperty(window, 'innerWidth', { writable: true, value: 1280 });
-    const { result } = renderHook(() => useColumns());
-    expect(result.current).toBe(3);
-
-    act(() => {
-      window.innerWidth = 800;
-      window.dispatchEvent(new Event('resize'));
-    });
-    expect(result.current).toBe(2);
-
-    act(() => {
-      window.innerWidth = 480;
-      window.dispatchEvent(new Event('resize'));
-    });
-    expect(result.current).toBe(1);
   });
 });
 

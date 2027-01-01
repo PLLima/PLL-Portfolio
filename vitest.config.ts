@@ -24,7 +24,6 @@ export default defineConfig({
         'server/portfolioData.js',
         'src/config/assets.ts',
         'src/utils/**/*.{ts,tsx}',
-        'src/hooks/useColumns.ts',
         'src/hooks/useDocumentLang.ts',
         'src/hooks/useKeyboardNavigation.ts',
         'src/hooks/usePortfolioData.ts',

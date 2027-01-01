@@ -49,6 +49,10 @@ export default {
     titleHighlight: 'Destaque',
     subtitle: 'Uma seleção de projetos principais que demonstram competência técnica e capacidade de resolução de problemas.',
     viewMore: 'Ver mais no GitHub',
+    filterAll: 'Todos',
+    filterLabel: 'Filtrar projetos por tecnologia',
+    showingCount: '{count} de {total}',
+    featured: 'Destaque',
   },
   contact: {
     title: 'Entre em',

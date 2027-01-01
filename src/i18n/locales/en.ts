@@ -49,6 +49,10 @@ export default {
     titleHighlight: 'Projects',
     subtitle: 'A selection of primary projects demonstrating technical competence and problem-solving capabilities.',
     viewMore: 'View More on GitHub',
+    filterAll: 'All',
+    filterLabel: 'Filter projects by technology',
+    showingCount: '{count} of {total}',
+    featured: 'Featured',
   },
   contact: {
     title: 'Get in',
