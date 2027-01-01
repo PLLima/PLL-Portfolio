@@ -21,10 +21,7 @@ import { syncPersonJsonLd } from '@/utils/jsonLd';
 
 const Index = () => {
   const { t } = useTranslation();
-  // Update document lang attribute when language changes
   useDocumentLang();
-  
-  // Enable keyboard shortcuts for navigation
   useKeyboardNavigation();
 
   const { data: profile, isLoading, error } = usePortfolioData();
@@ -50,14 +47,13 @@ const Index = () => {
 
   return (
     <KeyboardShortcutsProvider>
-      <PageLoader forceLoading={isLoading} />
+      <PageLoader isLoading={isLoading} />
       <ResumeDownloadAlert />
-      {/* We only render the content when it's done loading to prevent UI flashes */}
       {!isLoading && (
         <div className="min-h-screen bg-background relative">
           {/* Print Warning Message */}
-          <div 
-            id="print-warning" 
+          <div
+            id="print-warning"
             className="hidden print:flex flex-col items-center justify-center min-h-screen w-full bg-white text-black p-12 text-center fixed inset-0 z-[9999]"
           >
             <h1 className="text-3xl font-display font-bold mb-6">
