@@ -370,8 +370,8 @@ These were not requested. Most sit in code the work above already touches.
 - The 404 page is not translated.
 - The translation key `accessibility.scrollProgress` exists in all three languages but nothing uses it. Use it for the progress ring of [BackToTop.tsx](../src/components/BackToTop.tsx) or delete it.
 - [x] Technology tags on the project cards are below the 4.5:1 minimum before hovering: 4.18 in the light theme and 4.41 in the dark one (calculated).
-- A language chosen by hand is lost when the page is reloaded. It is saved, but the detection never reads it, and then overwrites it with the browser's language. Adding `localStorage` as the first entry of `detection.order` in [index.ts](../src/i18n/index.ts) should fix it. Starting the site currently saves the browser's language as well, so check that visitors who never chose one still follow their browser.
-- The sitemap offers `?lang=en`, `?lang=pt` and `?lang=fr` to search engines, but the site ignores them. Add `querystring` to `detection.order` with `lookupQuerystring: 'lang'`, or remove these addresses from [sitemap.xml](../public/sitemap.xml).
+- [x] A language chosen by hand is lost when the page is reloaded. It is saved, but the detection never reads it, and then overwrites it with the browser's language. Adding `localStorage` as the first entry of `detection.order` in [index.ts](../src/i18n/index.ts) should fix it. Starting the site currently saves the browser's language as well, so check that visitors who never chose one still follow their browser.
+- [x] The sitemap offers `?lang=en`, `?lang=pt` and `?lang=fr` to search engines, but the site ignores them. Add `querystring` to `detection.order` with `lookupQuerystring: 'lang'`, or remove these addresses from [sitemap.xml](../public/sitemap.xml).
 
 ## Before finishing
 

@@ -66,7 +66,9 @@ Printing the page in another way shows a note that points to the resume.
 
 ## Languages
 
-- The site speaks English, French, and Brazilian Portuguese. It starts in the language of the browser. A choice by hand lasts until the page is reloaded, which is [a known problem](frontend-polish-backlog.md#also-found).
+- The site speaks English, French, and Brazilian Portuguese.
+- Detection checks `?lang=en|pt|fr` first (matching `public/sitemap.xml`), then a language chosen by hand in `localStorage`, then the browser's language. Visitors who never pick a language keep following their browser.
+- Choosing a language in the header saves it in `localStorage` and clears any `?lang=` query parameter so reloading keeps the choice.
 - The database writes `pt-br`, and the interface `pt`. `usePortfolioData.ts` translates between them.
 - Flags are drawn as SVG in `CountryFlag.tsx`, because Windows has no flag emojis.
 - In the database, `*text*` means bold and `**text**` italic.

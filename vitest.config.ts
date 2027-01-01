@@ -28,6 +28,7 @@ export default defineConfig({
         'src/hooks/useKeyboardNavigation.ts',
         'src/hooks/usePortfolioData.ts',
         'src/hooks/useTheme.ts',
+        'src/i18n/index.ts',
         'src/lib/**/*.{ts,tsx}',
         'src/components/AboutSection.tsx',
         'src/components/AnimatedIcon.tsx',

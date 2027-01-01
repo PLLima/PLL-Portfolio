@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { CountryFlag, type FlagCode } from '@/components/CountryFlag';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
+import { selectLanguage } from '@/i18n';
 import { DURATION_FAST, EASE_UI } from '@/lib/motion';
 
 const languages: { code: string; name: string; flag: FlagCode }[] = [
@@ -24,7 +25,7 @@ export function LanguageSelector() {
   const currentLang = languages.find((l) => i18n.language.startsWith(l.code)) || languages[0];
 
   const handleLanguageChange = (code: string) => {
-    i18n.changeLanguage(code);
+    void selectLanguage(code);
   };
 
   return (
