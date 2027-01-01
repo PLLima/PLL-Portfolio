@@ -71,7 +71,7 @@ Settled with Pedro on 2027-01-01.
 
 ### H2. Brazil → France badge is off-centre
 
-- [ ] **Asked:** centre it under the photo again.
+- [x] **Asked:** centre it under the photo again.
 
 **Cause (measured).** The badge sits 52 px too far right, exactly half its width. It is centred with the class `-translate-x-1/2`, but Framer Motion finishes its entrance by writing `transform: none`, which erases that class ([HeroSection.tsx:301-314](../src/components/HeroSection.tsx#L301-L314)).
 

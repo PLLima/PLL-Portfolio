@@ -311,21 +311,23 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
                 </motion.div>
               </div>
 
-              {/* International badge */}
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: DURATION_UI + 0.15, delay: 0.5, ease: EASE_REVEAL }}
-                className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border shadow-lg"
-                role="img"
-                aria-label={profile.location[currentLang]}
-              >
-                <CountryFlag code="br" className="w-5 h-[15px]" />
-                <span className="text-sm font-medium text-muted-foreground" aria-hidden="true">
-                  →
-                </span>
-                <CountryFlag code="fr" className="w-5 h-[15px]" />
-              </motion.div>
+              {/* International badge centered via plain flex wrapper so Framer transforms do not shift it */}
+              <div className="pointer-events-none absolute -bottom-2 inset-x-0 flex justify-center">
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: DURATION_UI + 0.15, delay: 0.5, ease: EASE_REVEAL }}
+                  className="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border shadow-lg"
+                  role="img"
+                  aria-label={profile.location[currentLang]}
+                >
+                  <CountryFlag code="br" className="w-5 h-[15px]" />
+                  <span className="text-sm font-medium text-muted-foreground" aria-hidden="true">
+                    →
+                  </span>
+                  <CountryFlag code="fr" className="w-5 h-[15px]" />
+                </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>
