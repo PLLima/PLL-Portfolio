@@ -246,11 +246,10 @@ export function ProjectsSection() {
                         )}
                       </div>
 
-                      {/* Dot-to-arrow external link cue (Lusion style) */}
+                      {/* Corner dot fades and shrinks cleanly on hover */}
                       {projectHref ? (
                         <span className="dot-arrow-cue" aria-hidden="true">
                           <span className="dot-arrow-cue-dot" />
-                          <ArrowUpRight size={16} className="dot-arrow-cue-icon" />
                         </span>
                       ) : (
                         <span

@@ -298,7 +298,7 @@ On one-column phones nothing changes. In Projects, check that the filter animati
 
 ### S4. Project cards: no arrow in the corner
 
-- [ ] **Asked:** on hover, the corner dot should disappear without turning into an arrow.
+- [x] **Asked:** on hover, the corner dot should disappear without turning into an arrow.
 
 **Fix.** In [ProjectsSection.tsx:250-260](../src/components/ProjectsSection.tsx#L250-L260), keep the dot and let it fade and shrink on card hover. Remove the `ArrowUpRight` beside it and both `.dot-arrow-cue-icon` rules in [index.css:304-323](../src/index.css#L304-L323); the rule for `.dot-arrow-cue-dot` in the same block stays. The title keeps its own ↗.
 

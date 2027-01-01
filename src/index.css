@@ -304,7 +304,7 @@
     transform: translateY(0);
   }
 
-  /* Dot-to-arrow micro-cue (Lusion style) */
+  /* Subtle corner dot cue on linked project cards (fades and shrinks on hover) */
   .dot-arrow-cue {
     @apply relative inline-flex items-center justify-center w-6 h-6 overflow-hidden;
   }
@@ -314,24 +314,11 @@
     transition: transform 180ms var(--ease-ui), opacity 180ms var(--ease-ui);
   }
 
-  .dot-arrow-cue-icon {
-    @apply absolute text-primary;
-    transform: translate(-110%, 110%);
-    opacity: 0;
-    transition: transform 300ms var(--ease-reveal), opacity 220ms var(--ease-ui);
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .group:hover .dot-arrow-cue-dot,
     .group:focus-within .dot-arrow-cue-dot {
       transform: scale(0);
       opacity: 0;
-    }
-
-    .group:hover .dot-arrow-cue-icon,
-    .group:focus-within .dot-arrow-cue-icon {
-      transform: translate(0, 0);
-      opacity: 1;
     }
   }
 
