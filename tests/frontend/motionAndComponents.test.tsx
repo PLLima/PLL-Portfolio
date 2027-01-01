@@ -25,6 +25,7 @@ import {
 import { PageLoader } from '@/components/PageLoader';
 import { BackToTop } from '@/components/BackToTop';
 import { Header } from '@/components/Header';
+import { scrollToSection, scrollToTop } from '@/utils/scroll';
 import DynamicIcon, { stampSvgStrokeLengths } from '@/components/DynamicIcon';
 import { AboutSection } from '@/components/AboutSection';
 import { SkillsSection } from '@/components/SkillsSection';
@@ -483,6 +484,78 @@ describe('Header, BackToTop, SkipToContent, ThemeToggle, LanguageSelector & Foot
     });
   });
 
+  it('locks header indicator during programmatic scroll, releases 150ms after scroll settles, and selects Contact at page bottom', () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = `
+      <section id="about" tabindex="-1"></section>
+      <section id="skills" tabindex="-1"></section>
+      <section id="contact" tabindex="-1"></section>
+    `;
+    const aboutEl = document.getElementById('about')!;
+    const skillsEl = document.getElementById('skills')!;
+    const contactEl = document.getElementById('contact')!;
+    for (const el of [aboutEl, skillsEl, contactEl]) {
+      el.scrollIntoView = vi.fn();
+      el.focus = vi.fn();
+    }
+
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      configurable: true,
+      value: 3000,
+    });
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 300 });
+
+    render(<Header />);
+
+    // Click Contact -> immediately marks Contact active, ignores intermediate Skills hit while scrolling
+    const contactLink = screen.getAllByRole('link', { name: 'Contact' })[0];
+    fireEvent.click(contactLink);
+    expect(contactLink).toHaveAttribute('aria-current', 'true');
+
+    fireEvent.scroll(window);
+    act(() => {
+      lastObserverCallback?.(
+        [{ target: skillsEl, isIntersecting: true, intersectionRatio: 1 } as unknown as IntersectionObserverEntry],
+        {} as IntersectionObserver
+      );
+    });
+    // Still locked to Contact during scroll
+    expect(contactLink).toHaveAttribute('aria-current', 'true');
+
+    // User stops scrolling on Skills -> after 150ms lock clears and syncs to Skills
+    act(() => {
+      vi.advanceTimersByTime(150);
+    });
+    expect(screen.getAllByRole('link', { name: 'Skills' })[0]).toHaveAttribute('aria-current', 'true');
+
+    // Reaching page bottom selects Contact even in tall viewports
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 2200 });
+    fireEvent.scroll(window);
+    expect(contactLink).toHaveAttribute('aria-current', 'true');
+
+    // Clicking logo locks to top, releases after 150ms at y=0
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+    fireEvent.click(screen.getByRole('link', { name: 'Pedro Lubaszewski Lima - Home' }));
+    act(() => {
+      vi.advanceTimersByTime(150);
+    });
+    expect(contactLink).not.toHaveAttribute('aria-current');
+
+    // Releasing lock at page bottom selects Contact
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 2200 });
+    scrollToSection('contact', { focus: false });
+    act(() => {
+      vi.advanceTimersByTime(150);
+    });
+    expect(contactLink).toHaveAttribute('aria-current', 'true');
+
+    // Missing section returns false cleanly
+    expect(scrollToSection('non-existent-section')).toBe(false);
+    scrollToTop();
+    vi.useRealTimers();
+  });
+
   it('shows BackToTop after scrolling past 400px and scrolls back to top on click (normal and reduced motion)', () => {
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
     const { unmount } = render(
@@ -801,6 +874,20 @@ describe('Portfolio sections: About, Skills, Education, Projects & Contact', () 
       'https://example.com'
     );
     expect(screen.queryByText('Hidden Job')).not.toBeInTheDocument();
+
+    // Hero anchor links delegate to scrollToSection cleanly
+    const aboutTarget = document.createElement('section');
+    aboutTarget.id = 'about';
+    aboutTarget.scrollIntoView = vi.fn();
+    aboutTarget.focus = vi.fn();
+    document.body.appendChild(aboutTarget);
+    const contactSection = document.getElementById('contact')!;
+    contactSection.scrollIntoView = vi.fn();
+    contactSection.focus = vi.fn();
+    fireEvent.click(screen.getByRole('link', { name: /Get in Touch/ }));
+    expect(contactSection.scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto' });
+    fireEvent.click(screen.getByRole('link', { name: /Scroll to explore/ }));
+    expect(aboutTarget.scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto' });
 
     // Advance clock timer in ContactSection & check unknown language fallback
     act(() => {

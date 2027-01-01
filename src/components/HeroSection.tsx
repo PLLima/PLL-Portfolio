@@ -9,6 +9,7 @@ import { MaskedReveal, HairlineRule } from '@/components/AnimatedSection';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatTextWithEmphasis } from '@/utils/formatText';
 import { resolveContactLinks } from '@/utils/contact';
+import { scrollToSection } from '@/utils/scroll';
 import { DURATION_DRAW, DURATION_REVEAL, DURATION_UI, EASE_REVEAL } from '@/lib/motion';
 import {
   PROFILE_PHOTO_WIDTHS,
@@ -157,6 +158,10 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
             >
               <a
                 href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('contact');
+                }}
                 className="group btn-sweep inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium"
                 style={{ boxShadow: 'var(--shadow-glow)' }}
               >
@@ -334,6 +339,10 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
         >
           <a
             href="#about"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('about');
+            }}
             className="group flex flex-col items-center gap-2.5 text-muted-foreground hover:text-foreground transition-colors rounded-md"
           >
             <span className="text-xs font-medium tracking-wide">{t('hero.scrollToExplore')}</span>

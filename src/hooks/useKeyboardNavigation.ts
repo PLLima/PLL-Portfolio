@@ -5,6 +5,7 @@ import {
   loadResumePdf,
 } from '@/config/assets';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
+import { scrollToSection, scrollToTop } from '@/utils/scroll';
 
 const sectionKeys: Record<string, string> = {
   '1': 'about',
@@ -21,11 +22,7 @@ export function useKeyboardNavigation() {
   const publicResumes = profile?.publicResumes;
 
   const navigateToSection = useCallback((sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      element.focus({ preventScroll: true });
-    }
+    scrollToSection(sectionId);
   }, []);
 
   useEffect(() => {
@@ -110,7 +107,7 @@ export function useKeyboardNavigation() {
       // Home key - go to top
       if (e.key === 'Home' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToTop();
       }
 
       // End key - go to contact

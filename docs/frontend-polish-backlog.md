@@ -111,7 +111,7 @@ Settled with Pedro on 2027-01-01.
 
 ### N1. Indicator bounces before reaching the clicked section
 
-- [ ] **Asked:** the bar should glide straight to the clicked title.
+- [x] **Asked:** the bar should glide straight to the clicked title.
 
 **Cause (measured).** A click marks the right section as active, and the smooth scroll then passes over other sections. The scroll observer marks each of those as active too, so the bar chases them. It changed direction twice on every click tested, even between neighbours. Clicking Contact from About gave:
 
@@ -366,7 +366,7 @@ Measured on an emulated 390×844 phone with the processor slowed 4×. The emulat
 These were not requested. Most sit in code the work above already touches.
 
 - The two Double Degree links lack the "opens in a new tab" label that the other external text links have. C2 fixes this.
-- `Alt+1…6`, `Home` and `End` always scroll smoothly, even under reduced motion ([useKeyboardNavigation.ts:26,113](../src/hooks/useKeyboardNavigation.ts#L26)). The shared helper in N1 should handle this.
+- [x] `Alt+1…6`, `Home` and `End` always scroll smoothly, even under reduced motion ([useKeyboardNavigation.ts:26,113](../src/hooks/useKeyboardNavigation.ts#L26)). The shared helper in N1 should handle this.
 - The 404 page is not translated.
 - The translation key `accessibility.scrollProgress` exists in all three languages but nothing uses it. Use it for the progress ring of [BackToTop.tsx](../src/components/BackToTop.tsx) or delete it.
 - Technology tags on the project cards are below the 4.5:1 minimum before hovering: 4.18 in the light theme and 4.41 in the dark one (calculated).

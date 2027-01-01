@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
@@ -6,8 +6,16 @@ import { LanguageSelector } from '@/components/LanguageSelector';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { cn } from '@/lib/utils';
 import { DURATION_FAST, EASE_REVEAL, EASE_UI, SPRING_INDICATOR, clampStagger } from '@/lib/motion';
+import { scrollToSection, scrollToTop, subscribeProgrammaticNavigation } from '@/utils/scroll';
 
 const SECTION_IDS = ['about', 'skills', 'experience', 'education', 'projects', 'contact'] as const;
+const SCROLL_SETTLE_MS = 150;
+const BOTTOM_THRESHOLD_PX = 24;
+
+function isAtPageBottom(): boolean {
+  const scrollHeight = document.documentElement.scrollHeight;
+  return scrollHeight > window.innerHeight && window.innerHeight + window.scrollY >= scrollHeight - BOTTOM_THRESHOLD_PX;
+}
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -15,6 +23,10 @@ export function Header() {
   const [activeSection, setActiveSection] = useState('');
   const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
+
+  const lockedTargetRef = useRef<string | null>(null);
+  const lastObservedRef = useRef<string>('');
+  const settleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { scrollYProgress } = useScroll();
   const springScaleX = useSpring(scrollYProgress, {
@@ -33,17 +45,65 @@ export function Header() {
   ];
 
   useEffect(() => {
+    const scheduleLockRelease = () => {
+      if (settleTimerRef.current !== null) {
+        clearTimeout(settleTimerRef.current);
+      }
+
+      settleTimerRef.current = setTimeout(() => {
+        settleTimerRef.current = null;
+        lockedTargetRef.current = null;
+
+        if (window.scrollY < 100) {
+          lastObservedRef.current = '';
+          setActiveSection('');
+        } else if (isAtPageBottom()) {
+          lastObservedRef.current = 'contact';
+          setActiveSection('contact');
+        } else if (lastObservedRef.current) {
+          setActiveSection(lastObservedRef.current);
+        }
+      }, SCROLL_SETTLE_MS);
+    };
+
+    const unsubscribeNav = subscribeProgrammaticNavigation((targetId) => {
+      lockedTargetRef.current = targetId;
+      lastObservedRef.current = targetId;
+      setActiveSection(targetId);
+      scheduleLockRelease();
+    });
+
     const handleScroll = () => {
       const y = window.scrollY;
       setIsScrolled(y > 20);
+
+      if (lockedTargetRef.current !== null) {
+        scheduleLockRelease();
+        return;
+      }
+
       if (y < 100) {
+        lastObservedRef.current = '';
         setActiveSection('');
+        return;
+      }
+
+      if (isAtPageBottom()) {
+        lastObservedRef.current = 'contact';
+        setActiveSection('contact');
       }
     };
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      unsubscribeNav();
+      window.removeEventListener('scroll', handleScroll);
+      if (settleTimerRef.current !== null) {
+        clearTimeout(settleTimerRef.current);
+        settleTimerRef.current = null;
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -59,40 +119,21 @@ export function Header() {
       return;
     }
 
-    const visibleRatios = new Map<string, number>();
-
+    // Watch a single viewport line (35% from top) so one section owns the line at a time
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            visibleRatios.set(entry.target.id, entry.intersectionRatio);
-          } else {
-            visibleRatios.delete(entry.target.id);
+            lastObservedRef.current = entry.target.id;
+            if (lockedTargetRef.current === null && window.scrollY >= 100 && !isAtPageBottom()) {
+              setActiveSection(entry.target.id);
+            }
           }
-        }
-
-        if (window.scrollY < 100) {
-          setActiveSection('');
-          return;
-        }
-
-        let bestId = '';
-        let bestRatio = -1;
-        for (const id of SECTION_IDS) {
-          const ratio = visibleRatios.get(id);
-          if (ratio !== undefined && ratio > bestRatio) {
-            bestRatio = ratio;
-            bestId = id;
-          }
-        }
-
-        if (bestId) {
-          setActiveSection(bestId);
         }
       },
       {
-        rootMargin: '-20% 0px -55% 0px',
-        threshold: [0, 0.15, 0.35, 0.6],
+        rootMargin: '-35% 0px -65% 0px',
+        threshold: 0,
       }
     );
 
@@ -106,12 +147,7 @@ export function Header() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-      element.focus({ preventScroll: true });
-      setActiveSection(targetId);
-    }
+    scrollToSection(targetId);
     setIsMobileMenuOpen(false);
   };
 
@@ -162,7 +198,7 @@ export function Header() {
             href="#"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+              scrollToTop();
             }}
             className="font-display text-xl md:text-2xl font-semibold text-foreground hover:text-primary-text transition-colors rounded-md"
             aria-label="Pedro Lubaszewski Lima - Home"
