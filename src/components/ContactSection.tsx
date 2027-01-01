@@ -3,6 +3,7 @@ import { Mail, MapPin, Linkedin, Github, ArrowUpRight, ArrowRight } from 'lucide
 import { useTranslation } from 'react-i18next';
 import { AnimatedSection, AnimatedItem, MaskedReveal, HairlineRule } from '@/components/AnimatedSection';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
 import { resolveContactLinks } from '@/utils/contact';
@@ -80,7 +81,7 @@ export function ContactSection() {
         </div>
 
         <AnimatedSection delay={0.12} className="max-w-2xl mx-auto">
-          <div className="group/card card-elevated card-hairline p-8 sm:p-12 flex flex-col items-center text-center">
+          <SurfaceCard as="div" className="group/card p-8 sm:p-12 flex flex-col items-center text-center">
             {/* Primary CTA */}
             {email && (
               <AnimatedItem delay={0.16} className="w-full max-w-md mx-auto">
@@ -178,7 +179,7 @@ export function ContactSection() {
                 )}
               </div>
             </AnimatedItem>
-          </div>
+          </SurfaceCard>
         </AnimatedSection>
       </div>
     </section>

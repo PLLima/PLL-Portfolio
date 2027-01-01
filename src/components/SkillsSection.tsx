@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, AnimatedItem, MaskedReveal, HairlineRule } from '@/components/AnimatedSection';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { ExternalTextLink } from '@/components/ExternalTextLink';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
 import { formatAchievementYears } from '@/utils/date';
@@ -56,7 +57,7 @@ export function SkillsSection() {
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Hard Skills */}
           <AnimatedItem delay={0.08}>
-            <article className="group icon-scope h-full card-elevated card-hairline p-6 sm:p-8 flex flex-col">
+            <SurfaceCard className="group icon-scope h-full p-6 sm:p-8 flex flex-col">
               <div className="flex items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-4">
                   <div
@@ -91,12 +92,12 @@ export function SkillsSection() {
                   </motion.li>
                 ))}
               </ul>
-            </article>
+            </SurfaceCard>
           </AnimatedItem>
 
           {/* Soft Skills */}
           <AnimatedItem delay={0.16}>
-            <article className="group icon-scope h-full card-elevated card-hairline p-6 sm:p-8 flex flex-col">
+            <SurfaceCard className="group icon-scope h-full p-6 sm:p-8 flex flex-col">
               <div className="flex items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-4">
                   <div
@@ -131,13 +132,13 @@ export function SkillsSection() {
                   </motion.li>
                 ))}
               </ul>
-            </article>
+            </SurfaceCard>
           </AnimatedItem>
         </div>
 
         {/* Achievements Editorial Ledger (Uncommon hairlines + Unseen gliding arrow) */}
         <AnimatedSection delay={0.2} className="mt-12 max-w-4xl mx-auto">
-          <article className="group/card card-elevated card-hairline p-6 sm:p-8 border-l-4 border-l-primary hover:border-l-primary">
+          <SurfaceCard accent="left" className="group/card p-6 sm:p-8">
             <h3 className="font-display text-xl font-semibold text-foreground mb-5 group-hover/card:text-primary-text transition-colors">
               {t('skills.achievements')}
             </h3>
@@ -185,7 +186,7 @@ export function SkillsSection() {
                 );
               })}
             </ul>
-          </article>
+          </SurfaceCard>
         </AnimatedSection>
       </div>
     </section>

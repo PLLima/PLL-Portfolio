@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, MaskedReveal } from '@/components/AnimatedSection';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { ExternalTextLink } from '@/components/ExternalTextLink';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import type { LanguageCode, PublicSkill } from '@/types/database';
 import { formatTextWithEmphasis } from '@/utils/formatText';
@@ -21,15 +22,6 @@ import {
 
 function extractSkillId(ref: string | { $oid?: string }): string {
   return typeof ref === 'string' ? ref : ref?.$oid ?? '';
-}
-
-function handleSpotlightPointerMove(e: React.PointerEvent<HTMLElement>): void {
-  if (e.pointerType !== 'mouse') {
-    return;
-  }
-  const rect = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-  e.currentTarget.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
 }
 
 export function ProjectsSection() {
@@ -226,10 +218,9 @@ export function ProjectsSection() {
                   }}
                   className={cn('w-full h-full', isFeatured && shouldSpanFeatured && 'lg:col-span-2')}
                 >
-                  <article
-                    onPointerMove={prefersReducedMotion ? undefined : handleSpotlightPointerMove}
+                  <SurfaceCard
                     className={cn(
-                      'group card-elevated card-hairline card-spotlight p-6 h-full flex flex-col',
+                      'group p-6 h-full flex flex-col',
                       isFeatured && 'border-primary/25'
                     )}
                   >
@@ -291,7 +282,7 @@ export function ProjectsSection() {
                         </li>
                       ))}
                     </ul>
-                  </article>
+                  </SurfaceCard>
                 </motion.li>
               );
             })}

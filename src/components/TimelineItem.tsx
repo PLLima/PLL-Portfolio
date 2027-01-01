@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { AnimatedItem } from '@/components/AnimatedSection';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { cn } from '@/lib/utils';
 import { DURATION_UI, EASE_REVEAL, VIEWPORT_ONCE } from '@/lib/motion';
 
@@ -63,9 +64,9 @@ export function TimelineItem({ position, delay, cardClassName = 'p-6', children 
 
         {/* Content */}
         <div className={cn('flex-1 ml-8 md:ml-0', isRight ? 'md:pl-12' : 'md:pr-12')}>
-          <div className={cn('group icon-scope card-elevated card-hairline', cardClassName)}>
+          <SurfaceCard as="div" className={cn('group icon-scope', cardClassName)}>
             {children}
-          </div>
+          </SurfaceCard>
         </div>
 
         {/* Spacer for alternating layout */}

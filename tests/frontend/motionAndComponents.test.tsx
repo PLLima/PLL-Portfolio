@@ -36,6 +36,7 @@ import { ExperienceSection } from '@/components/ExperienceSection';
 import { ExternalTextLink } from '@/components/ExternalTextLink';
 import { HeroSection } from '@/components/HeroSection';
 import { ProjectsSection } from '@/components/ProjectsSection';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { ContactSection, formatParisTime } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
 import { SkipToContent } from '@/components/SkipToContent';
@@ -499,6 +500,110 @@ describe('DynamicIcon & SVG stroke measurement', () => {
     reduced.unmount();
     mockTouchDevice = false;
     vi.useRealTimers();
+  });
+
+  it('moves SurfaceCard glow via transform throttled to 1 rAF on mouse, ignores touch/reduced motion, and cleans up on unmount', () => {
+    const rafCallbacks: FrameRequestCallback[] = [];
+    const cancelSpy = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+    const rafSpy = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+
+    const onEnter = vi.fn();
+    const onMove = vi.fn();
+    const { container, unmount } = render(
+      <SurfaceCard accent="left" onPointerEnter={onEnter} onPointerMove={onMove}>
+        Card body
+      </SurfaceCard>
+    );
+
+    const card = container.querySelector('article')!;
+    const glow = container.querySelector<HTMLSpanElement>('.surface-card-glow')!;
+    expect(card.className).toContain('surface-card-accent-left');
+    vi.spyOn(card, 'getBoundingClientRect').mockReturnValue({
+      left: 10,
+      top: 20,
+      width: 200,
+      height: 100,
+      right: 210,
+      bottom: 120,
+      x: 10,
+      y: 20,
+      toJSON: () => {},
+    });
+
+    // Mouse enter (pointerover in React delegation) schedules 1 rAF; subsequent move before frame coalesces into latest coords
+    const dispatchPointer = (type: string, clientX: number, clientY: number, pointerType: string) => {
+      const ev = new Event(type, { bubbles: true });
+      Object.defineProperty(ev, 'clientX', { value: clientX });
+      Object.defineProperty(ev, 'clientY', { value: clientY });
+      Object.defineProperty(ev, 'pointerType', { value: pointerType });
+      card.dispatchEvent(ev);
+    };
+
+    dispatchPointer('pointerover', 50, 70, 'mouse');
+    dispatchPointer('pointermove', 110, 95, 'mouse');
+    expect(onEnter).toHaveBeenCalledTimes(1);
+    expect(onMove).toHaveBeenCalledTimes(1);
+    expect(rafCallbacks).toHaveLength(1);
+
+    // Touch move is ignored
+    dispatchPointer('pointermove', 15, 25, 'touch');
+    expect(rafCallbacks).toHaveLength(1);
+
+    act(() => {
+      rafCallbacks.shift()?.(0);
+    });
+    expect(glow.style.transform).toBe('translate3d(100px, 75px, 0)');
+
+    // Pending rAF is cancelled cleanly on unmount
+    dispatchPointer('pointermove', 60, 40, 'mouse');
+    unmount();
+    expect(cancelSpy).toHaveBeenCalled();
+
+    // Fallback when requestAnimationFrame is unavailable applies transform immediately
+    rafSpy.mockRestore();
+    cancelSpy.mockRestore();
+    vi.stubGlobal('requestAnimationFrame', undefined);
+    const noRaf = render(<SurfaceCard as="div">No rAF</SurfaceCard>);
+    const divCard = noRaf.container.querySelector('div')!;
+    const divGlow = noRaf.container.querySelector<HTMLSpanElement>('.surface-card-glow')!;
+    vi.spyOn(divCard, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 100,
+      height: 100,
+      right: 100,
+      bottom: 100,
+      x: 0,
+      y: 0,
+      toJSON: () => {},
+    });
+    const immediateMove = new Event('pointermove', { bubbles: true });
+    Object.defineProperty(immediateMove, 'clientX', { value: 30 });
+    Object.defineProperty(immediateMove, 'clientY', { value: 45 });
+    Object.defineProperty(immediateMove, 'pointerType', { value: 'mouse' });
+    divCard.dispatchEvent(immediateMove);
+    expect(divGlow.style.transform).toBe('translate3d(30px, 45px, 0)');
+    noRaf.unmount();
+
+    // Reduced motion never sets glow transform
+    setReducedMotionPreference(true);
+    const reduced = render(
+      <MotionConfig reducedMotion="always">
+        <SurfaceCard>Reduced</SurfaceCard>
+      </MotionConfig>
+    );
+    const reducedCard = reduced.container.querySelector('article')!;
+    const reducedGlow = reduced.container.querySelector<HTMLSpanElement>('.surface-card-glow')!;
+    const mouseMove = new Event('pointermove', { bubbles: true });
+    Object.defineProperty(mouseMove, 'clientX', { value: 40 });
+    Object.defineProperty(mouseMove, 'clientY', { value: 50 });
+    Object.defineProperty(mouseMove, 'pointerType', { value: 'mouse' });
+    reducedCard.dispatchEvent(mouseMove);
+    expect(reducedGlow.style.transform).toBe('');
+    reduced.unmount();
   });
 });
 

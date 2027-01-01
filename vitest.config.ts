@@ -49,6 +49,7 @@ export default defineConfig({
         'src/components/ResumeDownloadAlert.tsx',
         'src/components/SkillsSection.tsx',
         'src/components/SkipToContent.tsx',
+        'src/components/SurfaceCard.tsx',
         'src/components/ThemeToggle.tsx',
         'src/components/TimelineItem.tsx',
         'src/components/VolunteeringBlock.tsx',

@@ -201,7 +201,7 @@ The small ↗ arrows on links belong to C2. The Brazil → France curve belongs 
 
 ### C3. Red glow following the pointer on every card
 
-- [ ] **Asked:** use the project cards' radial glow on every card, slightly stronger than it is now, projects included.
+- [x] **Asked:** use the project cards' radial glow on every card, slightly stronger than it is now, projects included.
 
 **Cause (from code).** Only [ProjectsSection.tsx:228-230](../src/components/ProjectsSection.tsx#L228-L230) has the `card-spotlight` class and the pointer handler it needs.
 

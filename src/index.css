@@ -50,7 +50,7 @@
     --shadow-card: 0 4px 20px -4px hsl(220 15% 15% / 0.08);
     --shadow-elevated: 0 14px 36px -10px hsl(220 15% 15% / 0.14);
     --shadow-glow: 0 0 36px hsl(354 62% 40% / 0.16);
-    --spotlight-tint: hsl(354 62% 40% / 0.08);
+    --spotlight-tint: hsl(354 62% 40% / 0.10);
 
     /* Motion tokens */
     --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
@@ -112,7 +112,7 @@
     --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
     --shadow-elevated: 0 14px 36px -10px hsl(0 0% 0% / 0.45);
     --shadow-glow: 0 0 48px hsl(354 62% 50% / 0.22);
-    --spotlight-tint: hsl(354 62% 50% / 0.14);
+    --spotlight-tint: hsl(354 62% 50% / 0.17);
 
     --sidebar-background: 220 20% 8%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -206,24 +206,36 @@
     transform: scaleX(1);
   }
 
-  /* Pointer-reactive subtle radial spotlight surface (native cursor preserved) */
-  .card-spotlight {
-    --spot-x: 50%;
-    --spot-y: 50%;
-    --spot-opacity: 0;
+  /* Compositor-only radial spotlight moved via transform (light: over text, dark: behind text) */
+  .surface-card {
+    isolation: isolate;
   }
 
-  .card-spotlight::after {
-    content: '';
-    @apply pointer-events-none absolute inset-0 rounded-xl;
-    opacity: var(--spot-opacity);
-    background: radial-gradient(360px circle at var(--spot-x) var(--spot-y), var(--spotlight-tint), transparent 68%);
+  .surface-card-accent-left:hover {
+    border-left-color: hsl(var(--primary));
+  }
+
+  .surface-card-glow {
+    pointer-events: none;
+    position: absolute;
+    top: -360px;
+    left: -360px;
+    width: 720px;
+    height: 720px;
+    z-index: 10;
+    opacity: 0;
+    will-change: transform, opacity;
+    background: radial-gradient(circle at center, var(--spotlight-tint), transparent 68%);
     transition: opacity 280ms var(--ease-ui);
   }
 
+  .dark .surface-card-glow {
+    z-index: -1;
+  }
+
   @media (hover: hover) and (pointer: fine) {
-    .card-spotlight:hover::after {
-      --spot-opacity: 1;
+    .surface-card:hover > .surface-card-glow {
+      opacity: 1;
     }
   }
 
@@ -538,7 +550,7 @@
       transform: none !important;
     }
 
-    .card-spotlight::after {
+    .surface-card-glow {
       display: none !important;
     }
 

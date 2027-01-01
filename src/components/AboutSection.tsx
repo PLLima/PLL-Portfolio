@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { AnimatedSection, AnimatedItem, MaskedReveal, HairlineRule } from '@/components/AnimatedSection';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import DynamicIcon from './DynamicIcon';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
@@ -46,7 +47,7 @@ export function AboutSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Sticky Editorial Biography (Uncommon / VS Code rhythm) */}
           <AnimatedSection delay={0.08} className="lg:sticky lg:top-28">
-            <article className="group card-elevated card-hairline p-6 sm:p-8">
+            <SurfaceCard className="group p-6 sm:p-8">
               <p className="text-foreground leading-relaxed whitespace-pre-line">
                 {formatTextWithEmphasis(profile.i18n_strings.about[currentLang])}
               </p>
@@ -71,7 +72,7 @@ export function AboutSection() {
                   ))}
                 </ul>
               </div>
-            </article>
+            </SurfaceCard>
           </AnimatedSection>
 
           {/* Scalable Architectural Focus Areas Bento (universal Lucide stroke-draw) */}
@@ -81,8 +82,8 @@ export function AboutSection() {
                 key={area._id}
                 delay={clampStagger(index, 0.08, 0.32)}
               >
-                <article
-                  className="card-elevated card-hairline icon-scope p-6 group h-full flex flex-col"
+                <SurfaceCard
+                  className="icon-scope p-6 group h-full flex flex-col"
                   role="listitem"
                 >
                   <div className="flex items-start justify-between gap-3 mb-5">
@@ -108,7 +109,7 @@ export function AboutSection() {
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {formatTextWithEmphasis(area.description[currentLang])}
                   </p>
-                </article>
+                </SurfaceCard>
               </AnimatedItem>
             ))}
           </div>

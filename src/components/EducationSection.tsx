@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { AnimatedSection, AnimatedItem, MaskedReveal } from '@/components/AnimatedSection';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { ExternalTextLink } from '@/components/ExternalTextLink';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import { LanguageCode } from '@/types/database';
 import { compareNewestFirst, formatEducationYear, resolveEducationDisplayDate } from '@/utils/date';
@@ -51,7 +52,7 @@ export function EducationSection() {
 
         {/* International Double Degree Banner with drawn SVG bridge arc */}
         <AnimatedSection delay={0.1} className="max-w-3xl mx-auto mb-12">
-          <article className="group icon-scope card-elevated card-hairline p-6 sm:p-8 border-l-4 border-l-primary hover:border-l-primary">
+          <SurfaceCard accent="left" className="group icon-scope p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-start gap-4">
               <div
                 className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary transition-colors duration-200"
@@ -113,7 +114,7 @@ export function EducationSection() {
                 </p>
               </div>
             </div>
-          </article>
+          </SurfaceCard>
         </AnimatedSection>
 
         {/* Responsive CSS Grid (no JS column resize remount flicker) */}
@@ -129,7 +130,7 @@ export function EducationSection() {
             return (
               <li key={edu._id} className="w-full h-full">
                 <AnimatedItem delay={clampStagger(index, 0.08, 0.32)} className="h-full">
-                  <article className="card-elevated card-hairline icon-scope p-6 group h-full flex flex-col">
+                  <SurfaceCard className="icon-scope p-6 group h-full flex flex-col">
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-200" aria-hidden="true">
                         <AnimatedIcon icon={GraduationCap} size={20} staggerIndex={index + 1} />
@@ -165,7 +166,7 @@ export function EducationSection() {
                         {formatTextWithEmphasis(edu.briefDescription[currentLang])}
                       </div>
                     )}
-                  </article>
+                  </SurfaceCard>
                 </AnimatedItem>
               </li>
             );
