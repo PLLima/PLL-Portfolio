@@ -96,6 +96,7 @@ export default {
     currentLanguage: 'Current language',
     externalLink: 'Opens in a new tab',
     downloadResume: 'Download resume as PDF',
+    scrollProgress: 'Page scroll progress',
     keyboardShortcuts: 'Keyboard shortcuts: Alt+1-6 for sections, Home for top, End for contact',
   },
 };

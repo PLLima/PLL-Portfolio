@@ -96,6 +96,7 @@ export default {
     currentLanguage: 'Langue actuelle',
     externalLink: 'Ouvre dans un nouvel onglet',
     downloadResume: 'Télécharger le CV en PDF',
+    scrollProgress: 'Progression du défilement',
     keyboardShortcuts: 'Raccourcis clavier\u00A0: Alt+1-6 pour sections, Home pour haut, End pour contact',
   },
 };

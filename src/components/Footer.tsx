@@ -10,7 +10,7 @@ export function Footer() {
   if (!profile) return null;
 
   return (
-    <footer className="py-8 border-t border-border bg-card" role="contentinfo">
+    <footer className="pt-8 pb-20 sm:py-8 border-t border-border bg-card" role="contentinfo">
       <div className="section-container">
         {/* Mobile layout - stacked */}
         <div className="flex flex-col items-center gap-4 sm:hidden">
