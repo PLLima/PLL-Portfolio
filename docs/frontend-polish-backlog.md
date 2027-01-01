@@ -332,7 +332,7 @@ Measured on an emulated 390×844 phone with the processor slowed 4×. The emulat
 
 ### P1. Light/dark switch freezes the page
 
-- [ ] **Asked:** remove the lag, above all when switching themes.
+- [x] **Asked:** remove the lag, above all when switching themes.
 
 **Cause (measured).** During a switch, `html.theme-transitioning *` animates the colours of **every** element, about 1,240 of them ([index.css:127-133](../src/index.css#L127-L133), triggered in [useTheme.ts:160-182](../src/hooks/useTheme.ts#L160-L182)). Text colour is inherited, so nested elements probably keep restarting each other's animation.
 

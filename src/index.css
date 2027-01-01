@@ -124,12 +124,16 @@
     --sidebar-ring: 354 62% 50%;
   }
 
-  /* Scoped theme transition active only briefly during manual light/dark toggles */
-  html.theme-transitioning,
-  html.theme-transitioning * {
-    transition-property: background-color, border-color, color;
-    transition-duration: 240ms;
-    transition-timing-function: var(--ease-ui);
+  /* Disable per-element CSS transitions while switching themes; View Transitions handle the cross-fade */
+  html.theme-switching,
+  html.theme-switching * {
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: var(--ease-ui);
   }
 }
 
@@ -450,7 +454,9 @@
       scroll-behavior: auto;
     }
 
-    *, *::before, *::after {
+    *, *::before, *::after,
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;

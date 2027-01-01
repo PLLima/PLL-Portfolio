@@ -195,7 +195,7 @@ describe('useTheme store', () => {
     expect(result.current.theme).toBe('dark');
   });
 
-  it('toggles theme-transitioning class cleanly, skips it under reduced motion, and supports legacy addListener + focus/visibility sync', async () => {
+  it('uses View Transitions when available, skips overlapping transitions, falls back cleanly without API or under reduced motion, and supports legacy addListener + focus/visibility sync', async () => {
     vi.useFakeTimers();
     let darkMatches = false;
     let reducedMotion = false;
@@ -211,30 +211,94 @@ describe('useTheme store', () => {
       })),
     });
 
+    const skipTransitionFirst = vi.fn();
+    let resolveFirst!: () => void;
+    let resolveSecond!: () => void;
+    const firstFinished = new Promise<void>((resolve) => {
+      resolveFirst = resolve;
+    });
+    const secondFinished = new Promise<void>((resolve) => {
+      resolveSecond = resolve;
+    });
+
+    const startViewTransition = vi
+      .fn()
+      .mockImplementationOnce((cb: () => void) => {
+        cb();
+        return { finished: firstFinished, skipTransition: skipTransitionFirst };
+      })
+      .mockImplementationOnce((cb: () => void) => {
+        cb();
+        return { finished: secondFinished, skipTransition: vi.fn() };
+      });
+
+    Object.defineProperty(document, 'startViewTransition', {
+      configurable: true,
+      writable: true,
+      value: startViewTransition,
+    });
+
     const { useTheme } = await import('@/hooks/useTheme');
     const { result } = renderHook(() => useTheme());
     expect(addListener).toHaveBeenCalledTimes(1);
 
+    // First manual switch starts View Transition and adds theme-switching
     act(() => {
       result.current.toggleTheme();
     });
-    expect(document.documentElement.classList.contains('theme-transitioning')).toBe(true);
+    expect(startViewTransition).toHaveBeenCalledTimes(1);
+    expect(document.documentElement.classList.contains('theme-switching')).toBe(true);
 
-    // Calling again resets the active timer cleanly
+    // Rapid second tap skips the running transition before starting the next
     act(() => {
       result.current.toggleTheme();
     });
-    act(() => {
-      vi.advanceTimersByTime(300);
-    });
-    expect(document.documentElement.classList.contains('theme-transitioning')).toBe(false);
+    expect(skipTransitionFirst).toHaveBeenCalledTimes(1);
+    expect(startViewTransition).toHaveBeenCalledTimes(2);
 
-    // Reduced motion skips adding the transition class
+    // First transition finishing late must not remove theme-switching while second is active
+    await act(async () => {
+      resolveFirst();
+      await Promise.resolve();
+    });
+    expect(document.documentElement.classList.contains('theme-switching')).toBe(true);
+
+    // Second transition finishing clears theme-switching
+    await act(async () => {
+      resolveSecond();
+      await Promise.resolve();
+    });
+    expect(document.documentElement.classList.contains('theme-switching')).toBe(false);
+
+    // Reduced motion switches instantaneously without startViewTransition
     reducedMotion = true;
     act(() => {
       result.current.toggleTheme();
     });
-    expect(document.documentElement.classList.contains('theme-transitioning')).toBe(false);
+    expect(startViewTransition).toHaveBeenCalledTimes(2);
+    expect(document.documentElement.classList.contains('theme-switching')).toBe(true);
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
+    expect(document.documentElement.classList.contains('theme-switching')).toBe(false);
+
+    // Missing startViewTransition API also switches cleanly and clears class
+    reducedMotion = false;
+    Object.defineProperty(document, 'startViewTransition', {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    });
+    act(() => {
+      result.current.toggleTheme();
+    });
+    act(() => {
+      result.current.toggleTheme();
+    });
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
+    expect(document.documentElement.classList.contains('theme-switching')).toBe(false);
 
     // Focus / visibilitychange picks up OS theme changes when tab is visible
     darkMatches = true;
@@ -266,6 +330,7 @@ describe('useTheme store', () => {
     });
     act(() => {
       result.current.setTheme('light');
+      result.current.setTheme('dark');
       result.current.setTheme('dark');
     });
 

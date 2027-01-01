@@ -157,43 +157,96 @@ function getServerSnapshot(): Theme {
   return 'light';
 }
 
-const THEME_TRANSITION_CLASS = 'theme-transitioning';
-const THEME_TRANSITION_MS = 260;
-let themeTransitionTimer: ReturnType<typeof setTimeout> | null = null;
+const THEME_SWITCHING_CLASS = 'theme-switching';
 
-function triggerThemeTransition(): void {
-  if (typeof document === 'undefined' || typeof window === 'undefined') return;
-  const reducedMotion =
+interface ViewTransitionLike {
+  finished?: Promise<unknown>;
+  skipTransition?: () => void;
+}
+
+type DocumentWithViewTransition = Document & {
+  startViewTransition?: (callback: () => void) => ViewTransitionLike;
+};
+
+let activeViewTransition: ViewTransitionLike | null = null;
+let switchingCleanupTimer: ReturnType<typeof setTimeout> | null = null;
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion) return;
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
 
-  const root = document.documentElement;
-  root.classList.add(THEME_TRANSITION_CLASS);
+function clearSwitchingClass(root: HTMLElement): void {
+  root.classList.remove(THEME_SWITCHING_CLASS);
+}
 
-  if (themeTransitionTimer !== null) {
-    clearTimeout(themeTransitionTimer);
+function switchThemeWithViewTransition(applyChange: () => void): void {
+  if (typeof document === 'undefined') {
+    applyChange();
+    return;
   }
 
-  themeTransitionTimer = setTimeout(() => {
-    root.classList.remove(THEME_TRANSITION_CLASS);
-    themeTransitionTimer = null;
-  }, THEME_TRANSITION_MS);
+  const root = document.documentElement;
+  const doc = document as DocumentWithViewTransition;
+
+  if (switchingCleanupTimer !== null) {
+    clearTimeout(switchingCleanupTimer);
+    switchingCleanupTimer = null;
+  }
+
+  if (activeViewTransition) {
+    activeViewTransition.skipTransition?.();
+    activeViewTransition = null;
+  }
+
+  root.classList.add(THEME_SWITCHING_CLASS);
+
+  if (typeof doc.startViewTransition === 'function' && !prefersReducedMotion()) {
+    const transition = doc.startViewTransition(() => {
+      applyChange();
+    });
+    activeViewTransition = transition;
+    Promise.resolve(transition.finished)
+      .catch(() => {})
+      .finally(() => {
+        if (activeViewTransition === transition) {
+          activeViewTransition = null;
+          clearSwitchingClass(root);
+        }
+      });
+    return;
+  }
+
+  applyChange();
+  switchingCleanupTimer = setTimeout(() => {
+    switchingCleanupTimer = null;
+    clearSwitchingClass(root);
+  }, 0);
 }
 
 export function setTheme(nextTheme: Theme): void {
   initTheme();
-  if (nextTheme !== currentTheme) {
-    triggerThemeTransition();
-  }
-  if (nextTheme === systemTheme) {
-    manualOverride = null;
-    writeStoredOverride(null);
+  const willChange = nextTheme !== currentTheme;
+
+  const update = () => {
+    if (nextTheme === systemTheme) {
+      manualOverride = null;
+      writeStoredOverride(null);
+    } else {
+      manualOverride = nextTheme;
+      writeStoredOverride(nextTheme);
+    }
+    reconcileTheme(false);
+  };
+
+  if (willChange) {
+    switchThemeWithViewTransition(update);
   } else {
-    manualOverride = nextTheme;
-    writeStoredOverride(nextTheme);
+    update();
   }
-  reconcileTheme(false);
 }
 
 export function toggleTheme(): void {
