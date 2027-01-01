@@ -61,10 +61,10 @@ export function AboutSection() {
                   {languages.map((lang) => (
                     <li
                       key={lang._id}
-                      className="group/lang inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-secondary-foreground border border-transparent hover:bg-primary hover:text-primary-foreground transition-colors duration-200"
+                      className="group/lang pill inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-secondary-foreground border border-transparent hover:bg-primary hover:text-primary-foreground"
                     >
                       <span className="font-medium">{lang.language[currentLang]}</span>
-                      <span className="text-xs text-muted-foreground group-hover/lang:text-primary-foreground/80 transition-colors">
+                      <span className="pill-sub text-xs text-muted-foreground group-hover/lang:text-primary-foreground/80">
                         ({lang.level[currentLang]})
                       </span>
                     </li>

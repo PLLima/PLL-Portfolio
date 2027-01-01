@@ -268,7 +268,7 @@ Use a 1.5 px rounded stroke in `hsl(var(--primary))`. The curve draws first and 
 
 ### S2. Skill and language pills flicker
 
-- [ ] **Asked:** remove the flicker when moving between pills.
+- [x] **Asked:** remove the flicker when moving between pills.
 
 **Cause (calculated from the theme colours).** Text and background change colour together over 200 ms. In the light theme they cross halfway: contrast drops to about **1.05:1** and the word disappears for a moment. The skill pills in the dark theme never fall below 5:1. In the language pills, the level ("Native") also changes at a different speed, 150 ms against 200 ms.
 

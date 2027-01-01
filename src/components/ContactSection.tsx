@@ -164,19 +164,19 @@ export function ContactSection() {
 
             {/* Location & Live Local Time Metadata (BDSN / Uncommon touch, zero external API calls) */}
             <AnimatedItem delay={0.3} className="mt-10">
-              <div className="group/location inline-flex flex-wrap items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-primary/5 border border-primary/20 text-foreground font-medium text-sm transition-colors duration-200 hover:bg-primary hover:text-primary-foreground hover:border-primary shadow-sm">
-                <MapPin size={16} className="text-primary group-hover/location:text-primary-foreground transition-colors" aria-hidden="true" />
+              <div className="group/location pill inline-flex flex-wrap items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-primary/5 border border-primary/20 text-foreground font-medium text-sm hover:bg-primary hover:text-primary-foreground hover:border-primary shadow-sm">
+                <MapPin size={16} className="pill-sub text-primary group-hover/location:text-primary-foreground" aria-hidden="true" />
                 <span>{profile.location[currentLang]}</span>
                 {localTime && (
                   <>
                     <span
-                      className="hidden sm:inline text-muted-foreground/60 group-hover/location:text-primary-foreground/60"
+                      className="hidden sm:inline pill-sub text-muted-foreground/60 group-hover/location:text-primary-foreground/60"
                       aria-hidden="true"
                     >
                       ·
                     </span>
                     <span
-                      className="font-mono text-xs text-muted-foreground group-hover/location:text-primary-foreground/90 transition-colors"
+                      className="pill-sub font-mono text-xs text-muted-foreground group-hover/location:text-primary-foreground/90"
                       aria-label={t('contact.localTime')}
                     >
                       {localTime}

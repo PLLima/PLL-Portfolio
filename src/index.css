@@ -230,7 +230,16 @@
   .badge-primary {
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium;
     @apply bg-accent text-accent-foreground;
-    transition: background-color 240ms var(--ease-ui), color 240ms var(--ease-ui), border-color 240ms var(--ease-ui);
+    transition: background-color 120ms var(--ease-ui), border-color 120ms var(--ease-ui), color 0s 70ms;
+  }
+
+  /* Flicker-free pill hover: fade background over 120 ms, switch text color in one step at 70 ms */
+  .pill {
+    transition: background-color 120ms var(--ease-ui), border-color 120ms var(--ease-ui), color 0s 70ms;
+  }
+
+  .pill-sub {
+    transition: color 0s 70ms;
   }
 
   /* Sliding underline draw (safe for inline-block and inline-flex links without overflow bleed) */
@@ -460,6 +469,7 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
     }
 
     .card-elevated:hover,
