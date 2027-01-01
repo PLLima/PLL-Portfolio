@@ -101,7 +101,7 @@ Settled with Pedro on 2027-01-01.
 
 ### H5. Scroll cue has no arrow tip
 
-- [ ] **Asked:** keep the animation, add the arrow at the end of the line.
+- [x] **Asked:** keep the animation, add the arrow at the end of the line.
 
 **Fix.** In [HeroSection.tsx:331-348](../src/components/HeroSection.tsx#L331-L348), add a 12 px `ChevronDown` touching the bottom of the track. The track is `overflow-hidden`, so the arrow must be its sibling, not its child. Give it a 2 px downward nudge timed to when the red segment arrives (1.6 s loop, 0.25 s pause), stopped by the same `isHeroInView` and reduced-motion checks.
 

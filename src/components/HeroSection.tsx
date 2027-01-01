@@ -1,4 +1,4 @@
-import { MapPin, Linkedin, Github, Mail, Download, ArrowRight } from 'lucide-react';
+import { MapPin, Linkedin, Github, Mail, Download, ArrowRight, ChevronDown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, useScroll, useTransform, useReducedMotion, useInView } from 'framer-motion';
 import { useRef } from 'react';
@@ -349,23 +349,43 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
             className="group flex flex-col items-center gap-2.5 text-muted-foreground hover:text-foreground transition-colors rounded-md"
           >
             <span className="text-xs font-medium tracking-wide">{t('hero.scrollToExplore')}</span>
-            <span
-              className="relative w-px h-8 bg-border overflow-hidden"
-              aria-hidden="true"
-            >
+            <span className="flex flex-col items-center" aria-hidden="true">
+              <span className="relative w-px h-8 bg-border overflow-hidden">
+                <motion.span
+                  className="absolute top-0 left-0 w-full h-3.5 bg-primary"
+                  animate={
+                    prefersReducedMotion || !isHeroInView
+                      ? { y: 8 }
+                      : { y: [-14, 32] }
+                  }
+                  transition={
+                    prefersReducedMotion || !isHeroInView
+                      ? { duration: 0 }
+                      : { repeat: Infinity, duration: 1.6, ease: EASE_REVEAL, repeatDelay: 0.25 }
+                  }
+                />
+              </span>
               <motion.span
-                className="absolute top-0 left-0 w-full h-3.5 bg-primary"
+                className="-mt-[7px] inline-flex"
                 animate={
                   prefersReducedMotion || !isHeroInView
-                    ? { y: 8 }
-                    : { y: [-14, 32] }
+                    ? { y: 0 }
+                    : { y: [0, 0, 2, 0, 0] }
                 }
                 transition={
                   prefersReducedMotion || !isHeroInView
                     ? { duration: 0 }
-                    : { repeat: Infinity, duration: 1.6, ease: EASE_REVEAL, repeatDelay: 0.25 }
+                    : {
+                        repeat: Infinity,
+                        duration: 1.6,
+                        repeatDelay: 0.25,
+                        times: [0, 0.32, 0.56, 0.85, 1],
+                        ease: EASE_UI,
+                      }
                 }
-              />
+              >
+                <ChevronDown size={12} strokeWidth={2} className="text-primary" aria-hidden="true" />
+              </motion.span>
             </span>
           </a>
         </motion.div>

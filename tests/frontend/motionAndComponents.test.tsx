@@ -1074,6 +1074,8 @@ describe('Portfolio sections: About, Skills, Education, Projects & Contact', () 
     expect(surnameSpan).toHaveTextContent('Lubaszewski Lima');
     expect(surnameSpan?.className).toContain('whitespace-nowrap');
     expect(surnameSpan?.className).toContain('block');
+    const scrollCueLink = screen.getByRole('link', { name: /Scroll to explore/ });
+    expect(scrollCueLink.querySelector('svg')).not.toBeNull();
     normalHero.unmount();
 
     const emptyExp = renderWithPortfolio(<ExperienceSection />, null);
