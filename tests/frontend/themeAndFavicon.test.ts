@@ -80,8 +80,8 @@ describe('syncFavicon', () => {
     expect(decodeURIComponent(updatedSvgLink!.href)).toContain('fill: #000000');
   });
 
-  it('falls back to cache-busted /favicon.svg URL if fetching the SVG fails', async () => {
-    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+  it('falls back to cache-busted /favicon.svg URL if fetching the SVG fails or returns non-OK', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('offline'));
 
     const { syncFavicon } = await import('@/utils/favicon');
     await syncFavicon('dark');
@@ -90,6 +90,19 @@ describe('syncFavicon', () => {
       'link[rel="icon"][type="image/svg+xml"]'
     );
     expect(svgLink?.getAttribute('href')).toMatch(/^\/favicon\.svg\?theme=dark&v=\d+$/);
+
+    vi.resetModules();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: false,
+      status: 500,
+      text: async () => '',
+    } as Response);
+    const { syncFavicon: syncAgain } = await import('@/utils/favicon');
+    await syncAgain('light');
+    const secondLink = document.head.querySelector<HTMLLinkElement>(
+      'link[rel="icon"][type="image/svg+xml"]'
+    );
+    expect(secondLink?.getAttribute('href')).toMatch(/^\/favicon\.svg\?theme=light&v=\d+$/);
   });
 });
 
@@ -171,6 +184,9 @@ describe('useTheme store', () => {
 
     localStorage.setItem('pll-theme-override', 'dark');
     act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', { key: 'unrelated-key', newValue: 'x' })
+      );
       window.dispatchEvent(
         new StorageEvent('storage', { key: 'pll-theme-override', newValue: 'dark' })
       );

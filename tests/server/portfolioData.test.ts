@@ -169,6 +169,71 @@ describe('extractPublicResumes', () => {
     expect(extractPublicResumes(null)).toEqual({});
     expect(extractPublicResumes({})).toEqual({});
   });
+
+  it('handles Date objects, numeric timestamps, invalid dates, and string _id tie-breaking', () => {
+    const docs = [
+      {
+        _id: 'id-a',
+        metadata: {
+          templateUsed: 'generalist_online_resume',
+          targetLanguage: 'en',
+          generatedAt: new Date('2025-03-01T00:00:00Z'),
+        },
+        finalOutput: { pdfUrl: 'https://cdn.example.com/en-date-a.pdf' },
+      },
+      {
+        _id: 'id-b',
+        metadata: {
+          templateUsed: 'generalist_online_resume',
+          targetLanguage: 'en',
+          generatedAt: new Date('2025-03-01T00:00:00Z'),
+        },
+        finalOutput: { pdfUrl: 'https://cdn.example.com/en-date-b.pdf' },
+      },
+      {
+        _id: 'id-c',
+        metadata: {
+          templateUsed: 'generalist_online_resume',
+          targetLanguage: 'fr',
+          generatedAt: Date.parse('2025-04-01T00:00:00Z'),
+        },
+        finalOutput: { pdfUrl: 'https://cdn.example.com/fr-num.pdf' },
+      },
+      {
+        _id: 'id-d',
+        metadata: {
+          templateUsed: 'generalist_online_resume',
+          targetLanguage: 'fr',
+          generatedAt: new Date('invalid-date'),
+        },
+        finalOutput: { pdfUrl: 'https://cdn.example.com/fr-invalid-date.pdf' },
+      },
+      {
+        _id: 'id-e',
+        metadata: {
+          templateUsed: 'generalist_online_resume',
+          targetLanguage: 'pt-br',
+          generatedAt: null,
+        },
+        finalOutput: { pdfUrl: 'https://cdn.example.com/pt-null-date.pdf' },
+      },
+      {
+        _id: 'id-f',
+        metadata: {
+          templateUsed: 'generalist_online_resume',
+          targetLanguage: 'de',
+          generatedAt: '2025-05-01T00:00:00Z',
+        },
+        finalOutput: { pdfUrl: 'https://cdn.example.com/de-unsupported.pdf' },
+      },
+    ];
+
+    expect(extractPublicResumes(docs)).toEqual({
+      en: 'https://cdn.example.com/en-date-b.pdf',
+      fr: 'https://cdn.example.com/fr-num.pdf',
+      'pt-br': 'https://cdn.example.com/pt-null-date.pdf',
+    });
+  });
 });
 
 describe('filterReachablePublicResumes', () => {

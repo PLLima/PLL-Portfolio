@@ -291,6 +291,30 @@ describe('useKeyboardNavigation', () => {
       expect(iframe?.getAttribute('src')).toBe('blob:mock-pdf');
     });
     expect(createObjectUrlSpy).toHaveBeenCalledTimes(1);
+
+    // Verify iframe.onload prints, restores title, and cleans up the iframe & blob URL
+    vi.useFakeTimers();
+    const iframe = document.querySelector<HTMLIFrameElement>('iframe[aria-hidden="true"]')!;
+    const focusMock = vi.fn();
+    const printMock = vi.fn();
+    Object.defineProperty(iframe, 'contentWindow', {
+      configurable: true,
+      value: { focus: focusMock, print: printMock },
+    });
+
+    iframe.onload?.(new Event('load'));
+    vi.advanceTimersByTime(500);
+    expect(document.title).toBe('CV_FR');
+    expect(focusMock).toHaveBeenCalledTimes(1);
+    expect(printMock).toHaveBeenCalledTimes(1);
+
+    vi.advanceTimersByTime(2000);
+    expect(document.title).toBe('Original Title');
+
+    vi.advanceTimersByTime(60000);
+    expect(document.querySelector('iframe[aria-hidden="true"]')).toBeNull();
+    expect(revokeObjectUrlSpy).toHaveBeenCalledWith('blob:mock-pdf');
+    vi.useRealTimers();
   });
 
   it('refreshes /data/portfolio.json on Ctrl+P when the initial resume link fails and prints the fresh PDF', async () => {
