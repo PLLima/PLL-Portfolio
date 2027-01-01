@@ -43,7 +43,7 @@ export interface TextToken {
 
 /**
  * Parses markdown emphasis and returns an array of tokens.
- * Useful for character-by-character animations like Typewriter.
+ * Useful for token-level rendering and emphasis inspection.
  */
 export function parseTextToTokens(text: string): TextToken[] {
   if (!text) return [];

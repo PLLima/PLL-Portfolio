@@ -628,4 +628,34 @@ describe('ResumeDownloadAlert & HeroSection resume download', () => {
     expect(warnSpy).toHaveBeenCalled();
     expect(errorSpy).toHaveBeenCalled();
   });
+
+  it('hides optional LinkedIn/GitHub buttons cleanly for minimal email-only profiles and omits social group when contact is empty', () => {
+    const emailOnlyProfile = {
+      ...mockProfile,
+      name: 'Ada',
+      contact: { email: 'ada@example.com' },
+    };
+
+    const { unmount } = render(<HeroSection />, {
+      wrapper: createQueryWrapper({ initialPortfolioData: emailOnlyProfile }),
+    });
+
+    expect(screen.queryByRole('link', { name: /LinkedIn/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /GitHub/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'contact.email' })).toHaveAttribute(
+      'href',
+      'mailto:ada@example.com'
+    );
+    unmount();
+
+    render(<HeroSection />, {
+      wrapper: createQueryWrapper({
+        initialPortfolioData: {
+          ...mockProfile,
+          contact: { email: '   ', linkedin: null, github: '' },
+        },
+      }),
+    });
+    expect(screen.queryByRole('group', { name: 'accessibility.socialLinks' })).not.toBeInTheDocument();
+  });
 });

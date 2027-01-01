@@ -43,6 +43,8 @@
     --gradient-primary: linear-gradient(135deg, hsl(354 62% 40%), hsl(354 62% 55%));
     --gradient-hero: linear-gradient(180deg, hsl(220 14% 96%) 0%, hsl(0 0% 100%) 100%);
     --gradient-section: linear-gradient(180deg, transparent 0%, hsl(354 62% 98% / 0.3) 100%);
+    --gradient-hero-glow: radial-gradient(circle at 20% 25%, hsl(354 62% 40% / 0.07), transparent 46%),
+      radial-gradient(circle at 82% 72%, hsl(354 62% 40% / 0.09), transparent 50%);
 
     --shadow-card: 0 4px 20px -4px hsl(220 15% 15% / 0.08);
     --shadow-elevated: 0 14px 36px -10px hsl(220 15% 15% / 0.14);
@@ -101,6 +103,8 @@
     --gradient-primary: linear-gradient(135deg, hsl(354 62% 50%), hsl(354 62% 65%));
     --gradient-hero: linear-gradient(180deg, hsl(220 20% 8%) 0%, hsl(220 18% 12%) 100%);
     --gradient-section: linear-gradient(180deg, transparent 0%, hsl(354 40% 15% / 0.2) 100%);
+    --gradient-hero-glow: radial-gradient(circle at 20% 25%, hsl(354 62% 50% / 0.11), transparent 46%),
+      radial-gradient(circle at 82% 72%, hsl(354 62% 50% / 0.14), transparent 50%);
 
     --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
     --shadow-elevated: 0 14px 36px -10px hsl(0 0% 0% / 0.45);
@@ -234,6 +238,45 @@
     }
   }
 
+  /* Bottom-origin sweep fill CTA (Lusion style) */
+  .btn-sweep {
+    @apply relative overflow-hidden isolate;
+    transition: transform 240ms var(--ease-ui), box-shadow 260ms var(--ease-ui), color 240ms var(--ease-ui), border-color 240ms var(--ease-ui);
+  }
+
+  .btn-sweep::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -z-10 origin-bottom;
+    background: hsl(var(--foreground) / 0.12);
+    transform: scaleY(0);
+    transition: transform 300ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-sweep:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-sweep:hover::before {
+      transform: scaleY(1);
+    }
+  }
+
+  .btn-sweep:active {
+    transform: translateY(0);
+  }
+
+  /* Leading arrow glide (Unseen style) */
+  .leading-arrow-glide {
+    transition: transform 280ms var(--ease-reveal), color 220ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .leading-arrow-glide {
+      transform: translateX(4px);
+    }
+  }
+
   .icon-button {
     @apply inline-flex items-center justify-center w-10 h-10 rounded-full;
     @apply bg-secondary text-secondary-foreground;
@@ -325,9 +368,11 @@
     }
 
     .card-elevated:hover,
+    .btn-sweep:hover,
     .icon-button:hover,
     .group:hover .slot-rollover-track,
-    .slot-rollover:hover .slot-rollover-track {
+    .slot-rollover:hover .slot-rollover-track,
+    .group:hover .leading-arrow-glide {
       transform: none !important;
     }
 
