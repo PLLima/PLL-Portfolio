@@ -85,7 +85,7 @@ flowchart LR
 - Open Graph and Twitter Card tags, canonical URL (`https://pllima.com`), multilingual `public/sitemap.xml`, and `public/robots.txt` (`Disallow: /*.pdf$` to block crawler indexing of raw PDFs).
 - JSON-LD `Person` schema in `index.html` exposes `contact@pllima.com` and the metropolitan Paris area while excluding personal phone numbers.
 - External Cloudinary resume links include `rel="nofollow noopener noreferrer"`.
-- Build-time and dev API sanitization (`server/sanitizePortfolio.js`) applies a strict field allowlist on top of visibility filters (`showOnWebsite === true`, `focusAreas.metadata.isActive !== false`) so only UI-rendered fields ship publicly; the profile's `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `interests`, CV-only subfields, and any unknown fields are dropped automatically.
+- Build-time and dev API sanitization (`server/sanitizePortfolio.js`) applies a strict field allowlist on top of visibility filters (`showOnWebsite === true`, `focusAreas.metadata.isActive !== false`) so only UI-rendered fields ship publicly; the profile's `_id`, `contact.phone`, `contact.website`, top-level `metadata`, `interests`, CV-only subfields, and any unknown fields are dropped automatically, unset/blank optional `contact.linkedin` and `contact.github` keys and unset `education[].timeline.courseworkEndDate` keys are omitted cleanly, and `timeline.endDate` is normalized to `YearMonth | null`.
 
 > [!IMPORTANT]
 > When changing branding or meta tags, update `index.html` and regenerate the Open Graph social preview image if needed.

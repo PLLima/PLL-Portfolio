@@ -545,4 +545,116 @@ describe('sanitizePublicPortfolio', () => {
       experiences: [{ _id: 'e1', metadata: { showOnWebsite: true } }],
     });
   });
+
+  it('supports minimal email-only contact documents and omits legacy blank or null optional contact keys', () => {
+    const minimal = sanitizePublicPortfolio({
+      name: 'Minimal Profile',
+      contact: {
+        email: '  minimal@example.com  ',
+      },
+    });
+    expect(minimal.contact).toEqual({ email: 'minimal@example.com' });
+    expect(minimal.contact).not.toHaveProperty('linkedin');
+    expect(minimal.contact).not.toHaveProperty('github');
+    expect(minimal.contact).not.toHaveProperty('website');
+    expect(minimal.contact).not.toHaveProperty('phone');
+
+    const legacyBlank = sanitizePublicPortfolio({
+      name: 'Legacy Profile',
+      contact: {
+        email: 'legacy@example.com',
+        phone: '',
+        website: '',
+        linkedin: '   ',
+        github: null,
+      },
+    });
+    expect(legacyBlank.contact).toEqual({ email: 'legacy@example.com' });
+    expect(legacyBlank.contact).not.toHaveProperty('linkedin');
+    expect(legacyBlank.contact).not.toHaveProperty('github');
+  });
+
+  it('normalizes timeline.endDate to YearMonth | null and omits unset, null, or blank education courseworkEndDate', () => {
+    const sanitized = sanitizePublicPortfolio({
+      name: 'Timeline Profile',
+      experiences: [
+        {
+          _id: 'exp-ongoing-null',
+          timeline: { startDate: '2025-01', endDate: null },
+          metadata: { showOnWebsite: true },
+        },
+        {
+          _id: 'exp-ongoing-blank',
+          timeline: { startDate: '2025-02', endDate: '   ' },
+          metadata: { showOnWebsite: true },
+        },
+      ],
+      education: [
+        {
+          _id: 'edu-omitted-coursework',
+          timeline: { startDate: '2024-09', endDate: null },
+          metadata: { ongoing: true, showOnWebsite: true },
+        },
+        {
+          _id: 'edu-null-coursework',
+          timeline: { startDate: '2023-09', endDate: '2026-06', courseworkEndDate: null },
+          metadata: { ongoing: true, showOnWebsite: true },
+        },
+        {
+          _id: 'edu-blank-coursework',
+          timeline: { startDate: '2022-09', endDate: '2025-06', courseworkEndDate: '  ' },
+          metadata: { ongoing: false, showOnWebsite: true },
+        },
+      ],
+      volunteering: [
+        {
+          _id: 'vol-ongoing',
+          timeline: { startDate: '2026-01', endDate: null },
+          metadata: { showOnWebsite: true },
+        },
+      ],
+    });
+
+    expect(sanitized.experiences).toEqual([
+      {
+        _id: 'exp-ongoing-null',
+        timeline: { startDate: '2025-01', endDate: null },
+        metadata: { showOnWebsite: true },
+      },
+      {
+        _id: 'exp-ongoing-blank',
+        timeline: { startDate: '2025-02', endDate: null },
+        metadata: { showOnWebsite: true },
+      },
+    ]);
+
+    expect(sanitized.education).toEqual([
+      {
+        _id: 'edu-omitted-coursework',
+        timeline: { startDate: '2024-09', endDate: null },
+        metadata: { ongoing: true, showOnWebsite: true },
+      },
+      {
+        _id: 'edu-null-coursework',
+        timeline: { startDate: '2023-09', endDate: '2026-06' },
+        metadata: { ongoing: true, showOnWebsite: true },
+      },
+      {
+        _id: 'edu-blank-coursework',
+        timeline: { startDate: '2022-09', endDate: '2025-06' },
+        metadata: { ongoing: false, showOnWebsite: true },
+      },
+    ]);
+    expect(sanitized.education[0].timeline).not.toHaveProperty('courseworkEndDate');
+    expect(sanitized.education[1].timeline).not.toHaveProperty('courseworkEndDate');
+    expect(sanitized.education[2].timeline).not.toHaveProperty('courseworkEndDate');
+
+    expect(sanitized.volunteering).toEqual([
+      {
+        _id: 'vol-ongoing',
+        timeline: { startDate: '2026-01', endDate: null },
+        metadata: { showOnWebsite: true },
+      },
+    ]);
+  });
 });

@@ -158,10 +158,10 @@ export interface Professional {
   name: string;
   contact: {
     email: string;
-    phone?: string; // Excluded from public payloads by server/sanitizePortfolio.js
-    website: string;
-    linkedin: string;
-    github: string;
+    phone?: string | null; // Excluded from public payloads by server/sanitizePortfolio.js
+    website?: string | null; // Excluded from public payloads by server/sanitizePortfolio.js
+    linkedin?: string | null;
+    github?: string | null;
   };
   location: LocalizedString;
   metadata: {
@@ -247,9 +247,9 @@ export interface CoverLetter {
 // ==========================================
 
 export interface PublicContact {
-  email: string;
-  linkedin: string;
-  github: string;
+  email?: string;
+  linkedin?: string | null;
+  github?: string | null;
 }
 
 export interface PublicFocusArea {

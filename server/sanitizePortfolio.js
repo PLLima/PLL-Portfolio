@@ -135,6 +135,63 @@ function hasOwn(obj, key) {
   return Object.prototype.hasOwnProperty.call(obj, key);
 }
 
+function normalizeOptionalNonEmptyString(value) {
+  if (typeof value !== 'string') {
+    return null;
+  }
+
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function sanitizeContact(contact) {
+  const sanitized = {};
+
+  for (const key of PUBLIC_FIELD_ALLOWLIST.contact) {
+    if (!hasOwn(contact, key)) {
+      continue;
+    }
+
+    const normalized = normalizeOptionalNonEmptyString(contact[key]);
+    if (normalized !== null) {
+      sanitized[key] = normalized;
+    }
+  }
+
+  return sanitized;
+}
+
+function sanitizeTimeline(timeline, allowedKeys) {
+  const sanitized = {};
+
+  for (const key of allowedKeys) {
+    if (key === 'endDate') {
+      if (hasOwn(timeline, 'endDate')) {
+        sanitized.endDate = normalizeOptionalNonEmptyString(timeline.endDate);
+      }
+      continue;
+    }
+
+    if (key === 'courseworkEndDate') {
+      if (hasOwn(timeline, 'courseworkEndDate')) {
+        const normalized = normalizeOptionalNonEmptyString(timeline.courseworkEndDate);
+        if (normalized !== null) {
+          sanitized.courseworkEndDate = normalized;
+        }
+      }
+      continue;
+    }
+
+    if (!hasOwn(timeline, key) || timeline[key] === undefined) {
+      continue;
+    }
+
+    sanitized[key] = timeline[key];
+  }
+
+  return sanitized;
+}
+
 function pickAllowedFields(source, allowedKeys, nestedAllowlist = {}) {
   const result = {};
 
@@ -146,7 +203,10 @@ function pickAllowedFields(source, allowedKeys, nestedAllowlist = {}) {
     const nestedKeys = nestedAllowlist[key];
     if (nestedKeys) {
       if (isPlainObject(source[key])) {
-        result[key] = pickAllowedFields(source[key], nestedKeys);
+        result[key] =
+          key === 'timeline'
+            ? sanitizeTimeline(source[key], nestedKeys)
+            : pickAllowedFields(source[key], nestedKeys);
       }
     } else {
       result[key] = source[key];
@@ -205,7 +265,7 @@ function sanitizePublicPortfolio(doc, publicResumes) {
   }
 
   if (isPlainObject(cloned.contact)) {
-    sanitized.contact = pickAllowedFields(cloned.contact, PUBLIC_FIELD_ALLOWLIST.contact);
+    sanitized.contact = sanitizeContact(cloned.contact);
   }
 
   if (hasOwn(cloned, 'location') && cloned.location !== undefined) {
@@ -245,6 +305,8 @@ module.exports = {
   SUPPORTED_PUBLIC_RESUME_LANGUAGES,
   PUBLIC_FIELD_ALLOWLIST,
   isValidHttpsUrl,
+  sanitizeContact,
+  sanitizeTimeline,
   sanitizePublicResumes,
   sanitizePublicPortfolio,
 };
