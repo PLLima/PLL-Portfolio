@@ -78,12 +78,12 @@ Printing the page in another way shows a note that points to the resume.
 - **Colors:** Mexican Red (`#A52834`) on `#fafafa` in the light theme, and on `#101318` in the dark one.
 - **Red text** uses `text-primary-text`, which is lighter in the dark theme to stay readable. `text-primary` is for icons and decoration only.
 - **Fonts:** Playfair Display for headings, Source Sans 3 for text.
-- **The theme follows the system** while the page is open. A choice by hand is remembered and shared between tabs, until it matches the system again.
+- **The theme follows the system** while the page is open. A choice by hand is remembered and shared between tabs, until it matches the system again. Manual switches cross-fade the root over 240 ms with the View Transitions API and fall back to an instant swap when unsupported or under reduced motion.
 - **No flash:** a small script in `index.html` sets the theme before the first paint. The browser's own bars change along. The tab icon follows the system only, because the tab has the color of the system.
 
 ## Accessibility
 
-The site is built for WCAG 2.1 AA: semantic landmarks, a link to skip to the content, visible focus, names in the language of the page, and a contrast of at least 4.5:1 for red text. What still falls short is [in the list of corrections](frontend-polish-backlog.md#also-found).
+The site meets WCAG 2.1 AA: semantic landmarks, a link to skip to the content, visible focus, names in the language of the page (including the 404 page), and a contrast of at least 4.5:1 for red text, resting project tags, and card text at the center of the pointer glow.
 
 | Shortcut | What it does |
 | :--- | :--- |
@@ -97,12 +97,14 @@ The site is built for WCAG 2.1 AA: semantic landmarks, a link to skip to the con
 
 Framer Motion and CSS, without sound, WebGL, or a changed scroll. The shared curves and durations are in `src/lib/motion.ts` and `src/index.css`.
 
-- **Only cheap properties move:** `transform`, `opacity`, `clip-path`, and the strokes of SVG drawings. The one exception is the underline of text links, which may animate `background-size`.
-- **Reduced motion is respected everywhere,** through `MotionConfig`, `useReducedMotion()`, and a rule in the stylesheet.
-- **The endless animation** of the scroll cue rests while it is out of view.
-- **Icons of the focus areas** draw themselves. `DynamicIcon.tsx` measures any Lucide icon, so a new focus area in the database needs no code.
+- **Only cheap properties move:** `transform`, `opacity`, `clip-path`, and the strokes of SVG drawings. The one exception is the 1 px wrapping underline of inline text links (`ExternalTextLink.tsx`), which animates `background-size`.
+- **Reduced motion is respected everywhere,** through `MotionConfig`, `useReducedMotion()`, stylesheet clamps, and `src/utils/scroll.ts` (for navigation links, keyboard shortcuts, and `BackToTop`).
+- **Cards and popovers** share `SurfaceCard.tsx`: hover lift (disabled via `lift={false}` for the opaque mobile menu and Keyboard Shortcuts modal), top hairline sweep, optional solid left accent bar, and a `transform`-moved 720 px radial pointer glow throttled to one animation frame (over text at `0.10` in the light theme, behind text via `isolation: isolate` at `0.17` in the dark theme, and off on touch and under reduced motion).
+- **Icons and bridges:** `AnimatedIcon.tsx` and `DynamicIcon.tsx` measure any Lucide SVG at runtime and draw strokes on hover/focus with a mouse, once on scroll-in (staggered in batches of 8) and on tap on touch, and on mount for icon swaps and dialogs. `CountryBridge.tsx` shares the 28×14 Brazil → France curved arrow across the hero badge and Double Degree banner.
+- **Navigation and layout:** `Header.tsx` locks its sliding indicator during programmatic scroll jumps so it glides directly to the clicked section and highlights Contact at the bottom of the page. Education and Projects align card descriptions across multi-column rows via CSS `subgrid`, and the hero portrait serves sized Cloudinary `srcSet` images (`480`, `864`, `1296` px) separated from its scroll parallax wrapper.
+- **The scroll cue** pauses while offscreen and illuminates its chevron tip red as each downward pulse arrives.
 
-[Corrections to the animations](frontend-polish-backlog.md) lists what is still to be improved.
+[Corrections to the animations](frontend-polish-backlog.md) still tracks real-device mobile and tablet scrolling confirmation.
 
 ## Search engines and shared links
 
@@ -123,8 +125,8 @@ Framer Motion and CSS, without sound, WebGL, or a changed scroll. The shared cur
 | `src/config/assets.ts` | Addresses of pictures and resumes, and the download of a resume |
 | `src/hooks/` | Content, theme, keyboard, and the language of the document |
 | `src/lib/motion.ts` | Curves, durations, and delays |
-| `src/utils/` | Dates, contact links, bold and italic text, JSON-LD, missing translations, and the tab icon |
-| `src/i18n/locales/` | The texts of the interface in three languages |
+| `src/utils/` | Dates, contact links, bold and italic text, JSON-LD, missing translations, scroll helpers, and the tab icon |
+| `src/i18n/` | Language detection (`?lang=`, `localStorage`, browser), manual persistence, and UI texts in three languages |
 | `src/types/database.ts` | The types of the database and of the public content |
 | `public/` | The stored content, icons, `robots.txt`, and the sitemap |
 | `scripts/` | The report and the badges of CI, and the check of a build |

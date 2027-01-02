@@ -95,12 +95,12 @@ The tests run with Vitest. At least **95%** of the statements, branches, functio
 | `motionAndComponents` | Every section, with and without reduced motion, and the shared motion helpers |
 | `hooksAndComponents` | Keyboard shortcuts, printing, the download of the resume, and the flags |
 | `experienceSection`, `volunteeringBlock` | The timeline: order, spacing, headings, links, and missing translations |
-| `assets` | How a resume is found, checked, and replaced when its link fails |
-| `themeAndFavicon` | The theme follows the system, other tabs, and the visitor's choice |
+| `assets` | Sized Cloudinary image URLs and how a resume is found, checked, and replaced when its link fails |
+| `themeAndFavicon` | The theme follows the system, other tabs, View Transition switches, and the visitor's choice |
 | `contactAndJsonLd` | Missing contact data leaves no dead link |
 | `date`, `formatText` | Dates in three languages, and bold and italic text |
-| `i18nLocales` | The three languages have the same texts |
-| `textContrast` | Red text stays readable in both themes |
+| `i18nLocales` | The three languages share identical keys, `?lang=` query support, and manual language persistence |
+| `textContrast` | Red text, pointer-glow card surfaces, and resting project tags stay at or above 4.5:1 in both themes |
 | `cursor` | The browser chooses the cursor, except in the language menu |
 
 ## What CI does

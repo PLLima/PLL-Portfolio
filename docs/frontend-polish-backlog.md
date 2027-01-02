@@ -2,7 +2,7 @@
 
 Corrections Pedro asked for after reviewing the animation overhaul, with the cause of each one and a suggested fix.
 
-- **Status (2027-01-01):** notes only. Nothing here is implemented.
+- **Status (2027-01-02):** all items except real-device mobile/tablet scrolling are implemented and verified in Chrome. Delete this file after confirming scrolling on a phone and tablet.
 - **Baseline:** line numbers refer to the commit that added this file. They will drift as soon as files change.
 - **Evidence:** causes marked *measured* were reproduced in Chrome against the current `dist/` build. Causes marked *from code* were only read in the source. Fixes marked *tried* were tested by injecting CSS or JS into the running page; the others are untested proposals.
 

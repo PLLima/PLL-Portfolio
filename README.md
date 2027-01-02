@@ -14,7 +14,7 @@ Its content comes from a MongoDB database, in English, French, and Brazilian Por
 
 **Shows a career** ([how it is built](docs/architecture.md))
 - Presents experience, education, projects, skills, and volunteering, and filters the projects by technology.
-- Follows the language of the browser and the light or dark theme of the system.
+- Follows the language of the browser (with `?lang=` links and saved manual choices) and the light or dark theme of the system.
 
 **Gives the right resume** ([details](docs/architecture.md#resumes))
 - Downloads the newest PDF in the visitor's language, and prints it with `Ctrl + P`.
