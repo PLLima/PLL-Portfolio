@@ -83,10 +83,10 @@ interface MaskedRevealProps {
 }
 
 /**
- * Editorial overflow-masked line reveal (Uncommon / Lusion style) that keeps
- * semantic text immediately in the DOM with zero character duplication.
- * Observes the non-transformed outer clip wrapper so tall wrapped multi-line
- * headings on mobile always trigger intersection reliably.
+ * Editorial overflow-masked line reveal that keeps semantic text immediately
+ * in the DOM with zero character duplication. Observes the non-transformed
+ * outer clip wrapper so tall wrapped multi-line headings on mobile always
+ * trigger intersection reliably.
  */
 export function MaskedReveal({
   children,
@@ -129,7 +129,7 @@ interface HairlineRuleProps {
 }
 
 /**
- * 1px architectural hairline divider that draws smoothly along scaleX (Uncommon / Dropbox Brand).
+ * 1px hairline divider that draws smoothly along scaleX.
  */
 export function HairlineRule({
   className = '',

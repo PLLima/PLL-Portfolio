@@ -45,7 +45,7 @@ export function AboutSection() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Sticky Editorial Biography (Uncommon / VS Code rhythm) */}
+          {/* Sticky biography column */}
           <AnimatedSection delay={0.08} className="lg:sticky lg:top-28">
             <SurfaceCard className="group p-6 sm:p-8">
               <p className="text-foreground leading-relaxed whitespace-pre-line">

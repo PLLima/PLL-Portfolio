@@ -13,8 +13,8 @@ interface ExternalTextLinkProps {
 
 /**
  * Shared inline external text link with a constant 1 px wrapping underline
- * (`background-size` exception D1) and a diagonally gliding arrow glued to
- * the final word with a Unicode word joiner outside the underline.
+ * (sole `background-size` animation exception) and a diagonally gliding arrow
+ * glued to the final word with a Unicode word joiner outside the underline.
  */
 export function ExternalTextLink({
   href,

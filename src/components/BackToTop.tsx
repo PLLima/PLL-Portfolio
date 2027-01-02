@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useScroll, useReducedMotion } from 'framer-mot
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
 import { DURATION_FAST, EASE_UI } from '@/lib/motion';
+import { scrollToTop } from '@/utils/scroll';
 
 const RING_RADIUS = 20;
 
@@ -23,8 +24,8 @@ export function BackToTop() {
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  const handleScrollToTop = () => {
+    scrollToTop();
   };
 
   return (
@@ -39,7 +40,7 @@ export function BackToTop() {
         >
           <button
             type="button"
-            onClick={scrollToTop}
+            onClick={handleScrollToTop}
             className="group icon-scope btn-lift relative w-12 h-12 rounded-full bg-card text-foreground border border-border shadow-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary"
             style={{ boxShadow: 'var(--shadow-elevated)' }}
             aria-label={t('accessibility.backToTop')}
