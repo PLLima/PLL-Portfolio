@@ -74,7 +74,7 @@ export function SkillsSection() {
                   {String(hardSkills.length).padStart(2, '0')}
                 </span>
               </div>
-              <ul className="flex flex-wrap gap-2" role="list">
+              <ul className="flex flex-wrap gap-2 my-auto" role="list">
                 {hardSkills.map((skill, index) => (
                   <motion.li
                     key={skill._id}
@@ -114,7 +114,7 @@ export function SkillsSection() {
                   {String(softSkills.length).padStart(2, '0')}
                 </span>
               </div>
-              <ul className="flex flex-wrap gap-2" role="list">
+              <ul className="flex flex-wrap gap-2 my-auto" role="list">
                 {softSkills.map((skill, index) => (
                   <motion.li
                     key={skill._id}
@@ -136,7 +136,7 @@ export function SkillsSection() {
           </AnimatedItem>
         </div>
 
-        {/* Achievements Editorial Ledger (Uncommon hairlines + Unseen gliding arrow) */}
+        {/* Achievements ledger */}
         <AnimatedSection delay={0.2} className="mt-12 max-w-4xl mx-auto">
           <SurfaceCard accent="left" className="group/card p-6 sm:p-8">
             <h3 className="font-display text-xl font-semibold text-foreground mb-5 group-hover/card:text-primary-text transition-colors">

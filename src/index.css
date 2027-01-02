@@ -215,6 +215,12 @@
     border-left-color: hsl(var(--primary));
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .surface-card-static:hover {
+      transform: none;
+    }
+  }
+
   .surface-card-glow {
     pointer-events: none;
     position: absolute;
@@ -254,7 +260,7 @@
     transition: color 0s 70ms;
   }
 
-  /* Constant 1 px wrapping underline for inline text links (background-size exception D1) */
+  /* Constant 1 px wrapping underline for inline text links (sole background-size exception) */
   .text-link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;
@@ -307,7 +313,7 @@
     }
   }
 
-  /* Bottom-origin sweep fill CTA (Lusion style) */
+  /* Bottom-origin sweep fill CTA */
   .btn-sweep {
     @apply relative overflow-hidden isolate;
     transition: transform 240ms var(--ease-ui), box-shadow 260ms var(--ease-ui), color 240ms var(--ease-ui), border-color 240ms var(--ease-ui);
@@ -373,6 +379,21 @@
     }
   }
 
+  /* Subtle tactile keycap press on hover/active */
+  .kbd-cap {
+    transition: transform 150ms var(--ease-ui), background-color 120ms var(--ease-ui), border-color 120ms var(--ease-ui), color 0s 70ms;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .kbd-cap {
+      transform: translateY(1px);
+    }
+  }
+
+  .group:active .kbd-cap {
+    transform: translateY(1px);
+  }
+
   /* Subtle corner dot cue on linked project cards (fades and shrinks on hover) */
   .dot-arrow-cue {
     @apply relative inline-flex items-center justify-center w-6 h-6 overflow-hidden;
@@ -391,14 +412,24 @@
     }
   }
 
-  /* Leading arrow glide (Unseen style) */
+  /* Horizontal right arrow glide for ArrowRight icons inside buttons */
   .leading-arrow-glide {
     transition: transform 280ms var(--ease-reveal), color 220ms var(--ease-ui);
+  }
+
+  /* Diagonal top-right arrow glide for ArrowUpRight icons inside buttons */
+  .diagonal-arrow-glide {
+    transition: transform 240ms var(--ease-reveal), color 220ms var(--ease-ui);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .group:hover .leading-arrow-glide {
       transform: translateX(4px);
+    }
+
+    .group:hover .diagonal-arrow-glide,
+    .group:focus-visible .diagonal-arrow-glide {
+      transform: translate(2px, -2px);
     }
   }
 
@@ -507,10 +538,6 @@
   }
 
   /* Accessibility: Enhanced focus indicators (static glow — zero continuous box-shadow repaint) */
-  .focus-visible-ring:focus-visible {
-    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
-  }
-
   *:focus-visible {
     outline: none !important;
     box-shadow:
@@ -596,6 +623,10 @@
     .group:hover .slot-rollover-track,
     .slot-rollover:hover .slot-rollover-track,
     .group:hover .leading-arrow-glide,
+    .group:hover .diagonal-arrow-glide,
+    .group:focus-visible .diagonal-arrow-glide,
+    .group:hover .kbd-cap,
+    .group:active .kbd-cap,
     .ext-link:hover .ext-link-arrow,
     .ext-link:focus-visible .ext-link-arrow {
       transform: none !important;
@@ -623,50 +654,5 @@
   @page {
     margin: 0;
     size: A4;
-  }
-}
-
-@layer utilities {
-  .animate-fade-up {
-    animation: fadeUp 0.6s var(--ease-reveal) forwards;
-  }
-
-  .animate-fade-in {
-    animation: fadeIn 0.4s var(--ease-reveal) forwards;
-  }
-
-  .animate-scale-in {
-    animation: scaleIn 0.35s var(--ease-reveal) forwards;
-  }
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
   }
 }

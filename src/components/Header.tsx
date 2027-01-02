@@ -5,6 +5,8 @@ import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
+import { HairlineRule } from '@/components/AnimatedSection';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { cn } from '@/lib/utils';
 import { DURATION_FAST, EASE_REVEAL, EASE_UI, SPRING_INDICATOR, clampStagger } from '@/lib/motion';
 import { scrollToSection, scrollToTop, subscribeProgrammaticNavigation } from '@/utils/scroll';
@@ -25,6 +27,7 @@ export function Header() {
   const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
 
+  const headerRef = useRef<HTMLElement>(null);
   const lockedTargetRef = useRef<string | null>(null);
   const lastObservedRef = useRef<string>('');
   const settleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -153,17 +156,33 @@ export function Header() {
   };
 
   useEffect(() => {
+    if (!isMobileMenuOpen) {
+      return;
+    }
+
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isMobileMenuOpen) {
+      if (e.key === 'Escape') {
         setIsMobileMenuOpen(false);
       }
     };
+
+    const handlePointerDownOutside = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
     document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
+    document.addEventListener('pointerdown', handlePointerDownOutside);
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('pointerdown', handlePointerDownOutside);
+    };
   }, [isMobileMenuOpen]);
 
   return (
     <header
+      ref={headerRef}
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300',
         isScrolled
@@ -266,6 +285,7 @@ export function Header() {
                     animate={{ rotate: 0, opacity: 1 }}
                     exit={prefersReducedMotion ? undefined : { rotate: 90, opacity: 0 }}
                     transition={{ duration: DURATION_FAST, ease: EASE_UI }}
+                    className="inline-flex items-center justify-center"
                     aria-hidden="true"
                   >
                     <AnimatedIcon icon={X} size={20} drawOnMount />
@@ -277,6 +297,7 @@ export function Header() {
                     animate={{ rotate: 0, opacity: 1 }}
                     exit={prefersReducedMotion ? undefined : { rotate: -90, opacity: 0 }}
                     transition={{ duration: DURATION_FAST, ease: EASE_UI }}
+                    className="inline-flex items-center justify-center"
                     aria-hidden="true"
                   >
                     <AnimatedIcon icon={Menu} size={20} drawOnMount />
@@ -287,7 +308,7 @@ export function Header() {
           </div>
         </div>
 
-        {/* Mobile Floating Popover Menu Card (Eszter Bial style) */}
+        {/* Mobile Floating Popover Menu Card */}
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.nav
@@ -296,43 +317,54 @@ export function Header() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: DURATION_FAST, ease: EASE_REVEAL }}
-              className="lg:hidden absolute right-4 sm:right-6 top-full mt-2 w-64 rounded-xl bg-card/95 backdrop-blur-lg border border-border p-3 shadow-xl origin-top-right"
+              className="lg:hidden absolute right-4 sm:right-6 top-full mt-2 w-64 origin-top-right"
               aria-label={t('accessibility.mainNavigation')}
             >
-              <ul className="flex flex-col gap-1" role="list">
-                {navItems.map((item, index) => {
-                  const isActive = activeSection === item.id;
-                  return (
-                    <motion.li
-                      key={item.href}
-                      initial={prefersReducedMotion ? false : { opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        duration: DURATION_FAST,
-                        delay: prefersReducedMotion ? 0 : clampStagger(index, 0.035, 0.2),
-                        ease: EASE_REVEAL,
-                      }}
-                    >
-                      <a
-                        href={item.href}
-                        onClick={(e) => handleNavClick(e, item.href)}
-                        className={cn(
-                          'btn-press flex items-center justify-between px-4 py-2.5 text-sm font-medium rounded-lg',
-                          isActive
-                            ? 'text-primary-text bg-accent'
-                            : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
-                        )}
-                        aria-current={isActive ? 'true' : undefined}
+              <SurfaceCard as="div" lift={false} className="p-2.5 shadow-2xl">
+                <ul className="flex flex-col" role="list">
+                  {navItems.map((item, index) => {
+                    const isActive = activeSection === item.id;
+                    return (
+                      <motion.li
+                        key={item.href}
+                        initial={prefersReducedMotion ? false : { opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: DURATION_FAST,
+                          delay: prefersReducedMotion ? 0 : clampStagger(index, 0.03, 0.18),
+                          ease: EASE_REVEAL,
+                        }}
                       >
-                        <span>{item.label}</span>
-                        <span className="font-mono text-[11px] opacity-60" aria-hidden="true">
-                          0{index + 1}
-                        </span>
-                      </a>
-                    </motion.li>
-                  );
-                })}
-              </ul>
+                        {index > 0 && (
+                          <HairlineRule immediate delay={clampStagger(index, 0.02, 0.12)} />
+                        )}
+                        <a
+                          href={item.href}
+                          onClick={(e) => handleNavClick(e, item.href)}
+                          className={cn(
+                            'btn-press flex items-center justify-between px-3.5 py-2.5 my-0.5 text-sm font-medium rounded-lg border-l-2 transition-colors duration-150',
+                            isActive
+                              ? 'text-primary-text bg-accent border-l-primary'
+                              : 'text-muted-foreground border-l-transparent hover:text-foreground hover:bg-secondary/70'
+                          )}
+                          aria-current={isActive ? 'true' : undefined}
+                        >
+                          <span>{item.label}</span>
+                          <span
+                            className={cn(
+                              'font-mono text-xs tabular-nums',
+                              isActive ? 'text-primary-text' : 'text-muted-foreground'
+                            )}
+                            aria-hidden="true"
+                          >
+                            0{index + 1}
+                          </span>
+                        </a>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+              </SurfaceCard>
             </motion.nav>
           )}
         </AnimatePresence>

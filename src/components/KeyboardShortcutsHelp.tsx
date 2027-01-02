@@ -3,7 +3,9 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Keyboard, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '@/components/AnimatedIcon';
-import { DURATION_FAST, EASE_REVEAL } from '@/lib/motion';
+import { HairlineRule } from '@/components/AnimatedSection';
+import { SurfaceCard } from '@/components/SurfaceCard';
+import { DURATION_FAST, EASE_REVEAL, clampStagger } from '@/lib/motion';
 
 // Context to share the open state
 interface KeyboardShortcutsContextType {
@@ -115,13 +117,16 @@ export function KeyboardShortcutsModal() {
             aria-modal="true"
             aria-labelledby="keyboard-shortcuts-title"
           >
-            <div className="bg-card border border-border rounded-xl shadow-2xl p-6">
+            <SurfaceCard as="div" lift={false} className="shadow-2xl p-6">
               <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
-                    <AnimatedIcon icon={Keyboard} size={20} drawOnMount className="text-primary" />
+                <div className="group icon-scope flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-200"
+                    aria-hidden="true"
+                  >
+                    <AnimatedIcon icon={Keyboard} size={20} drawOnMount className="text-primary group-hover:text-primary-foreground transition-colors" />
                   </div>
-                  <h2 id="keyboard-shortcuts-title" className="font-display text-xl font-semibold text-foreground">
+                  <h2 id="keyboard-shortcuts-title" className="font-display text-xl font-semibold text-foreground group-hover:text-primary-text transition-colors">
                     {t('keyboard.title')}
                   </h2>
                 </div>
@@ -134,35 +139,47 @@ export function KeyboardShortcutsModal() {
                 </button>
               </div>
 
-              <div className="space-y-3">
+              <ul className="flex flex-col" role="list">
                 {shortcuts.map((shortcut, index) => (
-                  <div
+                  <motion.li
                     key={index}
-                    className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-secondary/50 transition-colors"
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: DURATION_FAST,
+                      delay: prefersReducedMotion ? 0 : clampStagger(index, 0.025, 0.2),
+                      ease: EASE_REVEAL,
+                    }}
+                    className="group"
                   >
-                    <span className="text-sm text-muted-foreground">
-                      {getActionLabel(shortcut.action)}
-                    </span>
-                    <div className="flex items-center gap-1">
-                      {shortcut.keys.map((key, keyIndex) => (
-                        <span key={keyIndex}>
-                          <kbd className="px-2 py-1 text-xs font-mono font-medium bg-secondary text-secondary-foreground rounded border border-border shadow-sm">
-                            {key}
-                          </kbd>
-                          {keyIndex < shortcut.keys.length - 1 && (
-                            <span className="mx-1 text-muted-foreground">+</span>
-                          )}
-                        </span>
-                      ))}
+                    {index > 0 && (
+                      <HairlineRule immediate delay={clampStagger(index, 0.02, 0.16)} />
+                    )}
+                    <div className="flex items-center justify-between py-2.5 px-3 -mx-1 rounded-lg hover:bg-secondary/50 transition-colors duration-150">
+                      <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-150">
+                        {getActionLabel(shortcut.action)}
+                      </span>
+                      <div className="flex items-center gap-1">
+                        {shortcut.keys.map((key, keyIndex) => (
+                          <span key={keyIndex} className="inline-flex items-center">
+                            <kbd className="kbd-cap inline-block px-2 py-1 text-xs font-mono font-medium bg-secondary text-secondary-foreground rounded border border-border shadow-sm group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary">
+                              {key}
+                            </kbd>
+                            {keyIndex < shortcut.keys.length - 1 && (
+                              <span className="mx-1 text-muted-foreground">+</span>
+                            )}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  </motion.li>
                 ))}
-              </div>
+              </ul>
 
-              <p className="mt-6 text-xs text-muted-foreground text-center">
+              <p className="mt-5 text-xs text-muted-foreground text-center">
                 {t('keyboard.pressEsc')}
               </p>
-            </div>
+            </SurfaceCard>
           </motion.div>
         </>
       )}
@@ -182,7 +199,7 @@ export function KeyboardShortcutsTrigger() {
       aria-label={t('keyboard.title')}
     >
       <AnimatedIcon icon={Keyboard} size={14} />
-      <kbd className="text-xs font-mono transition-transform duration-150 group-hover:translate-y-[1px] group-active:translate-y-[1px]">
+      <kbd className="kbd-cap text-xs font-mono">
         ?
       </kbd>
     </button>

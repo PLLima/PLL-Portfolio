@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils';
 export interface SurfaceCardProps extends HTMLAttributes<HTMLElement> {
   as?: 'article' | 'div';
   accent?: 'none' | 'left';
+  /** Set false for fixed dialogs/modals that want glow and hairline without vertical hover lift. */
+  lift?: boolean;
   children: ReactNode;
 }
 
@@ -17,6 +19,7 @@ export interface SurfaceCardProps extends HTMLAttributes<HTMLElement> {
 export function SurfaceCard({
   as = 'article',
   accent = 'none',
+  lift = true,
   className,
   children,
   onPointerEnter,
@@ -85,6 +88,7 @@ export function SurfaceCard({
       onPointerMove={handlePointerMove}
       className={cn(
         'card-elevated card-hairline surface-card',
+        !lift && 'surface-card-static',
         accent === 'left' && 'surface-card-accent-left border-l-4 border-l-primary',
         className
       )}

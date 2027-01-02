@@ -159,7 +159,7 @@ export function EducationSection() {
                   </div>
 
                   {edu.briefDescription?.[currentLang] && (
-                    <div className="mt-4 text-sm text-muted-foreground whitespace-pre-line leading-relaxed self-center">
+                    <div className="mt-4 text-sm text-muted-foreground whitespace-pre-line leading-relaxed md:self-center">
                       {formatTextWithEmphasis(edu.briefDescription[currentLang])}
                     </div>
                   )}

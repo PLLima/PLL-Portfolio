@@ -144,7 +144,7 @@ export function ContactSection() {
                             </span>
                             <ArrowUpRight
                               size={15}
-                              className="leading-arrow-glide ml-1 text-muted-foreground group-hover:text-primary-foreground/85"
+                              className="diagonal-arrow-glide ml-1 text-muted-foreground group-hover:text-primary-foreground/85"
                               aria-hidden="true"
                             />
                           </a>
@@ -156,7 +156,7 @@ export function ContactSection() {
               </>
             )}
 
-            {/* Location & Live Local Time Metadata (BDSN / Uncommon touch, zero external API calls) */}
+            {/* Location & live local time metadata (client-side Intl, zero external API calls) */}
             <AnimatedItem delay={0.3} className="mt-10">
               <div className="group/location icon-scope pill inline-flex flex-wrap items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-primary/5 border border-primary/20 text-foreground font-medium text-sm hover:bg-primary hover:text-primary-foreground hover:border-primary shadow-sm">
                 <AnimatedIcon icon={MapPin} size={16} staggerIndex={4} className="pill-sub text-primary group-hover/location:text-primary-foreground" />

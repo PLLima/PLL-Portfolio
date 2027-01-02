@@ -39,6 +39,7 @@ export function LanguageSelector() {
           initial={prefersReducedMotion ? false : { rotate: -90, opacity: 0 }}
           animate={{ rotate: 0, opacity: 1 }}
           transition={{ duration: DURATION_FAST, ease: EASE_UI }}
+          className="flex items-center justify-center"
         >
           <AnimatedIcon icon={Globe} size={18} />
         </motion.div>

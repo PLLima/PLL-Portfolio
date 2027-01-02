@@ -273,7 +273,7 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
             className="order-1 lg:order-2 flex justify-center lg:justify-end"
           >
             <div className="relative group transition-transform duration-500 hover:-translate-y-1.5">
-              {/* SVG-drawn concentric architectural ring (Dropbox Brand drawIn) */}
+              {/* SVG-drawn concentric ring around portrait */}
               <svg
                 className="pointer-events-none absolute -inset-6 w-[calc(100%+3rem)] h-[calc(100%+3rem)] -rotate-90"
                 viewBox="0 0 220 220"
@@ -333,7 +333,7 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
           </motion.div>
         </div>
 
-        {/* Hairline Scroll Cue with offscreen viewport sleep/wake (VS Code pattern) */}
+        {/* Hairline scroll cue paused while offscreen */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -366,7 +366,7 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
                 />
               </span>
               <motion.span
-                className="-mt-[7px] inline-flex"
+                className="-mt-[7px] relative inline-flex"
                 animate={
                   prefersReducedMotion || !isHeroInView
                     ? { y: 0 }
@@ -379,12 +379,33 @@ function HeroSectionContent({ profile }: { profile: PublicPortfolio }) {
                         repeat: Infinity,
                         duration: 1.6,
                         repeatDelay: 0.25,
-                        times: [0, 0.32, 0.56, 0.85, 1],
+                        times: [0, 0.24, 0.44, 0.78, 1],
                         ease: EASE_UI,
                       }
                 }
               >
-                <ChevronDown size={12} strokeWidth={2} className="text-primary" aria-hidden="true" />
+                <ChevronDown size={12} strokeWidth={2} className="text-border" aria-hidden="true" />
+                <motion.span
+                  className="absolute inset-0 inline-flex"
+                  animate={
+                    prefersReducedMotion || !isHeroInView
+                      ? { opacity: 0 }
+                      : { opacity: [0, 0, 1, 0, 0] }
+                  }
+                  transition={
+                    prefersReducedMotion || !isHeroInView
+                      ? { duration: 0 }
+                      : {
+                          repeat: Infinity,
+                          duration: 1.6,
+                          repeatDelay: 0.25,
+                          times: [0, 0.22, 0.38, 0.75, 1],
+                          ease: EASE_UI,
+                        }
+                  }
+                >
+                  <ChevronDown size={12} strokeWidth={2} className="text-primary" aria-hidden="true" />
+                </motion.span>
               </motion.span>
             </span>
           </a>

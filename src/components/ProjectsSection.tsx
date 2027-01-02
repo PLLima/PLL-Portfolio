@@ -139,7 +139,7 @@ export function ProjectsSection() {
           </AnimatedSection>
         </div>
 
-        {/* Derived Tech-Stack Filter Bar (Active Theory / Unseen style) */}
+        {/* Derived tech-stack filter bar */}
         {filterSkills.length >= 2 && (
           <AnimatedSection
             delay={0.12}
@@ -227,7 +227,7 @@ export function ProjectsSection() {
                       isFeatured && 'border-primary/25'
                     )}
                   >
-                    <div className="flex items-center justify-between gap-3 mb-5 self-start">
+                    <div className="flex items-center justify-between gap-3 mb-5 w-full md:self-start">
                       <div className="flex items-center gap-2.5">
                         <span
                           className="font-mono text-xs font-medium tracking-wider text-muted-foreground group-hover:text-primary-text transition-colors"
@@ -255,7 +255,7 @@ export function ProjectsSection() {
                       )}
                     </div>
 
-                    <h3 className="font-display text-xl font-semibold text-foreground mb-2.5 self-start group-hover:text-primary-text transition-colors">
+                    <h3 className="font-display text-xl font-semibold text-foreground mb-2.5 md:self-start group-hover:text-primary-text transition-colors">
                       {projectHref ? (
                         <ExternalTextLink
                           href={projectHref}
@@ -267,11 +267,11 @@ export function ProjectsSection() {
                       )}
                     </h3>
 
-                    <div className="text-muted-foreground text-sm mb-5 leading-relaxed whitespace-pre-line flex-grow md:flex-grow-0 self-center">
+                    <div className="text-muted-foreground text-sm mb-5 leading-relaxed whitespace-pre-line flex-grow md:flex-grow-0 md:self-center">
                       {formatTextWithEmphasis(project.briefDescription[currentLang])}
                     </div>
 
-                    <ul className="flex flex-wrap gap-2 self-start" role="list" aria-label={t('accessibility.technologiesUsed')}>
+                    <ul className="flex flex-wrap gap-2 md:self-start" role="list" aria-label={t('accessibility.technologiesUsed')}>
                       {skills.map((skill) => (
                         <li
                           key={skill._id}
@@ -303,7 +303,7 @@ export function ProjectsSection() {
             >
               <AnimatedIcon icon={Github} size={18} />
               <span>{t('projects.viewMore')}</span>
-              <ArrowUpRight size={16} className="leading-arrow-glide" aria-hidden="true" />
+              <ArrowUpRight size={16} className="diagonal-arrow-glide" aria-hidden="true" />
             </a>
           </AnimatedSection>
         )}

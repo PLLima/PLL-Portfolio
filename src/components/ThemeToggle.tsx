@@ -26,6 +26,7 @@ export function ThemeToggle() {
             animate={{ y: 0, opacity: 1, rotate: 0 }}
             exit={prefersReducedMotion ? undefined : { y: 16, opacity: 0, rotate: 60 }}
             transition={{ duration: DURATION_FAST, ease: EASE_UI }}
+            className="flex items-center justify-center"
           >
             <AnimatedIcon icon={Moon} size={18} drawOnMount />
           </motion.div>
@@ -36,6 +37,7 @@ export function ThemeToggle() {
             animate={{ y: 0, opacity: 1, rotate: 0 }}
             exit={prefersReducedMotion ? undefined : { y: 16, opacity: 0, rotate: 60 }}
             transition={{ duration: DURATION_FAST, ease: EASE_UI }}
+            className="flex items-center justify-center"
           >
             <AnimatedIcon icon={Sun} size={18} drawOnMount />
           </motion.div>

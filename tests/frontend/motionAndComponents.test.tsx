@@ -695,11 +695,16 @@ describe('Header, BackToTop, SkipToContent, ThemeToggle, LanguageSelector & Foot
     fireEvent.click(screen.getByRole('link', { name: 'Pedro Lubaszewski Lima - Home' }));
     expect(window.scrollTo).toHaveBeenCalled();
 
-    // Open mobile menu, navigate, and close via Escape
+    // Open mobile menu, navigate, and close via Escape and outside pointerdown
     const toggleBtn = screen.getByRole('button', { name: 'Toggle navigation menu' });
     fireEvent.click(toggleBtn);
     expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
     fireEvent.keyDown(document, { key: 'Escape' });
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(toggleBtn);
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.pointerDown(document.body);
     expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
 
     // Back at top resets active section
