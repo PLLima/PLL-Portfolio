@@ -211,7 +211,13 @@ describe('useTheme store', () => {
       })),
     });
 
-    const skipTransitionFirst = vi.fn();
+    let rejectFirstReady!: (reason?: unknown) => void;
+    const firstReady = new Promise<void>((_, reject) => {
+      rejectFirstReady = reject;
+    });
+    const skipTransitionFirst = vi.fn(() => {
+      rejectFirstReady(new DOMException('Transition was skipped', 'AbortError'));
+    });
     let resolveFirst!: () => void;
     let resolveSecond!: () => void;
     const firstFinished = new Promise<void>((resolve) => {
@@ -225,11 +231,21 @@ describe('useTheme store', () => {
       .fn()
       .mockImplementationOnce((cb: () => void) => {
         cb();
-        return { finished: firstFinished, skipTransition: skipTransitionFirst };
+        return {
+          ready: firstReady,
+          updateCallbackDone: Promise.resolve(),
+          finished: firstFinished,
+          skipTransition: skipTransitionFirst,
+        };
       })
       .mockImplementationOnce((cb: () => void) => {
         cb();
-        return { finished: secondFinished, skipTransition: vi.fn() };
+        return {
+          ready: Promise.resolve(),
+          updateCallbackDone: Promise.resolve(),
+          finished: secondFinished,
+          skipTransition: vi.fn(),
+        };
       });
 
     Object.defineProperty(document, 'startViewTransition', {

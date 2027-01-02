@@ -160,6 +160,8 @@ function getServerSnapshot(): Theme {
 const THEME_SWITCHING_CLASS = 'theme-switching';
 
 interface ViewTransitionLike {
+  ready?: Promise<unknown>;
+  updateCallbackDone?: Promise<unknown>;
   finished?: Promise<unknown>;
   skipTransition?: () => void;
 }
@@ -209,6 +211,9 @@ function switchThemeWithViewTransition(applyChange: () => void): void {
       applyChange();
     });
     activeViewTransition = transition;
+    // Chrome rejects `ready` with AbortError when skipTransition() aborts an active switch
+    transition.ready?.catch(() => {});
+    transition.updateCallbackDone?.catch(() => {});
     Promise.resolve(transition.finished)
       .catch(() => {})
       .finally(() => {
